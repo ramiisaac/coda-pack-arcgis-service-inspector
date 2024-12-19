@@ -1,0 +1,2824 @@
+{
+    "data": [
+        [
+            "City of Aberdeen",
+            "Douglas Orr",
+            "17100",
+            "200 E Market St",
+            "Aberdeen",
+            "WA",
+            "98520-5242",
+            "Grays Harbor"
+        ],
+        [
+            "City of Airway Heights",
+            "Larry Bowman",
+            "12070",
+            "1208 S Lundstrom St",
+            "Airway Heights",
+            "WA",
+            "99001-9000",
+            "Spokane"
+        ],
+        [
+            "Town of Albion",
+            "Carolyn Emerson-Farr",
+            "550",
+            "PO Box 38",
+            "Albion",
+            "WA",
+            "99102",
+            "Whitman"
+        ],
+        [
+            "City of Algona",
+            "Troy Linnell",
+            "3335",
+            "200 Washington Blvd",
+            "Algona",
+            "WA",
+            "98001-8503",
+            "King"
+        ],
+        [
+            "Town of Almira",
+            "Jason Evers",
+            "320",
+            "PO Box 215",
+            "Almira",
+            "WA",
+            "99103",
+            "Lincoln"
+        ],
+        [
+            "City of Anacortes",
+            "Matt Miller",
+            "18270",
+            "PO Box 547",
+            "Anacortes",
+            "WA",
+            "98221",
+            "Skagit"
+        ],
+        [
+            "City of Arlington",
+            "Don Vanney",
+            "22980",
+            "238 N Olympic Ave",
+            "Arlington",
+            "WA",
+            "98223-1337",
+            "Snohomish"
+        ],
+        [
+            "City of Asotin",
+            "Dwayne Paris",
+            "1225",
+            "PO Box 517",
+            "Asotin",
+            "WA",
+            "99402",
+            "Asotin"
+        ],
+        [
+            "City of Auburn",
+            "Nancy Backus",
+            "88950",
+            "25 W Main St",
+            "Auburn",
+            "WA",
+            "98001-4916",
+            "King, Pierce"
+        ],
+        [
+            "City of Bainbridge Island",
+            "Joe Deets",
+            "25330",
+            "280 Madison Ave N",
+            "Bainbridge Island",
+            "WA",
+            "98110-1812",
+            "Kitsap"
+        ],
+        [
+            "City of Battle Ground",
+            "Troy McCoy",
+            "22470",
+            "109 SW 1st St Ste 221",
+            "Battle Ground",
+            "WA",
+            "98604-2818",
+            "Clark"
+        ],
+        [
+            "Town of Beaux Arts Village",
+            "Aletha Howes",
+            "315",
+            "10550 SE 27th St",
+            "Beaux Arts",
+            "WA",
+            "98004-7231",
+            "King"
+        ],
+        [
+            "City of Bellevue",
+            "Lynne Robinson",
+            "155000",
+            "PO Box 90012",
+            "Bellevue",
+            "WA",
+            "98009",
+            "King"
+        ],
+        [
+            "City of Bellingham",
+            "Kimberley Lund",
+            "97270",
+            "210 Lottie St",
+            "Bellingham",
+            "WA",
+            "98225",
+            "Whatcom"
+        ],
+        [
+            "City of Benton City",
+            "Len Burton",
+            "3845",
+            "PO Box 70",
+            "Benton City",
+            "WA",
+            "99320",
+            "Benton"
+        ],
+        [
+            "City of Bingen",
+            "Catherine Kiewit",
+            "780",
+            "PO Box 607",
+            "Bingen",
+            "WA",
+            "98605-0607",
+            "Klickitat"
+        ],
+        [
+            "City of Black Diamond",
+            "Carol Benson",
+            "7195",
+            "PO Box 599",
+            "Black Diamond",
+            "WA",
+            "98010",
+            "King"
+        ],
+        [
+            "City of Blaine",
+            "Mary Lou Steward",
+            "6480",
+            "435 Martin St Ste 3000",
+            "Blaine",
+            "WA",
+            "98230-4106",
+            "Whatcom"
+        ],
+        [
+            "City of Bonney Lake",
+            "Terry Carter",
+            "23320",
+            "9002 Main St E Suite 300",
+            "Bonney Lake",
+            "WA",
+            "98391",
+            "Pierce"
+        ],
+        [
+            "City of Bothell",
+            "Mason Thompson",
+            "50670",
+            "18415 101st Ave NE",
+            "Bothell",
+            "WA",
+            "98011-3403",
+            "King, Snohomish"
+        ],
+        [
+            "City of Bremerton",
+            "Greg Wheeler",
+            "45390",
+            "345 6th St Ste 100",
+            "Bremerton",
+            "WA",
+            "98337-1873",
+            "Kitsap"
+        ],
+        [
+            "City of Brewster",
+            "Arthur Smyth",
+            "1995",
+            "PO Box 340",
+            "Brewster",
+            "WA",
+            "98812",
+            "Okanogan"
+        ],
+        [
+            "City of Bridgeport",
+            "Sergio Orozco",
+            "2200",
+            "PO Box 640",
+            "Bridgeport",
+            "WA",
+            "98813",
+            "Douglas"
+        ],
+        [
+            "City of Brier",
+            "Dale Kaemingk",
+            "6600",
+            "2901 228th St SW",
+            "Brier",
+            "WA",
+            "98036-8321",
+            "Snohomish"
+        ],
+        [
+            "City of Buckley",
+            "Beau Burkett",
+            "5740",
+            "PO Box 1960",
+            "Buckley",
+            "WA",
+            "98321",
+            "Pierce"
+        ],
+        [
+            "Town of Bucoda",
+            "Callie Carpenter",
+            "620",
+            "PO Box 10",
+            "Bucoda",
+            "WA",
+            "98530",
+            "Thurston"
+        ],
+        [
+            "City of Burien",
+            "Kevin Schilling",
+            "53000",
+            "400 SW 152nd St Ste 300",
+            "Burien",
+            "WA",
+            "98166-1917",
+            "King"
+        ],
+        [
+            "City of Burlington",
+            "Bill Aslett",
+            "10410",
+            "833 S Spruce St",
+            "Burlington",
+            "WA",
+            "98233-2810",
+            "Skagit"
+        ],
+        [
+            "City of Camas",
+            "Steve Hogan",
+            "27660",
+            "616 NE 4th Ave",
+            "Camas",
+            "WA",
+            "98607-2108",
+            "Clark"
+        ],
+        [
+            "Town of Carbonado",
+            "Kevin Vesey",
+            "755",
+            "PO Box 91",
+            "Carbonado",
+            "WA",
+            "98323",
+            "Pierce"
+        ],
+        [
+            "City of Carnation",
+            "Jim Ribail",
+            "2250",
+            "PO Box 1238",
+            "Carnation",
+            "WA",
+            "98014-1238",
+            "King"
+        ],
+        [
+            "City of Cashmere",
+            "Jim Fletcher",
+            "3390",
+            "101 Woodring St",
+            "Cashmere",
+            "WA",
+            "98815-1034",
+            "Chelan"
+        ],
+        [
+            "City of Castle Rock",
+            "Paul Helenberg",
+            "2465",
+            "PO Box 370",
+            "Castle Rock",
+            "WA",
+            "98611",
+            "Cowlitz"
+        ],
+        [
+            "Town of Cathlamet",
+            "David Olson",
+            "580",
+            "PO Box 68",
+            "Cathlamet",
+            "WA",
+            "98612",
+            "Wahkiakum"
+        ],
+        [
+            "City of Centralia",
+            "Kelly Smith Johnston",
+            "18510",
+            "PO Box 609",
+            "Centralia",
+            "WA",
+            "98531",
+            "Lewis"
+        ],
+        [
+            "City of Chehalis",
+            "Tony Ketchum",
+            "7480",
+            "350 N Market Blvd Rm 101",
+            "Chehalis",
+            "WA",
+            "98532-2620",
+            "Lewis"
+        ],
+        [
+            "City of Chelan",
+            "Erin McCardle",
+            "4580",
+            "PO Box 1669",
+            "Chelan",
+            "WA",
+            "98816",
+            "Chelan"
+        ],
+        [
+            "City of Cheney",
+            "Christopher Grover",
+            "13150",
+            "609 2nd St",
+            "Cheney",
+            "WA",
+            "99004-1606",
+            "Spokane"
+        ],
+        [
+            "City of Chewelah",
+            "Greg McCunn",
+            "2645",
+            "PO Box 258",
+            "Chewelah",
+            "WA",
+            "99109",
+            "Stevens"
+        ],
+        [
+            "City of Clarkston",
+            "Monika Lawrence",
+            "7240",
+            "829 5th St",
+            "Clarkston",
+            "WA",
+            "99403-2633",
+            "Asotin"
+        ],
+        [
+            "City of Cle Elum",
+            "Matthew Lundh",
+            "2265",
+            "119 W 1st St",
+            "Cle Elum",
+            "WA",
+            "98922-1105",
+            "Kittitas"
+        ],
+        [
+            "City of Clyde Hill",
+            "Steve Friedman",
+            "3100",
+            "9605 NE 24th St",
+            "Clyde Hill",
+            "WA",
+            "98004-2141",
+            "King"
+        ],
+        [
+            "City of Colfax",
+            "James Retzer",
+            "2785",
+            "PO Box 229",
+            "Colfax",
+            "WA",
+            "99111",
+            "Whitman"
+        ],
+        [
+            "City of College Place",
+            "Norma Hernandez",
+            "9945",
+            "625 S College Ave",
+            "College Place",
+            "WA",
+            "99324-1516",
+            "Walla Walla"
+        ],
+        [
+            "Town of Colton",
+            "Jerry Weber",
+            "400",
+            "PO Box 157",
+            "Colton",
+            "WA",
+            "99113",
+            "Whitman"
+        ],
+        [
+            "City of Colville",
+            "Jack Smith",
+            "4955",
+            "170 S Oak St",
+            "Colville",
+            "WA",
+            "99114-2846",
+            "Stevens"
+        ],
+        [
+            "Town of Conconully",
+            "Sam Martin",
+            "195",
+            "PO Box 127",
+            "Conconully",
+            "WA",
+            "98819",
+            "Okanogan"
+        ],
+        [
+            "Town of Concrete",
+            "Marla Reed",
+            "810",
+            "PO Box 39",
+            "Concrete",
+            "WA",
+            "98237",
+            "Skagit"
+        ],
+        [
+            "City of Connell",
+            "Lee Barrow",
+            "5175",
+            "PO Box 1200",
+            "Connell",
+            "WA",
+            "99326",
+            "Franklin"
+        ],
+        [
+            "City of Cosmopolis",
+            "Linda Springer",
+            "1680",
+            "PO Box 2007",
+            "Cosmopolis",
+            "WA",
+            "98537",
+            "Grays Harbor"
+        ],
+        [
+            "Town of Coulee City",
+            "ShirleyRae Maes",
+            "560",
+            "PO Box 398",
+            "Coulee City",
+            "WA",
+            "99115",
+            "Grant"
+        ],
+        [
+            "Town of Coulee Dam",
+            "Bob Poch",
+            "1210",
+            "300 Lincoln Ave",
+            "Coulee Dam",
+            "WA",
+            "99116-1419",
+            "Okanogan, Douglas, Grant"
+        ],
+        [
+            "Town of Coupeville",
+            "Molly Hughes",
+            "2020",
+            "4 NE 7th St",
+            "Coupeville",
+            "WA",
+            "98239",
+            "Island"
+        ],
+        [
+            "City of Covington",
+            "Jeff Wagner",
+            "22000",
+            "16720 SE 271st St Ste 100",
+            "Covington",
+            "WA",
+            "98042-7342",
+            "King"
+        ],
+        [
+            "Town of Creston",
+            "Ross Felice",
+            "225",
+            "PO Box 131",
+            "Creston",
+            "WA",
+            "99117",
+            "Lincoln"
+        ],
+        [
+            "Town of Cusick",
+            "Tina Alford",
+            "165",
+            "PO Box 263",
+            "Cusick",
+            "WA",
+            "99119",
+            "Pend Oreille"
+        ],
+        [
+            "Town of Darrington",
+            "Dan Rankin",
+            "1515",
+            "PO Box 397",
+            "Darrington",
+            "WA",
+            "98241",
+            "Snohomish"
+        ],
+        [
+            "City of Davenport",
+            "Jonathan Chapman",
+            "1730",
+            "PO Box 26",
+            "Davenport",
+            "WA",
+            "99122-0026",
+            "Lincoln"
+        ],
+        [
+            "City of Dayton",
+            "Roger Trump",
+            "2445",
+            "111 S 1st St",
+            "Dayton",
+            "WA",
+            "99328-1306",
+            "Columbia"
+        ],
+        [
+            "City of Deer Park",
+            "Timothy Verzal",
+            "5100",
+            "PO Box F",
+            "Deer Park",
+            "WA",
+            "99006",
+            "Spokane"
+        ],
+        [
+            "City of Des Moines",
+            "Traci Buxton",
+            "33400",
+            "21630 11th Ave S",
+            "Des Moines",
+            "WA",
+            "98198-6317",
+            "King"
+        ],
+        [
+            "City of DuPont",
+            "Ronald Frederick",
+            "10180",
+            "1700 Civic Dr",
+            "DuPont",
+            "WA",
+            "98327-9603",
+            "Pierce"
+        ],
+        [
+            "City of Duvall",
+            "Amy Ockerlander",
+            "8780",
+            "PO Box 1300",
+            "Duvall",
+            "WA",
+            "98019",
+            "King"
+        ],
+        [
+            "City of East Wenatchee",
+            "Jerrilea Crawford",
+            "14240",
+            "271 9th St NE",
+            "East Wenatchee",
+            "WA",
+            "98802-4438",
+            "Douglas"
+        ],
+        [
+            "Town of Eatonville",
+            "David Baublits",
+            "2905",
+            "PO Box 309",
+            "Eatonville",
+            "WA",
+            "98328",
+            "Pierce"
+        ],
+        [
+            "City of Edgewood",
+            "Dave Olson",
+            "14080",
+            "2224 104th Ave E",
+            "Edgewood",
+            "WA",
+            "98372-1513",
+            "Pierce"
+        ],
+        [
+            "City of Edmonds",
+            "Mike Rosen",
+            "43420",
+            "121 5th Ave N",
+            "Edmonds",
+            "WA",
+            "98020-3145",
+            "Snohomish"
+        ],
+        [
+            "City of Electric City",
+            "Diane Kohout",
+            "975",
+            "PO Box 130",
+            "Electric City",
+            "WA",
+            "99123",
+            "Grant"
+        ],
+        [
+            "City of Ellensburg",
+            "Rich Elliott",
+            "20970",
+            "501 N Anderson St",
+            "Ellensburg",
+            "WA",
+            "98926-3147",
+            "Kittitas"
+        ],
+        [
+            "City of Elma",
+            "Josh Collette",
+            "3505",
+            "PO BOX 3005",
+            "Elma",
+            "WA",
+            "98541",
+            "Grays Harbor"
+        ],
+        [
+            "Town of Elmer City",
+            "Jesse Tillman",
+            "245",
+            "PO Box 179",
+            "Elmer City",
+            "WA",
+            "99124",
+            "Okanogan"
+        ],
+        [
+            "Town of Endicott",
+            "Dean Marty",
+            "310",
+            "201 C St",
+            "Endicott",
+            "WA",
+            "99125",
+            "Whitman"
+        ],
+        [
+            "City of Entiat",
+            "Renee Swearingen",
+            "1375",
+            "PO Box 228",
+            "Entiat",
+            "WA",
+            "98822",
+            "Chelan"
+        ],
+        [
+            "City of Enumclaw",
+            "Jan Molinaro",
+            "13350",
+            "1339 Griffin Ave",
+            "Enumclaw",
+            "WA",
+            "98022-3011",
+            "King"
+        ],
+        [
+            "City of Ephrata",
+            "Bruce Reim",
+            "8810",
+            "121 Alder St SW",
+            "Ephrata",
+            "WA",
+            "98823-1840",
+            "Grant"
+        ],
+        [
+            "City of Everett",
+            "Cassie Franklin",
+            "114800",
+            "2930 Wetmore Ave Ste 1-A",
+            "Everett",
+            "WA",
+            "98201-4067",
+            "Snohomish"
+        ],
+        [
+            "City of Everson",
+            "John Perry",
+            "3140",
+            "PO Box 315",
+            "Everson",
+            "WA",
+            "98247",
+            "Whatcom"
+        ],
+        [
+            "Town of Fairfield",
+            "David Rafferty",
+            "600",
+            "PO Box 334",
+            "Fairfield",
+            "WA",
+            "99012",
+            "Spokane"
+        ],
+        [
+            "Town of Farmington",
+            "Blanche Rhea",
+            "135",
+            "PO Box 65",
+            "Farmington",
+            "WA",
+            "99128",
+            "Whitman"
+        ],
+        [
+            "City of Federal Way",
+            "Jim Ferrell",
+            "102500",
+            "33325 8th Ave S",
+            "Federal Way",
+            "WA",
+            "98003-6325",
+            "King"
+        ],
+        [
+            "City of Ferndale",
+            "Greg Hansen",
+            "16430",
+            "PO Box 936",
+            "Ferndale",
+            "WA",
+            "98248",
+            "Whatcom"
+        ],
+        [
+            "City of Fife",
+            "Kim Roscoe",
+            "11320",
+            "5411 23rd St E",
+            "Fife",
+            "WA",
+            "98424-2061",
+            "Pierce"
+        ],
+        [
+            "City of Fircrest",
+            "Shannon Reynolds",
+            "7230",
+            "115 Ramsdell St",
+            "Fircrest",
+            "WA",
+            "98466-6912",
+            "Pierce"
+        ],
+        [
+            "City of Forks",
+            "Tim Fletcher",
+            "3415",
+            "500 E Division St",
+            "Forks",
+            "WA",
+            "98331-8618",
+            "Clallam"
+        ],
+        [
+            "Town of Friday Harbor",
+            "Ray Jackson",
+            "2740",
+            "PO Box 219",
+            "Friday Harbor",
+            "WA",
+            "98250",
+            "San Juan"
+        ],
+        [
+            "Town of Garfield",
+            "Jarrod Pfaff",
+            "565",
+            "PO Box 218",
+            "Garfield",
+            "WA",
+            "99130",
+            "Whitman"
+        ],
+        [
+            "City of George",
+            "Juan Villalpando",
+            "900",
+            "PO Box 5277",
+            "George",
+            "WA",
+            "98824",
+            "Grant"
+        ],
+        [
+            "City of Gig Harbor",
+            "Mary Barber",
+            "13090",
+            "3510 Grandview St",
+            "Gig Harbor",
+            "WA",
+            "98335-1214",
+            "Pierce"
+        ],
+        [
+            "City of Gold Bar",
+            "Steven Yarbrough",
+            "2310",
+            "107 5th St",
+            "Gold Bar",
+            "WA",
+            "98251-9275",
+            "Snohomish"
+        ],
+        [
+            "City of Goldendale",
+            "Dave Jones",
+            "3515",
+            "1103 S Columbus Ave",
+            "Goldendale",
+            "WA",
+            "98620-9268",
+            "Klickitat"
+        ],
+        [
+            "City of Grand Coulee",
+            "Ruth Dalton",
+            "955",
+            "PO Box 180",
+            "Grand Coulee",
+            "WA",
+            "99133",
+            "Grant"
+        ],
+        [
+            "City of Grandview",
+            "Ashley Lara",
+            "11680",
+            "207 W 2nd St",
+            "Grandview",
+            "WA",
+            "98930-1360",
+            "Yakima"
+        ],
+        [
+            "City of Granger",
+            "Hilda Gonzalez",
+            "3815",
+            "PO Box 1100",
+            "Granger",
+            "WA",
+            "98932",
+            "Yakima"
+        ],
+        [
+            "City of Granite Falls",
+            "Matt Hartman",
+            "4775",
+            "PO Box 1440",
+            "Granite Falls",
+            "WA",
+            "98252",
+            "Snohomish"
+        ],
+        [
+            "Town of Hamilton",
+            "Mandy Bates",
+            "295",
+            "PO Box 528",
+            "Hamilton",
+            "WA",
+            "98255",
+            "Skagit"
+        ],
+        [
+            "Town of Harrah",
+            "Pat Krueger",
+            "585",
+            "PO Box 10",
+            "Harrah",
+            "WA",
+            "98933",
+            "Yakima"
+        ],
+        [
+            "City of Harrington",
+            "Joe Armand",
+            "435",
+            "PO Box 492",
+            "Harrington",
+            "WA",
+            "99134",
+            "Lincoln"
+        ],
+        [
+            "Town of Hartline",
+            "Andrew Allsbrook",
+            "180",
+            "941 Willard St",
+            "Hartline",
+            "WA",
+            "99135-5134",
+            "Grant"
+        ],
+        [
+            "Town of Hatton",
+            "Rhea Isaac",
+            "167",
+            "150 Bronson St",
+            "Hatton",
+            "WA",
+            "99344-9494",
+            "Adams"
+        ],
+        [
+            "City of Hoquiam",
+            "Benjamin Winkelman",
+            "8800",
+            "609 8th St",
+            "Hoquiam",
+            "WA",
+            "98550-3522",
+            "Grays Harbor"
+        ],
+        [
+            "Town of Hunts Point",
+            "Joseph Sabey",
+            "460",
+            "3000 Hunts Point Rd",
+            "Hunts Point",
+            "WA",
+            "98004-1121",
+            "King"
+        ],
+        [
+            "City of Ilwaco",
+            "Mike Cassinelli",
+            "1115",
+            "PO Box 548",
+            "Ilwaco",
+            "WA",
+            "98624",
+            "Pacific"
+        ],
+        [
+            "Town of Index",
+            "Norman Johnson",
+            "160",
+            "PO Box 88",
+            "Index",
+            "WA",
+            "98256",
+            "Snohomish"
+        ],
+        [
+            "Town of Ione",
+            "Michael Shipley",
+            "430",
+            "PO Box 498",
+            "Ione",
+            "WA",
+            "99139",
+            "Pend Oreille"
+        ],
+        [
+            "City of Issaquah",
+            "Mary Lou Pauly",
+            "41500",
+            "PO Box 1307",
+            "Issaquah",
+            "WA",
+            "98027",
+            "King"
+        ],
+        [
+            "City of Kahlotus",
+            "Michael Robitaille",
+            "145",
+            "PO Box 100",
+            "Kahlotus",
+            "WA",
+            "99335",
+            "Franklin"
+        ],
+        [
+            "City of Kalama",
+            "Mike Reuter",
+            "3160",
+            "PO Box 1007",
+            "Kalama",
+            "WA",
+            "98625",
+            "Cowlitz"
+        ],
+        [
+            "City of Kelso",
+            "Veryl Anderson",
+            "12780",
+            "PO Box 819",
+            "Kelso",
+            "WA",
+            "98626",
+            "Cowlitz"
+        ],
+        [
+            "City of Kenmore",
+            "Nigel Herbig",
+            "24350",
+            "18120 68th Ave NE",
+            "Kenmore",
+            "WA",
+            "98028-2701",
+            "King"
+        ],
+        [
+            "City of Kennewick",
+            "Gretl Crawford",
+            "87120",
+            "PO Box 6108",
+            "Kennewick",
+            "WA",
+            "99336",
+            "Benton"
+        ],
+        [
+            "City of Kent",
+            "Dana Ralph",
+            "140400",
+            "220 Fourth Ave S",
+            "Kent",
+            "WA",
+            "98032-5838",
+            "King"
+        ],
+        [
+            "City of Kettle Falls",
+            "Jesse Garrett",
+            "1640",
+            "PO Box 457",
+            "Kettle Falls",
+            "WA",
+            "99141",
+            "Stevens"
+        ],
+        [
+            "City of Kirkland",
+            "Kelli Curtis",
+            "96710",
+            "123 5th Ave",
+            "Kirkland",
+            "WA",
+            "98033-6121",
+            "King"
+        ],
+        [
+            "City of Kittitas",
+            "Richard Dean Hink Jr.",
+            "1445",
+            "PO Box 719",
+            "Kittitas",
+            "WA",
+            "98934",
+            "Kittitas"
+        ],
+        [
+            "Town of Krupp",
+            "Tracy Lesser",
+            "45",
+            "PO Box 227",
+            "Krupp",
+            "WA",
+            "98832",
+            "Grant"
+        ],
+        [
+            "City of La Center",
+            "Tom Strobehn",
+            "4045",
+            "210 E 4th St",
+            "La Center",
+            "WA",
+            "98629-5430",
+            "Clark"
+        ],
+        [
+            "Town of La Conner",
+            "Marna Hanneman",
+            "995",
+            "PO Box 400",
+            "La Conner",
+            "WA",
+            "98257",
+            "Skagit"
+        ],
+        [
+            "City of Lacey",
+            "Andy Ryder",
+            "60210",
+            "420 College St SE",
+            "Lacey",
+            "WA",
+            "98503",
+            "Thurston"
+        ],
+        [
+            "Town of LaCrosse",
+            "Randy Camp",
+            "295",
+            "PO Box 228",
+            "LaCrosse",
+            "WA",
+            "99143",
+            "Whitman"
+        ],
+        [
+            "City of Lake Forest Park",
+            "Tom French",
+            "13680",
+            "17425 Ballinger Way NE",
+            "Lake Forest Park",
+            "WA",
+            "98155-5556",
+            "King"
+        ],
+        [
+            "City of Lake Stevens",
+            "Brett Gailey",
+            "41540",
+            "PO Box 257",
+            "Lake Stevens",
+            "WA",
+            "98258",
+            "Snohomish"
+        ],
+        [
+            "City of Lakewood",
+            "Jason Whalen",
+            "64620",
+            "6000 Main St SW",
+            "Lakewood",
+            "WA",
+            "98499-5027",
+            "Pierce"
+        ],
+        [
+            "Town of Lamont",
+            "Phyllis Bogner",
+            "85",
+            "302 8th St",
+            "Lamont",
+            "WA",
+            "99017-8771",
+            "Whitman"
+        ],
+        [
+            "City of Langley",
+            "Kennedy Horstman",
+            "1190",
+            "PO Box 366",
+            "Langley",
+            "WA",
+            "98260",
+            "Island"
+        ],
+        [
+            "Town of Latah",
+            "Carole Meissner",
+            "185",
+            "PO Box 130",
+            "Latah",
+            "WA",
+            "99018",
+            "Spokane"
+        ],
+        [
+            "City of Leavenworth",
+            "Carl Florea",
+            "2595",
+            "PO Box 287",
+            "Leavenworth",
+            "WA",
+            "98826",
+            "Chelan"
+        ],
+        [
+            "City of Liberty Lake",
+            "Cris Kaminskas",
+            "13870",
+            "22710 E Country Vista Dr",
+            "Liberty Lake",
+            "WA",
+            "99019-7592",
+            "Spokane"
+        ],
+        [
+            "Town of Lind",
+            "Paula Bell",
+            "535",
+            "PO Box F",
+            "Lind",
+            "WA",
+            "99341",
+            "Adams"
+        ],
+        [
+            "City of Long Beach",
+            "Susan Svendsen",
+            "1745",
+            "PO Box 310",
+            "Long Beach",
+            "WA",
+            "98631",
+            "Pacific"
+        ],
+        [
+            "City of Longview",
+            "Spencer Boudreau",
+            "38230",
+            "PO Box 128",
+            "Longview",
+            "WA",
+            "98632",
+            "Cowlitz"
+        ],
+        [
+            "Town of Lyman",
+            "Eddie Hills",
+            "430",
+            "PO Box 1248",
+            "Lyman",
+            "WA",
+            "98263",
+            "Skagit"
+        ],
+        [
+            "City of Lynden",
+            "Scott Korthuis",
+            "16710",
+            "PO Box 650",
+            "Lynden",
+            "WA",
+            "98264",
+            "Whatcom"
+        ],
+        [
+            "City of Lynnwood",
+            "Christine Frizzell",
+            "41500",
+            "19100 44th Ave W",
+            "Lynnwood",
+            "WA",
+            "98036-5635",
+            "Snohomish"
+        ],
+        [
+            "City of Mabton",
+            "Rachel Ruelas",
+            "1965",
+            "PO Box 655",
+            "Mabton",
+            "WA",
+            "98935",
+            "Yakima"
+        ],
+        [
+            "Town of Malden",
+            "Dan Harwood",
+            "125",
+            "PO Box 248",
+            "Malden",
+            "WA",
+            "99149",
+            "Whitman"
+        ],
+        [
+            "Town of Mansfield",
+            "Clint Wall",
+            "335",
+            "PO Box 218",
+            "Mansfield",
+            "WA",
+            "98830",
+            "Douglas"
+        ],
+        [
+            "City of Maple Valley",
+            "Sean Kelly",
+            "29320",
+            "PO Box 320",
+            "Maple Valley",
+            "WA",
+            "98038-0320",
+            "King"
+        ],
+        [
+            "Town of Marcus",
+            "Christopher Fox",
+            "215",
+            "PO Box 98",
+            "Marcus",
+            "WA",
+            "99151",
+            "Stevens"
+        ],
+        [
+            "City of Marysville",
+            "Jon Nehring",
+            "74390",
+            "501 Delta Ave",
+            "Marysville",
+            "WA",
+            "98270",
+            "Snohomish"
+        ],
+        [
+            "City of Mattawa",
+            "Maria Celaya",
+            "3875",
+            "521 Government Road",
+            "Mattawa",
+            "WA",
+            "99349",
+            "Grant"
+        ],
+        [
+            "City of McCleary",
+            "Chris Miller",
+            "2085",
+            "100 S 3rd St",
+            "McCleary",
+            "WA",
+            "98557-9652",
+            "Grays Harbor"
+        ],
+        [
+            "City of Medical Lake",
+            "Terri Cooper",
+            "4835",
+            "PO Box 369",
+            "Medical Lake",
+            "WA",
+            "99022",
+            "Spokane"
+        ],
+        [
+            "City of Medina",
+            "Jessica Rossman",
+            "2920",
+            "PO Box 144",
+            "Medina",
+            "WA",
+            "98039",
+            "King"
+        ],
+        [
+            "City of Mercer Island",
+            "Salim Nice",
+            "25830",
+            "9611 SE 36th St",
+            "Mercer Island",
+            "WA",
+            "98040-3732",
+            "King"
+        ],
+        [
+            "City of Mesa",
+            "Jim Cronenwett",
+            "400",
+            "PO Box 146",
+            "Mesa",
+            "WA",
+            "99343",
+            "Franklin"
+        ],
+        [
+            "Town of Metaline",
+            "Peter Daggett",
+            "160",
+            "PO Box 85",
+            "Metaline",
+            "WA",
+            "99152",
+            "Pend Oreille"
+        ],
+        [
+            "Town of Metaline Falls",
+            "Tara Leininger",
+            "275",
+            "PO Box 277",
+            "Metaline Falls",
+            "WA",
+            "99153",
+            "Pend Oreille"
+        ],
+        [
+            "City of Mill Creek",
+            "Brian Holtzclaw",
+            "21630",
+            "15728 Main St",
+            "Mill Creek",
+            "WA",
+            "98012-1518",
+            "Snohomish"
+        ],
+        [
+            "City of Millwood",
+            "Kevin Freeman",
+            "1925",
+            "9103 E Frederick Ave",
+            "Millwood",
+            "WA",
+            "99206",
+            "Spokane"
+        ],
+        [
+            "City of Milton",
+            "Shanna Styron-Sherrell",
+            "8755",
+            "1000 Laurel St",
+            "Milton",
+            "WA",
+            "98354-8887",
+            "Pierce, King"
+        ],
+        [
+            "City of Monroe",
+            "Geoffrey Thomas",
+            "20830",
+            "806 W Main St",
+            "Monroe",
+            "WA",
+            "98272-2125",
+            "Snohomish"
+        ],
+        [
+            "City of Montesano",
+            "Tyler Trimble",
+            "4135",
+            "112 N Main St",
+            "Montesano",
+            "WA",
+            "98563-3707",
+            "Grays Harbor"
+        ],
+        [
+            "City of Morton",
+            "Ricky Mead",
+            "1085",
+            "PO Box 1089",
+            "Morton",
+            "WA",
+            "98356",
+            "Lewis"
+        ],
+        [
+            "City of Moses Lake",
+            "Dustin Swartz",
+            "27070",
+            "PO Box 1579",
+            "Moses Lake",
+            "WA",
+            "98837",
+            "Grant"
+        ],
+        [
+            "City of Mossyrock",
+            "Randall Sasser",
+            "800",
+            "PO Box 96",
+            "Mossyrock",
+            "WA",
+            "98564",
+            "Lewis"
+        ],
+        [
+            "City of Mount Vernon",
+            "Peter Donovan",
+            "35800",
+            "910 Cleveland Ave",
+            "Mount Vernon",
+            "WA",
+            "98273",
+            "Skagit"
+        ],
+        [
+            "City of Mountlake Terrace",
+            "Kyoko Matsumoto Wright",
+            "24260",
+            "PO Box 72",
+            "Mountlake Terrace",
+            "WA",
+            "98043",
+            "Snohomish"
+        ],
+        [
+            "City of Moxee",
+            "Leroy Lenseigne",
+            "4820",
+            "PO Box 249",
+            "Moxee",
+            "WA",
+            "98936",
+            "Yakima"
+        ],
+        [
+            "City of Mukilteo",
+            "Joe Marine",
+            "21590",
+            "11930 Cyrus Way",
+            "Mukilteo",
+            "WA",
+            "98275-5408",
+            "Snohomish"
+        ],
+        [
+            "Town of Naches",
+            "Bill Davis",
+            "1125",
+            "PO Box 95",
+            "Naches",
+            "WA",
+            "98937",
+            "Yakima"
+        ],
+        [
+            "City of Napavine",
+            "Shawn O'Neill",
+            "2040",
+            "PO Box 810",
+            "Napavine",
+            "WA",
+            "98565",
+            "Lewis"
+        ],
+        [
+            "Town of Nespelem",
+            "Darcy Epperson",
+            "185",
+            "PO Box 240",
+            "Nespelem",
+            "WA",
+            "99155",
+            "Okanogan"
+        ],
+        [
+            "City of Newcastle",
+            "Robert Clark",
+            "13750",
+            "12835 Newcastle Way #200",
+            "Newcastle",
+            "WA",
+            "98056-1316",
+            "King"
+        ],
+        [
+            "City of Newport",
+            "Keith Campbell",
+            "2140",
+            "200 S Washington Ave",
+            "Newport",
+            "WA",
+            "99156-9670",
+            "Pend Oreille"
+        ],
+        [
+            "City of Nooksack",
+            "Kevin Hester",
+            "1670",
+            "103 W Madison St",
+            "Nooksack",
+            "WA",
+            "98276-7048",
+            "Whatcom"
+        ],
+        [
+            "City of Normandy Park",
+            "Eric Zimmerman",
+            "6855",
+            "801 SW 174th St",
+            "Normandy Park",
+            "WA",
+            "98166-3679",
+            "King"
+        ],
+        [
+            "City of North Bend",
+            "Mary Miller",
+            "8260",
+            "920 SE Cedar Falls Way",
+            "North Bend",
+            "WA",
+            "98045",
+            "King"
+        ],
+        [
+            "City of North Bonneville",
+            "Brian Sabo",
+            "985",
+            "PO Box 7",
+            "North Bonneville",
+            "WA",
+            "98639",
+            "Skamania"
+        ],
+        [
+            "Town of Northport",
+            "Karene Balcom",
+            "295",
+            "PO Box 177",
+            "Northport",
+            "WA",
+            "99157",
+            "Stevens"
+        ],
+        [
+            "City of Oak Harbor",
+            "Ronnie Wright",
+            "24900",
+            "865 SE Barrington Dr",
+            "Oak Harbor",
+            "WA",
+            "98277-3280",
+            "Island"
+        ],
+        [
+            "Town of Oakesdale",
+            "Dennis Palmer",
+            "400",
+            "PO Box 246",
+            "Oakesdale",
+            "WA",
+            "99158",
+            "Whitman"
+        ],
+        [
+            "City of Oakville",
+            "Anthony Smith",
+            "720",
+            "PO Box D",
+            "Oakville",
+            "WA",
+            "98568",
+            "Grays Harbor"
+        ],
+        [
+            "City of Ocean Shores",
+            "Frank Elduen",
+            "7630",
+            "PO Box 909",
+            "Ocean Shores",
+            "WA",
+            "98569",
+            "Grays Harbor"
+        ],
+        [
+            "Town of Odessa",
+            "William Crossley",
+            "895",
+            "PO Box 218",
+            "Odessa",
+            "WA",
+            "99159",
+            "Lincoln"
+        ],
+        [
+            "City of Okanogan",
+            "Wayne Turner",
+            "2420",
+            "PO Box 752",
+            "Okanogan",
+            "WA",
+            "98840",
+            "Okanogan"
+        ],
+        [
+            "City of Olympia",
+            "Dontae Payne",
+            "57450",
+            "PO Box 1967",
+            "Olympia",
+            "WA",
+            "98507",
+            "Thurston"
+        ],
+        [
+            "City of Omak",
+            "Cindy Gagne",
+            "4980",
+            "PO Box 72",
+            "Omak",
+            "WA",
+            "98841",
+            "Okanogan"
+        ],
+        [
+            "City of Oroville",
+            "Edward Naillon",
+            "1815",
+            "PO Box 2200",
+            "Oroville",
+            "WA",
+            "98844",
+            "Okanogan"
+        ],
+        [
+            "City of Orting",
+            "Joshua Penner",
+            "9125",
+            "PO Box 489",
+            "Orting",
+            "WA",
+            "98360",
+            "Pierce"
+        ],
+        [
+            "City of Othello",
+            "Shawn Logan",
+            "9145",
+            "500 E Main St",
+            "Othello",
+            "WA",
+            "99344-1149",
+            "Adams"
+        ],
+        [
+            "City of Pacific",
+            "Vic Kave",
+            "7270",
+            "100 3rd Ave SE",
+            "Pacific",
+            "WA",
+            "98047-1349",
+            "King, Pierce"
+        ],
+        [
+            "City of Palouse",
+            "Tim Sievers",
+            "1055",
+            "PO Box 248",
+            "Palouse",
+            "WA",
+            "99161",
+            "Whitman"
+        ],
+        [
+            "City of Pasco",
+            "Pete Serrano",
+            "82220",
+            "PO Box 293",
+            "Pasco",
+            "WA",
+            "99301",
+            "Franklin"
+        ],
+        [
+            "City of Pateros",
+            "Kelly Hook",
+            "600",
+            "PO Box 8",
+            "Pateros",
+            "WA",
+            "98846",
+            "Okanogan"
+        ],
+        [
+            "Town of Pe Ell",
+            "Lonnie Willey",
+            "655",
+            "PO Box 215",
+            "Pe Ell",
+            "WA",
+            "98572",
+            "Lewis"
+        ],
+        [
+            "City of Pomeroy",
+            "Jack Peasley",
+            "1415",
+            "PO Box 370",
+            "Pomeroy",
+            "WA",
+            "99347",
+            "Garfield"
+        ],
+        [
+            "City of Port Angeles",
+            "Kate Dexter",
+            "20410",
+            "321 E 5th St",
+            "Port Angeles",
+            "WA",
+            "98362-3206",
+            "Clallam"
+        ],
+        [
+            "City of Port Orchard",
+            "Rob Putaansuu",
+            "18300",
+            "216 Prospect St",
+            "Port Orchard",
+            "WA",
+            "98366-5326",
+            "Kitsap"
+        ],
+        [
+            "City of Port Townsend",
+            "David Faber",
+            "10530",
+            "250 Madison St Ste 2",
+            "Port Townsend",
+            "WA",
+            "98368-5738",
+            "Jefferson"
+        ],
+        [
+            "City of Poulsbo",
+            "Becky Erickson",
+            "13010",
+            "200 NE Moe St",
+            "Poulsbo",
+            "WA",
+            "98370-7347",
+            "Kitsap"
+        ],
+        [
+            "City of Prescott",
+            "Brent (Jay) Potts",
+            "375",
+            "PO Box 27",
+            "Prescott",
+            "WA",
+            "99348",
+            "Walla Walla"
+        ],
+        [
+            "City of Prosser",
+            "Gary Vegar",
+            "6610",
+            "PO Box 1639",
+            "Prosser",
+            "WA",
+            "99350",
+            "Benton"
+        ],
+        [
+            "City of Pullman",
+            "Francis Benjamin",
+            "33680",
+            "190 SE Crestview St Bld A",
+            "Pullman",
+            "WA",
+            "99163",
+            "Whitman"
+        ],
+        [
+            "City of Puyallup",
+            "Jim Kastama",
+            "43410",
+            "333 S Meridian",
+            "Puyallup",
+            "WA",
+            "98371-5904",
+            "Pierce"
+        ],
+        [
+            "City of Quincy",
+            "Paul Worley",
+            "8220",
+            "PO Box 338",
+            "Quincy",
+            "WA",
+            "98848",
+            "Grant"
+        ],
+        [
+            "City of Rainier",
+            "Robert Shaw",
+            "2565",
+            "PO Box 258",
+            "Rainier",
+            "WA",
+            "98576",
+            "Thurston"
+        ],
+        [
+            "City of Raymond",
+            "Dee Roberts",
+            "3160",
+            "230 2nd St",
+            "Raymond",
+            "WA",
+            "98577-2406",
+            "Pacific"
+        ],
+        [
+            "Town of Reardan",
+            "Gail Daniels",
+            "655",
+            "PO Box 228",
+            "Reardan",
+            "WA",
+            "99029",
+            "Lincoln"
+        ],
+        [
+            "City of Redmond",
+            "Angela Birney",
+            "80040",
+            "PO Box 97010",
+            "Redmond",
+            "WA",
+            "98073",
+            "King"
+        ],
+        [
+            "City of Renton",
+            "Armondo Pavone",
+            "108800",
+            "1055 S Grady Way",
+            "Renton",
+            "WA",
+            "98057-3232",
+            "King"
+        ],
+        [
+            "City of Republic",
+            "Gabriel Becklin",
+            "1005",
+            "PO Box 331",
+            "Republic",
+            "WA",
+            "99166",
+            "Ferry"
+        ],
+        [
+            "City of Richland",
+            "Theresa Richardson",
+            "64190",
+            "625 Swift Blvd  Attn: AP MS-05",
+            "Richland",
+            "WA",
+            "99352-3510",
+            "Benton"
+        ],
+        [
+            "City of Ridgefield",
+            "Ron Onslow",
+            "15790",
+            "PO Box 608",
+            "Ridgefield",
+            "WA",
+            "98642",
+            "Clark"
+        ],
+        [
+            "City of Ritzville",
+            "Scott Yaeger",
+            "1790",
+            "216 E Main Ave",
+            "Ritzville",
+            "WA",
+            "99169-1422",
+            "Adams"
+        ],
+        [
+            "Town of Riverside",
+            "Josh Crowfoot",
+            "325",
+            "PO Box 188",
+            "Riverside",
+            "WA",
+            "98849",
+            "Okanogan"
+        ],
+        [
+            "City of Rock Island",
+            "Randy Agnew",
+            "1680",
+            "PO Box 99",
+            "Rock Island",
+            "WA",
+            "98850",
+            "Douglas"
+        ],
+        [
+            "Town of Rockford",
+            "Carrie Roecks",
+            "605",
+            "PO Box 49",
+            "Rockford",
+            "WA",
+            "99030",
+            "Spokane"
+        ],
+        [
+            "Town of Rosalia",
+            "Leland Root",
+            "585",
+            "PO Box 277",
+            "Rosalia",
+            "WA",
+            "99170",
+            "Whitman"
+        ],
+        [
+            "City of Roslyn",
+            "Jeff Adams",
+            "965",
+            "PO Box 451",
+            "Roslyn",
+            "WA",
+            "98941",
+            "Kittitas"
+        ],
+        [
+            "City of Roy",
+            "Kimber Ivy",
+            "815",
+            "PO Box 700",
+            "Roy",
+            "WA",
+            "98580",
+            "Pierce"
+        ],
+        [
+            "City of Royal City",
+            "Kent Andersen",
+            "1960",
+            "PO Box 1239",
+            "Royal City",
+            "WA",
+            "99357",
+            "Grant"
+        ],
+        [
+            "City of Ruston",
+            "Bruce Hopkins",
+            "1065",
+            "5219 N Shirley St",
+            "Ruston",
+            "WA",
+            "98407-6512",
+            "Pierce"
+        ],
+        [
+            "City of Sammamish",
+            "Kali Clark",
+            "68410",
+            "801 228th Ave SE",
+            "Sammamish",
+            "WA",
+            "98075",
+            "King"
+        ],
+        [
+            "City of SeaTac",
+            "Mohamed Egal",
+            "32710",
+            "4800 S 188th St Ste 100",
+            "SeaTac",
+            "WA",
+            "98188-8605",
+            "King"
+        ],
+        [
+            "City of Seattle",
+            "Bruce Harrell",
+            "797700",
+            "PO Box 34025",
+            "Seattle",
+            "WA",
+            "98124",
+            "King"
+        ],
+        [
+            "City of Sedro-Woolley",
+            "Julia Johnson",
+            "13080",
+            "325 Metcalf St",
+            "Sedro-Woolley",
+            "WA",
+            "98284",
+            "Skagit"
+        ],
+        [
+            "City of Selah",
+            "Roger Bell",
+            "8620",
+            "115 W Naches Ave",
+            "Selah",
+            "WA",
+            "98942-1303",
+            "Yakima"
+        ],
+        [
+            "City of Sequim",
+            "Brandon Janisse",
+            "8405",
+            "152 W Cedar St",
+            "Sequim",
+            "WA",
+            "98382-3317",
+            "Clallam"
+        ],
+        [
+            "City of Shelton",
+            "Eric Onisko",
+            "10350",
+            "525 W Cota St",
+            "Shelton",
+            "WA",
+            "98584-2239",
+            "Mason"
+        ],
+        [
+            "City of Shoreline",
+            "Chris Roberts",
+            "61910",
+            "17500 Midvale Ave N",
+            "Shoreline",
+            "WA",
+            "98133",
+            "King"
+        ],
+        [
+            "Town of Skykomish",
+            "Henry Sladek",
+            "165",
+            "PO Box 308",
+            "Skykomish",
+            "WA",
+            "98288",
+            "King"
+        ],
+        [
+            "City of Snohomish",
+            "Linda Redmon",
+            "10350",
+            "116 Union Ave",
+            "Snohomish",
+            "WA",
+            "98290-2943",
+            "Snohomish"
+        ],
+        [
+            "City of Snoqualmie",
+            "Katherine Ross",
+            "14520",
+            "PO Box 987",
+            "Snoqualmie",
+            "WA",
+            "98065",
+            "King"
+        ],
+        [
+            "City of Soap Lake",
+            "Peter Sharp",
+            "1795",
+            "PO Box 1270",
+            "Soap Lake",
+            "WA",
+            "98851",
+            "Grant"
+        ],
+        [
+            "City of South Bend",
+            "Julie Struck",
+            "1745",
+            "PO Box 9",
+            "South Bend",
+            "WA",
+            "98586",
+            "Pacific"
+        ],
+        [
+            "Town of South Cle Elum",
+            "James DeVere",
+            "570",
+            "PO Box 160",
+            "South Cle Elum",
+            "WA",
+            "98943",
+            "Kittitas"
+        ],
+        [
+            "Town of South Prairie",
+            "Carolyn Norris",
+            "625",
+            "PO Box 870",
+            "South Prairie",
+            "WA",
+            "98385",
+            "Pierce"
+        ],
+        [
+            "Town of Spangle",
+            "Melissa Holling",
+            "285",
+            "PO Box 147",
+            "Spangle",
+            "WA",
+            "99031",
+            "Spokane"
+        ],
+        [
+            "City of Spokane",
+            "Lisa Brown",
+            "233000",
+            "808 W Spokane Falls Blvd",
+            "Spokane",
+            "WA",
+            "99201-3333",
+            "Spokane"
+        ],
+        [
+            "City of Spokane Valley",
+            "Pam Haley",
+            "108800",
+            "10210 E Sprague Ave",
+            "Spokane Valley",
+            "WA",
+            "99206-3682",
+            "Spokane"
+        ],
+        [
+            "City of Sprague",
+            "Michael Coombs",
+            "500",
+            "119 W Second St",
+            "Sprague",
+            "WA",
+            "99032",
+            "Lincoln"
+        ],
+        [
+            "Town of Springdale",
+            "Stefany Smith",
+            "295",
+            "PO Box 220",
+            "Springdale",
+            "WA",
+            "99173",
+            "Stevens"
+        ],
+        [
+            "Town of St John",
+            "Michael Webb",
+            "605",
+            "PO Box 298",
+            "St John",
+            "WA",
+            "99171",
+            "Whitman"
+        ],
+        [
+            "City of Stanwood",
+            "Sid Roberts",
+            "8865",
+            "10220 270th St NW",
+            "Stanwood",
+            "WA",
+            "98292-8022",
+            "Snohomish"
+        ],
+        [
+            "Town of Starbuck",
+            "Zonia Dedloff",
+            "120",
+            "PO Box 276",
+            "Starbuck",
+            "WA",
+            "99359",
+            "Columbia"
+        ],
+        [
+            "Town of Steilacoom",
+            "Dick Muri",
+            "6845",
+            "1030 Roe St",
+            "Steilacoom",
+            "WA",
+            "98388-4010",
+            "Pierce"
+        ],
+        [
+            "City of Stevenson",
+            "Scott Anderson",
+            "1590",
+            "PO Box 371",
+            "Stevenson",
+            "WA",
+            "98648",
+            "Skamania"
+        ],
+        [
+            "City of Sultan",
+            "Russell Wiita",
+            "7160",
+            "PO Box 1199",
+            "Sultan",
+            "WA",
+            "98294",
+            "Snohomish"
+        ],
+        [
+            "City of Sumas",
+            "Bruce Bosch",
+            "1835",
+            "PO Box 9",
+            "Sumas",
+            "WA",
+            "98295",
+            "Whatcom"
+        ],
+        [
+            "City of Sumner",
+            "Kathy Hayden",
+            "11040",
+            "1104 Maple St Ste 200",
+            "Sumner",
+            "WA",
+            "98390-1407",
+            "Pierce"
+        ],
+        [
+            "City of Sunnyside",
+            "Dean Broersma",
+            "16570",
+            "818 E Edison Ave",
+            "Sunnyside",
+            "WA",
+            "98944-2206",
+            "Yakima"
+        ],
+        [
+            "City of Tacoma",
+            "Victoria Woodards",
+            "225100",
+            "747 Market St",
+            "Tacoma",
+            "WA",
+            "98402-3701",
+            "Pierce"
+        ],
+        [
+            "City of Tekoa",
+            "Roy Schulz",
+            "820",
+            "PO Box 927",
+            "Tekoa",
+            "WA",
+            "99033",
+            "Whitman"
+        ],
+        [
+            "City of Tenino",
+            "Dave Watterson",
+            "2070",
+            "PO Box 4019",
+            "Tenino",
+            "WA",
+            "98589",
+            "Thurston"
+        ],
+        [
+            "City of Tieton",
+            "Robert Adams",
+            "1600",
+            "PO Box 357",
+            "Tieton",
+            "WA",
+            "98947",
+            "Yakima"
+        ],
+        [
+            "City of Toledo",
+            "Cherie Devore",
+            "700",
+            "PO Box 236",
+            "Toledo",
+            "WA",
+            "98591",
+            "Lewis"
+        ],
+        [
+            "City of Tonasket",
+            "René Maldonado",
+            "1085",
+            "PO Box 487",
+            "Tonasket",
+            "WA",
+            "98855",
+            "Okanogan"
+        ],
+        [
+            "City of Toppenish",
+            "Elpidia Saavedra",
+            "8915",
+            "21 W 1st Ave",
+            "Toppenish",
+            "WA",
+            "98948-1524",
+            "Yakima"
+        ],
+        [
+            "City of Tukwila",
+            "Thomas McLeod",
+            "22930",
+            "6200 Southcenter Blvd",
+            "Tukwila",
+            "WA",
+            "98188-2544",
+            "King"
+        ],
+        [
+            "City of Tumwater",
+            "Debbie Sullivan",
+            "27470",
+            "555 Israel Rd SW",
+            "Tumwater",
+            "WA",
+            "98501-6515",
+            "Thurston"
+        ],
+        [
+            "Town of Twisp",
+            "Hans Smith",
+            "1095",
+            "PO Box 278",
+            "Twisp",
+            "WA",
+            "98856",
+            "Okanogan"
+        ],
+        [
+            "City of Union Gap",
+            "John Hodkinson",
+            "6660",
+            "PO Box 3008",
+            "Union Gap",
+            "WA",
+            "98903-0008",
+            "Yakima"
+        ],
+        [
+            "Town of Uniontown",
+            "Mike Shore",
+            "400",
+            "PO Box 87",
+            "Uniontown",
+            "WA",
+            "99179",
+            "Whitman"
+        ],
+        [
+            "City of University Place",
+            "Javier Figueroa",
+            "35970",
+            "3609 Market Pl W Ste 200",
+            "University Place",
+            "WA",
+            "98466-4488",
+            "Pierce"
+        ],
+        [
+            "City of Vader",
+            "Joseph Schey",
+            "665",
+            "PO Box 189",
+            "Vader",
+            "WA",
+            "98593",
+            "Lewis"
+        ],
+        [
+            "City of Vancouver",
+            "Anne McEnerny-Ogle",
+            "202600",
+            "PO Box 1995",
+            "Vancouver",
+            "WA",
+            "98668",
+            "Clark"
+        ],
+        [
+            "City of Waitsburg",
+            "Marty Dunn",
+            "1185",
+            "PO Box 35",
+            "Waitsburg",
+            "WA",
+            "99361",
+            "Walla Walla"
+        ],
+        [
+            "City of Walla Walla",
+            "Tom Scribner",
+            "34580",
+            "15 N 3rd Ave",
+            "Walla Walla",
+            "WA",
+            "99362-1859",
+            "Walla Walla"
+        ],
+        [
+            "City of Wapato",
+            "Margaret Estrada",
+            "4625",
+            "205 E 3rd St",
+            "Wapato",
+            "WA",
+            "98951-1326",
+            "Yakima"
+        ],
+        [
+            "City of Warden",
+            "Rosaelia Martinez",
+            "2750",
+            "121 S Main St",
+            "Warden",
+            "WA",
+            "98857-9651",
+            "Grant"
+        ],
+        [
+            "City of Washougal",
+            "David Stuebe",
+            "18150",
+            "1701 C St",
+            "Washougal",
+            "WA",
+            "98671-2333",
+            "Clark"
+        ],
+        [
+            "Town of Washtucna",
+            "Brett Guske",
+            "210",
+            "165 S Main Street",
+            "Washtucna",
+            "WA",
+            "99371",
+            "Adams"
+        ],
+        [
+            "Town of Waterville",
+            "Loyd Smith",
+            "1150",
+            "PO Box 580",
+            "Waterville",
+            "WA",
+            "98858",
+            "Douglas"
+        ],
+        [
+            "Town of Waverly",
+            "Paul Curtis",
+            "125",
+            "PO Box 37",
+            "Waverly",
+            "WA",
+            "99039",
+            "Spokane"
+        ],
+        [
+            "City of Wenatchee",
+            "Mike Poirier",
+            "36040",
+            "PO Box 519",
+            "Wenatchee",
+            "WA",
+            "98807-0519",
+            "Chelan"
+        ],
+        [
+            "City of West Richland",
+            "Brent Gerry",
+            "18280",
+            "3100 Belmont Blvd",
+            "West Richland",
+            "WA",
+            "99353-7865",
+            "Benton"
+        ],
+        [
+            "City of Westport",
+            "Ed Welter",
+            "2325",
+            "PO Box 505",
+            "Westport",
+            "WA",
+            "98595",
+            "Grays Harbor"
+        ],
+        [
+            "City of White Salmon",
+            "Marla Keethler",
+            "2550",
+            "PO Box 2139",
+            "White Salmon",
+            "WA",
+            "98672",
+            "Klickitat"
+        ],
+        [
+            "Town of Wilbur",
+            "Erica Hearrean",
+            "900",
+            "PO Box 214",
+            "Wilbur",
+            "WA",
+            "99185",
+            "Lincoln"
+        ],
+        [
+            "Town of Wilkeson",
+            "Jeff Sellers",
+            "500",
+            "PO Box 89",
+            "Wilkeson",
+            "WA",
+            "98396",
+            "Pierce"
+        ],
+        [
+            "Town of Wilson Creek",
+            "Robert Herron",
+            "205",
+            "PO Box 162",
+            "Wilson Creek",
+            "WA",
+            "98860",
+            "Grant"
+        ],
+        [
+            "City of Winlock",
+            "Brandon Svenson",
+            "2465",
+            "PO Box 777",
+            "Winlock",
+            "WA",
+            "98596",
+            "Lewis"
+        ],
+        [
+            "Town of Winthrop",
+            "Sally Ranzau",
+            "590",
+            "PO Box 459",
+            "Winthrop",
+            "WA",
+            "98862",
+            "Okanogan"
+        ],
+        [
+            "City of Woodinville",
+            "Michael Millman",
+            "13900",
+            "17301 133rd Ave NE",
+            "Woodinville",
+            "WA",
+            "98072-8563",
+            "King"
+        ],
+        [
+            "City of Woodland",
+            "Todd Dinehart",
+            "6575",
+            "PO Box 9",
+            "Woodland",
+            "WA",
+            "98674",
+            "Cowlitz, Clark"
+        ],
+        [
+            "Town of Woodway",
+            "Mike Quinn",
+            "1345",
+            "23920 113th Pl W",
+            "Woodway",
+            "WA",
+            "98020-5205",
+            "Snohomish"
+        ],
+        [
+            "Town of Yacolt",
+            "Ian Shealy",
+            "1670",
+            "PO Box 160",
+            "Yacolt",
+            "WA",
+            "98675",
+            "Clark"
+        ],
+        [
+            "City of Yakima",
+            "Patricia Byers",
+            "99370",
+            "129 N 2nd St",
+            "Yakima",
+            "WA",
+            "98901-2613",
+            "Yakima"
+        ],
+        [
+            "Town of Yarrow Point",
+            "Katy Harris",
+            "1135",
+            "4030 95th Ave NE",
+            "Yarrow Point",
+            "WA",
+            "98004-1358",
+            "King"
+        ],
+        [
+            "City of Yelm",
+            "Joe DePinto",
+            "10880",
+            "106 Second St SE",
+            "Yelm",
+            "WA",
+            "98597",
+            "Thurston"
+        ],
+        [
+            "City of Zillah",
+            "Scott Carmack",
+            "3215",
+            "PO Box 475",
+            "Zillah",
+            "WA",
+            "98953",
+            "Yakima"
+        ]
+    ],
+    "fields": [
+        "Member",
+        "Mayor",
+        "Population",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "County(ies)"
+    ]
+}
