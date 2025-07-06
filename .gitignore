@@ -3,4 +3,5 @@ dist/
 .eslintrc
 .prettierrc
 pack.code-snippets
-coda_sdk_docs/
+coda_sdk_docs/.DS_Store
+.DS_Store
