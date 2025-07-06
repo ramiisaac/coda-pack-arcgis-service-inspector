@@ -197,25 +197,25 @@ var require_types = __commonJS({
       PackCategory2["Travel"] = "Travel";
       PackCategory2["Weather"] = "Weather";
     })(PackCategory || (exports2.PackCategory = PackCategory = {}));
-    var AuthenticationType2;
-    (function(AuthenticationType3) {
-      AuthenticationType3["None"] = "None";
-      AuthenticationType3["HeaderBearerToken"] = "HeaderBearerToken";
-      AuthenticationType3["CustomHeaderToken"] = "CustomHeaderToken";
-      AuthenticationType3["MultiHeaderToken"] = "MultiHeaderToken";
-      AuthenticationType3["QueryParamToken"] = "QueryParamToken";
-      AuthenticationType3["MultiQueryParamToken"] = "MultiQueryParamToken";
-      AuthenticationType3["OAuth2"] = "OAuth2";
-      AuthenticationType3["OAuth2ClientCredentials"] = "OAuth2ClientCredentials";
-      AuthenticationType3["WebBasic"] = "WebBasic";
-      AuthenticationType3["Custom"] = "Custom";
-      AuthenticationType3["AWSAccessKey"] = "AWSAccessKey";
-      AuthenticationType3["AWSAssumeRole"] = "AWSAssumeRole";
-      AuthenticationType3["CodaApiHeaderBearerToken"] = "CodaApiHeaderBearerToken";
-      AuthenticationType3["GoogleDomainWideDelegation"] = "GoogleDomainWideDelegation";
-      AuthenticationType3["GoogleServiceAccount"] = "GoogleServiceAccount";
-      AuthenticationType3["Various"] = "Various";
-    })(AuthenticationType2 || (exports2.AuthenticationType = AuthenticationType2 = {}));
+    var AuthenticationType;
+    (function(AuthenticationType2) {
+      AuthenticationType2["None"] = "None";
+      AuthenticationType2["HeaderBearerToken"] = "HeaderBearerToken";
+      AuthenticationType2["CustomHeaderToken"] = "CustomHeaderToken";
+      AuthenticationType2["MultiHeaderToken"] = "MultiHeaderToken";
+      AuthenticationType2["QueryParamToken"] = "QueryParamToken";
+      AuthenticationType2["MultiQueryParamToken"] = "MultiQueryParamToken";
+      AuthenticationType2["OAuth2"] = "OAuth2";
+      AuthenticationType2["OAuth2ClientCredentials"] = "OAuth2ClientCredentials";
+      AuthenticationType2["WebBasic"] = "WebBasic";
+      AuthenticationType2["Custom"] = "Custom";
+      AuthenticationType2["AWSAccessKey"] = "AWSAccessKey";
+      AuthenticationType2["AWSAssumeRole"] = "AWSAssumeRole";
+      AuthenticationType2["CodaApiHeaderBearerToken"] = "CodaApiHeaderBearerToken";
+      AuthenticationType2["GoogleDomainWideDelegation"] = "GoogleDomainWideDelegation";
+      AuthenticationType2["GoogleServiceAccount"] = "GoogleServiceAccount";
+      AuthenticationType2["Various"] = "Various";
+    })(AuthenticationType || (exports2.AuthenticationType = AuthenticationType = {}));
     var PostSetupType;
     (function(PostSetupType2) {
       PostSetupType2["SetEndpoint"] = "SetEndPoint";
@@ -334,58 +334,58 @@ var require_api_types = __commonJS({
       type: "array",
       items: Type.file
     };
-    var ParameterType2;
-    (function(ParameterType3) {
-      ParameterType3["String"] = "string";
-      ParameterType3["Number"] = "number";
-      ParameterType3["Boolean"] = "boolean";
-      ParameterType3["Date"] = "date";
-      ParameterType3["Html"] = "html";
-      ParameterType3["Image"] = "image";
-      ParameterType3["File"] = "file";
-      ParameterType3["Markdown"] = "markdown";
-      ParameterType3["StringArray"] = "stringArray";
-      ParameterType3["SparseStringArray"] = "sparseStringArray";
-      ParameterType3["NumberArray"] = "numberArray";
-      ParameterType3["SparseNumberArray"] = "sparseNumberArray";
-      ParameterType3["BooleanArray"] = "booleanArray";
-      ParameterType3["SparseBooleanArray"] = "sparseBooleanArray";
-      ParameterType3["DateArray"] = "dateArray";
-      ParameterType3["SparseDateArray"] = "sparseDateArray";
-      ParameterType3["HtmlArray"] = "htmlArray`";
-      ParameterType3["SparseHtmlArray"] = "sparseHtmlArray";
-      ParameterType3["ImageArray"] = "imageArray";
-      ParameterType3["SparseImageArray"] = "sparseImageArray";
-      ParameterType3["FileArray"] = "fileArray";
-      ParameterType3["SparseFileArray"] = "sparseFileArray";
-      ParameterType3["MarkdownArray"] = "markdownArray`";
-      ParameterType3["SparseMarkdownArray"] = "sparseMarkdownArray";
-    })(ParameterType2 || (exports2.ParameterType = ParameterType2 = {}));
+    var ParameterType6;
+    (function(ParameterType7) {
+      ParameterType7["String"] = "string";
+      ParameterType7["Number"] = "number";
+      ParameterType7["Boolean"] = "boolean";
+      ParameterType7["Date"] = "date";
+      ParameterType7["Html"] = "html";
+      ParameterType7["Image"] = "image";
+      ParameterType7["File"] = "file";
+      ParameterType7["Markdown"] = "markdown";
+      ParameterType7["StringArray"] = "stringArray";
+      ParameterType7["SparseStringArray"] = "sparseStringArray";
+      ParameterType7["NumberArray"] = "numberArray";
+      ParameterType7["SparseNumberArray"] = "sparseNumberArray";
+      ParameterType7["BooleanArray"] = "booleanArray";
+      ParameterType7["SparseBooleanArray"] = "sparseBooleanArray";
+      ParameterType7["DateArray"] = "dateArray";
+      ParameterType7["SparseDateArray"] = "sparseDateArray";
+      ParameterType7["HtmlArray"] = "htmlArray`";
+      ParameterType7["SparseHtmlArray"] = "sparseHtmlArray";
+      ParameterType7["ImageArray"] = "imageArray";
+      ParameterType7["SparseImageArray"] = "sparseImageArray";
+      ParameterType7["FileArray"] = "fileArray";
+      ParameterType7["SparseFileArray"] = "sparseFileArray";
+      ParameterType7["MarkdownArray"] = "markdownArray`";
+      ParameterType7["SparseMarkdownArray"] = "sparseMarkdownArray";
+    })(ParameterType6 || (exports2.ParameterType = ParameterType6 = {}));
     exports2.ParameterTypeInputMap = {
-      [ParameterType2.String]: Type.string,
-      [ParameterType2.Number]: Type.number,
-      [ParameterType2.Boolean]: Type.boolean,
-      [ParameterType2.Date]: Type.date,
-      [ParameterType2.Html]: Type.html,
-      [ParameterType2.Image]: Type.image,
-      [ParameterType2.File]: Type.file,
-      [ParameterType2.Markdown]: Type.markdown,
-      [ParameterType2.StringArray]: { type: "array", items: Type.string },
-      [ParameterType2.NumberArray]: { type: "array", items: Type.number },
-      [ParameterType2.BooleanArray]: { type: "array", items: Type.boolean },
-      [ParameterType2.DateArray]: { type: "array", items: Type.date },
-      [ParameterType2.HtmlArray]: { type: "array", items: Type.html },
-      [ParameterType2.ImageArray]: { type: "array", items: Type.image },
-      [ParameterType2.FileArray]: { type: "array", items: Type.file },
-      [ParameterType2.MarkdownArray]: { type: "array", items: Type.markdown },
-      [ParameterType2.SparseStringArray]: { type: "array", items: Type.string, allowEmpty: true },
-      [ParameterType2.SparseNumberArray]: { type: "array", items: Type.number, allowEmpty: true },
-      [ParameterType2.SparseBooleanArray]: { type: "array", items: Type.boolean, allowEmpty: true },
-      [ParameterType2.SparseDateArray]: { type: "array", items: Type.date, allowEmpty: true },
-      [ParameterType2.SparseHtmlArray]: { type: "array", items: Type.html, allowEmpty: true },
-      [ParameterType2.SparseImageArray]: { type: "array", items: Type.image, allowEmpty: true },
-      [ParameterType2.SparseFileArray]: { type: "array", items: Type.file, allowEmpty: true },
-      [ParameterType2.SparseMarkdownArray]: { type: "array", items: Type.markdown, allowEmpty: true }
+      [ParameterType6.String]: Type.string,
+      [ParameterType6.Number]: Type.number,
+      [ParameterType6.Boolean]: Type.boolean,
+      [ParameterType6.Date]: Type.date,
+      [ParameterType6.Html]: Type.html,
+      [ParameterType6.Image]: Type.image,
+      [ParameterType6.File]: Type.file,
+      [ParameterType6.Markdown]: Type.markdown,
+      [ParameterType6.StringArray]: { type: "array", items: Type.string },
+      [ParameterType6.NumberArray]: { type: "array", items: Type.number },
+      [ParameterType6.BooleanArray]: { type: "array", items: Type.boolean },
+      [ParameterType6.DateArray]: { type: "array", items: Type.date },
+      [ParameterType6.HtmlArray]: { type: "array", items: Type.html },
+      [ParameterType6.ImageArray]: { type: "array", items: Type.image },
+      [ParameterType6.FileArray]: { type: "array", items: Type.file },
+      [ParameterType6.MarkdownArray]: { type: "array", items: Type.markdown },
+      [ParameterType6.SparseStringArray]: { type: "array", items: Type.string, allowEmpty: true },
+      [ParameterType6.SparseNumberArray]: { type: "array", items: Type.number, allowEmpty: true },
+      [ParameterType6.SparseBooleanArray]: { type: "array", items: Type.boolean, allowEmpty: true },
+      [ParameterType6.SparseDateArray]: { type: "array", items: Type.date, allowEmpty: true },
+      [ParameterType6.SparseHtmlArray]: { type: "array", items: Type.html, allowEmpty: true },
+      [ParameterType6.SparseImageArray]: { type: "array", items: Type.image, allowEmpty: true },
+      [ParameterType6.SparseFileArray]: { type: "array", items: Type.file, allowEmpty: true },
+      [ParameterType6.SparseMarkdownArray]: { type: "array", items: Type.markdown, allowEmpty: true }
     };
     var ConnectionRequirement;
     (function(ConnectionRequirement2) {
@@ -834,69 +834,69 @@ var require_schema = __commonJS({
     var ensure_5 = require_ensure();
     var migration_1 = require_migration();
     var pascalcase_1 = __importDefault(require_pascalcase());
-    var ValueType3;
-    (function(ValueType4) {
-      ValueType4["Boolean"] = "boolean";
-      ValueType4["Number"] = "number";
-      ValueType4["String"] = "string";
-      ValueType4["Array"] = "array";
-      ValueType4["Object"] = "object";
-    })(ValueType3 || (exports2.ValueType = ValueType3 = {}));
-    var ValueHintType4;
-    (function(ValueHintType5) {
-      ValueHintType5["Date"] = "date";
-      ValueHintType5["Time"] = "time";
-      ValueHintType5["DateTime"] = "datetime";
-      ValueHintType5["Duration"] = "duration";
-      ValueHintType5["Email"] = "email";
-      ValueHintType5["Person"] = "person";
-      ValueHintType5["Percent"] = "percent";
-      ValueHintType5["Currency"] = "currency";
-      ValueHintType5["ImageReference"] = "image";
-      ValueHintType5["ImageAttachment"] = "imageAttachment";
-      ValueHintType5["Url"] = "url";
-      ValueHintType5["Markdown"] = "markdown";
-      ValueHintType5["Html"] = "html";
-      ValueHintType5["Embed"] = "embed";
-      ValueHintType5["Reference"] = "reference";
-      ValueHintType5["Attachment"] = "attachment";
-      ValueHintType5["Slider"] = "slider";
-      ValueHintType5["Scale"] = "scale";
-      ValueHintType5["ProgressBar"] = "progressBar";
-      ValueHintType5["Toggle"] = "toggle";
-      ValueHintType5["CodaInternalRichText"] = "codaInternalRichText";
-      ValueHintType5["SelectList"] = "selectList";
-    })(ValueHintType4 || (exports2.ValueHintType = ValueHintType4 = {}));
+    var ValueType13;
+    (function(ValueType14) {
+      ValueType14["Boolean"] = "boolean";
+      ValueType14["Number"] = "number";
+      ValueType14["String"] = "string";
+      ValueType14["Array"] = "array";
+      ValueType14["Object"] = "object";
+    })(ValueType13 || (exports2.ValueType = ValueType13 = {}));
+    var ValueHintType8;
+    (function(ValueHintType9) {
+      ValueHintType9["Date"] = "date";
+      ValueHintType9["Time"] = "time";
+      ValueHintType9["DateTime"] = "datetime";
+      ValueHintType9["Duration"] = "duration";
+      ValueHintType9["Email"] = "email";
+      ValueHintType9["Person"] = "person";
+      ValueHintType9["Percent"] = "percent";
+      ValueHintType9["Currency"] = "currency";
+      ValueHintType9["ImageReference"] = "image";
+      ValueHintType9["ImageAttachment"] = "imageAttachment";
+      ValueHintType9["Url"] = "url";
+      ValueHintType9["Markdown"] = "markdown";
+      ValueHintType9["Html"] = "html";
+      ValueHintType9["Embed"] = "embed";
+      ValueHintType9["Reference"] = "reference";
+      ValueHintType9["Attachment"] = "attachment";
+      ValueHintType9["Slider"] = "slider";
+      ValueHintType9["Scale"] = "scale";
+      ValueHintType9["ProgressBar"] = "progressBar";
+      ValueHintType9["Toggle"] = "toggle";
+      ValueHintType9["CodaInternalRichText"] = "codaInternalRichText";
+      ValueHintType9["SelectList"] = "selectList";
+    })(ValueHintType8 || (exports2.ValueHintType = ValueHintType8 = {}));
     exports2.StringHintValueTypes = [
-      ValueHintType4.Attachment,
-      ValueHintType4.Date,
-      ValueHintType4.Time,
-      ValueHintType4.DateTime,
-      ValueHintType4.Duration,
-      ValueHintType4.Email,
-      ValueHintType4.Embed,
-      ValueHintType4.Html,
-      ValueHintType4.ImageReference,
-      ValueHintType4.ImageAttachment,
-      ValueHintType4.Markdown,
-      ValueHintType4.Url,
-      ValueHintType4.CodaInternalRichText,
-      ValueHintType4.SelectList
+      ValueHintType8.Attachment,
+      ValueHintType8.Date,
+      ValueHintType8.Time,
+      ValueHintType8.DateTime,
+      ValueHintType8.Duration,
+      ValueHintType8.Email,
+      ValueHintType8.Embed,
+      ValueHintType8.Html,
+      ValueHintType8.ImageReference,
+      ValueHintType8.ImageAttachment,
+      ValueHintType8.Markdown,
+      ValueHintType8.Url,
+      ValueHintType8.CodaInternalRichText,
+      ValueHintType8.SelectList
     ];
     exports2.NumberHintValueTypes = [
-      ValueHintType4.Date,
-      ValueHintType4.Time,
-      ValueHintType4.DateTime,
-      ValueHintType4.Duration,
-      ValueHintType4.Percent,
-      ValueHintType4.Currency,
-      ValueHintType4.Slider,
-      ValueHintType4.ProgressBar,
-      ValueHintType4.Scale
+      ValueHintType8.Date,
+      ValueHintType8.Time,
+      ValueHintType8.DateTime,
+      ValueHintType8.Duration,
+      ValueHintType8.Percent,
+      ValueHintType8.Currency,
+      ValueHintType8.Slider,
+      ValueHintType8.ProgressBar,
+      ValueHintType8.Scale
     ];
-    exports2.BooleanHintValueTypes = [ValueHintType4.Toggle];
-    exports2.ObjectHintValueTypes = [ValueHintType4.Person, ValueHintType4.Reference, ValueHintType4.SelectList];
-    exports2.AutocompleteHintValueTypes = [ValueHintType4.SelectList, ValueHintType4.Reference];
+    exports2.BooleanHintValueTypes = [ValueHintType8.Toggle];
+    exports2.ObjectHintValueTypes = [ValueHintType8.Person, ValueHintType8.Reference, ValueHintType8.SelectList];
+    exports2.AutocompleteHintValueTypes = [ValueHintType8.SelectList, ValueHintType8.Reference];
     var CurrencyFormat;
     (function(CurrencyFormat2) {
       CurrencyFormat2["Currency"] = "currency";
@@ -963,12 +963,12 @@ var require_schema = __commonJS({
       DurationUnit2["Seconds"] = "seconds";
     })(DurationUnit || (exports2.DurationUnit = DurationUnit = {}));
     exports2.SimpleStringHintValueTypes = [
-      ValueHintType4.Attachment,
-      ValueHintType4.Html,
-      ValueHintType4.Markdown,
-      ValueHintType4.Url,
-      ValueHintType4.Email,
-      ValueHintType4.CodaInternalRichText
+      ValueHintType8.Attachment,
+      ValueHintType8.Html,
+      ValueHintType8.Markdown,
+      ValueHintType8.Url,
+      ValueHintType8.Email,
+      ValueHintType8.CodaInternalRichText
     ];
     exports2.PropertyLabelValueTemplate = "{VALUE}";
     var IndexingStrategy;
@@ -1001,17 +1001,17 @@ var require_schema = __commonJS({
     __name(makeAttributionNode, "makeAttributionNode");
     exports2.makeAttributionNode = makeAttributionNode;
     function isObject(val) {
-      return Boolean(val && val.type === ValueType3.Object);
+      return Boolean(val && val.type === ValueType13.Object);
     }
     __name(isObject, "isObject");
     exports2.isObject = isObject;
     function isArray(val) {
-      return Boolean(val && val.type === ValueType3.Array);
+      return Boolean(val && val.type === ValueType13.Array);
     }
     __name(isArray, "isArray");
     exports2.isArray = isArray;
     function unwrappedSchemaSupportsOptions(schema) {
-      return Boolean(schema === null || schema === void 0 ? void 0 : schema.codaType) && [ValueHintType4.SelectList, ValueHintType4.Reference].includes(schema.codaType);
+      return Boolean(schema === null || schema === void 0 ? void 0 : schema.codaType) && [ValueHintType8.SelectList, ValueHintType8.Reference].includes(schema.codaType);
     }
     __name(unwrappedSchemaSupportsOptions, "unwrappedSchemaSupportsOptions");
     exports2.unwrappedSchemaSupportsOptions = unwrappedSchemaSupportsOptions;
@@ -1038,25 +1038,25 @@ var require_schema = __commonJS({
         if (obj.length === 0) {
           throw new Error("Must have representative value.");
         }
-        return { type: ValueType3.Array, items: generateSchema(obj[0]) };
+        return { type: ValueType13.Array, items: generateSchema(obj[0]) };
       }
       if (typeof obj === "object") {
         const properties = {};
         if (obj === null) {
-          return { type: ValueType3.String };
+          return { type: ValueType13.String };
         }
         for (const key in obj) {
           if (obj.hasOwnProperty(key)) {
             properties[key] = generateSchema(obj[key]);
           }
         }
-        return { type: ValueType3.Object, properties };
+        return { type: ValueType13.Object, properties };
       } else if (typeof obj === "string") {
-        return { type: ValueType3.String };
+        return { type: ValueType13.String };
       } else if (typeof obj === "boolean") {
-        return { type: ValueType3.Boolean };
+        return { type: ValueType13.Boolean };
       } else if (typeof obj === "number") {
-        return { type: ValueType3.Number };
+        return { type: ValueType13.Number };
       }
       return (0, ensure_5.ensureUnreachable)(obj);
     }
@@ -1067,8 +1067,8 @@ var require_schema = __commonJS({
     }
     __name(makeSchema, "makeSchema");
     exports2.makeSchema = makeSchema;
-    function makeObjectSchema3(schemaDef) {
-      const schema = { ...schemaDef, type: ValueType3.Object };
+    function makeObjectSchema8(schemaDef) {
+      const schema = { ...schemaDef, type: ValueType13.Object };
       for (const key of Object.keys(schema.properties)) {
         if (key !== "type") {
           const typedKey = key;
@@ -1086,10 +1086,10 @@ var require_schema = __commonJS({
       validateObjectSchema(schema);
       return schema;
     }
-    __name(makeObjectSchema3, "makeObjectSchema");
-    exports2.makeObjectSchema = makeObjectSchema3;
+    __name(makeObjectSchema8, "makeObjectSchema");
+    exports2.makeObjectSchema = makeObjectSchema8;
     function validateObjectSchema(schema) {
-      if (schema.codaType === ValueHintType4.Reference) {
+      if (schema.codaType === ValueHintType8.Reference) {
         const { id, identity, primary } = (0, migration_1.objectSchemaHelper)(schema);
         checkRequiredFieldInObjectSchema(id, "idProperty", schema.codaType);
         checkRequiredFieldInObjectSchema(identity, "identity", schema.codaType);
@@ -1097,13 +1097,13 @@ var require_schema = __commonJS({
         checkSchemaPropertyIsRequired((0, ensure_2.ensureExists)(id), schema, "idProperty");
         checkSchemaPropertyIsRequired((0, ensure_2.ensureExists)(primary), schema, "displayProperty");
       }
-      if (schema.codaType === ValueHintType4.Person) {
+      if (schema.codaType === ValueHintType8.Person) {
         const { id } = (0, migration_1.objectSchemaHelper)(schema);
         checkRequiredFieldInObjectSchema(id, "idProperty", schema.codaType);
         checkSchemaPropertyIsRequired((0, ensure_2.ensureExists)(id), schema, "idProperty");
       }
       for (const [_propertyKey, propertySchema] of Object.entries(schema.properties)) {
-        if (propertySchema.type === ValueType3.Object) {
+        if (propertySchema.type === ValueType13.Object) {
           validateObjectSchema(propertySchema);
         }
       }
@@ -1187,7 +1187,7 @@ var require_schema = __commonJS({
       if (isArray(schema)) {
         return {
           ...schema,
-          type: ValueType3.Array,
+          type: ValueType13.Array,
           items: normalizeSchema(schema.items)
         };
       } else if (isObject(schema)) {
@@ -1288,7 +1288,7 @@ var require_schema = __commonJS({
         popularityRankProperty: popularityRankProperty ? normalizeSchemaPropertyIdentifier(popularityRankProperty, normalizedProperties) : void 0,
         versionProperty: versionProperty ? normalizeSchemaPropertyIdentifier(versionProperty, normalizedProperties) : void 0,
         index: index ? normalizeIndexDefinition(index, normalizedProperties) : void 0,
-        type: ValueType3.Object
+        type: ValueType13.Object
       };
     }
     __name(normalizeObjectSchema, "normalizeObjectSchema");
@@ -1304,7 +1304,7 @@ var require_schema = __commonJS({
         referenceProperties[primary] = properties[primary];
       }
       const referenceSchema = {
-        codaType: ValueHintType4.Reference,
+        codaType: ValueHintType8.Reference,
         displayProperty: primary,
         identity: identity || { name: (0, ensure_2.ensureExists)(identityName) },
         idProperty: id,
@@ -1314,12 +1314,12 @@ var require_schema = __commonJS({
         type,
         requireForUpdates
       };
-      return makeObjectSchema3(referenceSchema);
+      return makeObjectSchema8(referenceSchema);
     }
     __name(makeReferenceSchemaFromObjectSchema, "makeReferenceSchemaFromObjectSchema");
     exports2.makeReferenceSchemaFromObjectSchema = makeReferenceSchemaFromObjectSchema;
     function withIdentity(schema, identityName) {
-      return makeObjectSchema3({
+      return makeObjectSchema8({
         ...(0, object_utils_1.deepCopy)(schema),
         identity: { name: (0, ensure_4.ensureNonEmptyString)(identityName) }
       });
@@ -2614,11 +2614,16 @@ var require_get = __commonJS({
     init_crypto_shim();
     var callBind = require_call_bind_apply_helpers();
     var gOPD = require_gopd();
-    var hasProtoAccessor = (
-      /** @type {{ __proto__?: typeof Array.prototype }} */
-      [].__proto__ === Array.prototype
-    );
-    var desc = hasProtoAccessor && gOPD && gOPD(
+    var hasProtoAccessor;
+    try {
+      hasProtoAccessor = /** @type {{ __proto__?: typeof Array.prototype }} */
+      [].__proto__ === Array.prototype;
+    } catch (e) {
+      if (!e || typeof e !== "object" || !("code" in e) || e.code !== "ERR_PROTO_ACCESS") {
+        throw e;
+      }
+    }
+    var desc = !!hasProtoAccessor && gOPD && gOPD(
       Object.prototype,
       /** @type {keyof typeof Object.prototype} */
       "__proto__"
@@ -2970,190 +2975,21 @@ var require_get_intrinsic = __commonJS({
   }
 });
 
-// node_modules/define-data-property/index.js
-var require_define_data_property = __commonJS({
-  "node_modules/define-data-property/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var $defineProperty = require_es_define_property();
-    var $SyntaxError = require_syntax();
-    var $TypeError = require_type();
-    var gopd = require_gopd();
-    module2.exports = /* @__PURE__ */ __name(function defineDataProperty(obj, property, value) {
-      if (!obj || typeof obj !== "object" && typeof obj !== "function") {
-        throw new $TypeError("`obj` must be an object or a function`");
-      }
-      if (typeof property !== "string" && typeof property !== "symbol") {
-        throw new $TypeError("`property` must be a string or a symbol`");
-      }
-      if (arguments.length > 3 && typeof arguments[3] !== "boolean" && arguments[3] !== null) {
-        throw new $TypeError("`nonEnumerable`, if provided, must be a boolean or null");
-      }
-      if (arguments.length > 4 && typeof arguments[4] !== "boolean" && arguments[4] !== null) {
-        throw new $TypeError("`nonWritable`, if provided, must be a boolean or null");
-      }
-      if (arguments.length > 5 && typeof arguments[5] !== "boolean" && arguments[5] !== null) {
-        throw new $TypeError("`nonConfigurable`, if provided, must be a boolean or null");
-      }
-      if (arguments.length > 6 && typeof arguments[6] !== "boolean") {
-        throw new $TypeError("`loose`, if provided, must be a boolean");
-      }
-      var nonEnumerable = arguments.length > 3 ? arguments[3] : null;
-      var nonWritable = arguments.length > 4 ? arguments[4] : null;
-      var nonConfigurable = arguments.length > 5 ? arguments[5] : null;
-      var loose = arguments.length > 6 ? arguments[6] : false;
-      var desc = !!gopd && gopd(obj, property);
-      if ($defineProperty) {
-        $defineProperty(obj, property, {
-          configurable: nonConfigurable === null && desc ? desc.configurable : !nonConfigurable,
-          enumerable: nonEnumerable === null && desc ? desc.enumerable : !nonEnumerable,
-          value,
-          writable: nonWritable === null && desc ? desc.writable : !nonWritable
-        });
-      } else if (loose || !nonEnumerable && !nonWritable && !nonConfigurable) {
-        obj[property] = value;
-      } else {
-        throw new $SyntaxError("This environment does not support defining a property as non-configurable, non-writable, or non-enumerable.");
-      }
-    }, "defineDataProperty");
-  }
-});
-
-// node_modules/has-property-descriptors/index.js
-var require_has_property_descriptors = __commonJS({
-  "node_modules/has-property-descriptors/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var $defineProperty = require_es_define_property();
-    var hasPropertyDescriptors = /* @__PURE__ */ __name(function hasPropertyDescriptors2() {
-      return !!$defineProperty;
-    }, "hasPropertyDescriptors");
-    hasPropertyDescriptors.hasArrayLengthDefineBug = /* @__PURE__ */ __name(function hasArrayLengthDefineBug() {
-      if (!$defineProperty) {
-        return null;
-      }
-      try {
-        return $defineProperty([], "length", { value: 1 }).length !== 1;
-      } catch (e) {
-        return true;
-      }
-    }, "hasArrayLengthDefineBug");
-    module2.exports = hasPropertyDescriptors;
-  }
-});
-
-// node_modules/set-function-length/index.js
-var require_set_function_length = __commonJS({
-  "node_modules/set-function-length/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var GetIntrinsic = require_get_intrinsic();
-    var define = require_define_data_property();
-    var hasDescriptors = require_has_property_descriptors()();
-    var gOPD = require_gopd();
-    var $TypeError = require_type();
-    var $floor = GetIntrinsic("%Math.floor%");
-    module2.exports = /* @__PURE__ */ __name(function setFunctionLength(fn, length) {
-      if (typeof fn !== "function") {
-        throw new $TypeError("`fn` is not a function");
-      }
-      if (typeof length !== "number" || length < 0 || length > 4294967295 || $floor(length) !== length) {
-        throw new $TypeError("`length` must be a positive 32-bit integer");
-      }
-      var loose = arguments.length > 2 && !!arguments[2];
-      var functionLengthIsConfigurable = true;
-      var functionLengthIsWritable = true;
-      if ("length" in fn && gOPD) {
-        var desc = gOPD(fn, "length");
-        if (desc && !desc.configurable) {
-          functionLengthIsConfigurable = false;
-        }
-        if (desc && !desc.writable) {
-          functionLengthIsWritable = false;
-        }
-      }
-      if (functionLengthIsConfigurable || functionLengthIsWritable || !loose) {
-        if (hasDescriptors) {
-          define(
-            /** @type {Parameters<define>[0]} */
-            fn,
-            "length",
-            length,
-            true,
-            true
-          );
-        } else {
-          define(
-            /** @type {Parameters<define>[0]} */
-            fn,
-            "length",
-            length
-          );
-        }
-      }
-      return fn;
-    }, "setFunctionLength");
-  }
-});
-
-// node_modules/call-bind-apply-helpers/applyBind.js
-var require_applyBind = __commonJS({
-  "node_modules/call-bind-apply-helpers/applyBind.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var bind = require_function_bind();
-    var $apply = require_functionApply();
-    var actualApply = require_actualApply();
-    module2.exports = /* @__PURE__ */ __name(function applyBind() {
-      return actualApply(bind, $apply, arguments);
-    }, "applyBind");
-  }
-});
-
-// node_modules/call-bind/index.js
-var require_call_bind = __commonJS({
-  "node_modules/call-bind/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var setFunctionLength = require_set_function_length();
-    var $defineProperty = require_es_define_property();
-    var callBindBasic = require_call_bind_apply_helpers();
-    var applyBind = require_applyBind();
-    module2.exports = /* @__PURE__ */ __name(function callBind(originalFunction) {
-      var func = callBindBasic(arguments);
-      var adjustedLength = originalFunction.length - (arguments.length - 1);
-      return setFunctionLength(
-        func,
-        1 + (adjustedLength > 0 ? adjustedLength : 0),
-        true
-      );
-    }, "callBind");
-    if ($defineProperty) {
-      $defineProperty(module2.exports, "apply", { value: applyBind });
-    } else {
-      module2.exports.apply = applyBind;
-    }
-  }
-});
-
 // node_modules/call-bound/index.js
 var require_call_bound = __commonJS({
   "node_modules/call-bound/index.js"(exports2, module2) {
     "use strict";
     init_crypto_shim();
     var GetIntrinsic = require_get_intrinsic();
-    var callBind = require_call_bind();
-    var $indexOf = callBind(
-      /** @type {typeof String.prototype.indexOf} */
-      GetIntrinsic("String.prototype.indexOf")
-    );
+    var callBindBasic = require_call_bind_apply_helpers();
+    var $indexOf = callBindBasic([GetIntrinsic("%String.prototype.indexOf%")]);
     module2.exports = /* @__PURE__ */ __name(function callBoundIntrinsic(name, allowMissing) {
       var intrinsic = (
-        /** @type {Parameters<typeof callBind>[0]} */
+        /** @type {Parameters<typeof callBindBasic>[0][0]} */
         GetIntrinsic(name, !!allowMissing)
       );
       if (typeof intrinsic === "function" && $indexOf(name, ".prototype.") > -1) {
-        return callBind(intrinsic);
+        return callBindBasic([intrinsic]);
       }
       return intrinsic;
     }, "callBoundIntrinsic");
@@ -4474,7 +4310,7 @@ var require_url = __commonJS({
     var ensure_1 = require_ensure();
     var qs_1 = __importDefault(require_lib());
     var url_parse_1 = __importDefault(require_url_parse());
-    function withQueryParams4(url, params) {
+    function withQueryParams8(url, params) {
       if (!params) {
         return url;
       }
@@ -4483,8 +4319,8 @@ var require_url = __commonJS({
       parsedUrl.set("query", qs_1.default.stringify(JSON.parse(JSON.stringify(updatedParams)), { addQueryPrefix: true }));
       return parsedUrl.toString();
     }
-    __name(withQueryParams4, "withQueryParams");
-    exports2.withQueryParams = withQueryParams4;
+    __name(withQueryParams8, "withQueryParams");
+    exports2.withQueryParams = withQueryParams8;
     function getQueryParams(url) {
       const parsedUrl = (0, url_parse_1.default)(url);
       return qs_1.default.parse(parsedUrl.query, { ignoreQueryPrefix: true });
@@ -4800,8 +4636,8 @@ var require_api = __commonJS({
       }
     };
     __name(_UserVisibleError, "UserVisibleError");
-    var UserVisibleError4 = _UserVisibleError;
-    exports2.UserVisibleError = UserVisibleError4;
+    var UserVisibleError8 = _UserVisibleError;
+    exports2.UserVisibleError = UserVisibleError8;
     var _StatusCodeError = class _StatusCodeError extends Error {
       /** @hidden */
       constructor(statusCode, body, options, response) {
@@ -4897,7 +4733,7 @@ var require_api = __commonJS({
     }
     __name(wrapGetSchema, "wrapGetSchema");
     exports2.wrapGetSchema = wrapGetSchema;
-    function makeParameter2(paramDefinition) {
+    function makeParameter6(paramDefinition) {
       const { type, autocomplete: autocompleteDefOrItems, crawlStrategy: crawlStrategyDef, allowManualInput: allowManualInputDef, ...rest } = paramDefinition;
       const actualType = api_types_4.ParameterTypeInputMap[type];
       let autocomplete;
@@ -4931,8 +4767,8 @@ var require_api = __commonJS({
         crawlStrategy
       });
     }
-    __name(makeParameter2, "makeParameter");
-    exports2.makeParameter = makeParameter2;
+    __name(makeParameter6, "makeParameter");
+    exports2.makeParameter = makeParameter6;
     function makeStringParameter(name, description, args = {}) {
       return Object.freeze({ ...args, name, description, type: api_types_6.Type.string });
     }
@@ -5004,7 +4840,7 @@ var require_api = __commonJS({
     __name(makeFileArrayParameter, "makeFileArrayParameter");
     exports2.makeFileArrayParameter = makeFileArrayParameter;
     function makeUserVisibleError(msg) {
-      return new UserVisibleError4(msg);
+      return new UserVisibleError8(msg);
     }
     __name(makeUserVisibleError, "makeUserVisibleError");
     exports2.makeUserVisibleError = makeUserVisibleError;
@@ -5049,7 +4885,7 @@ var require_api = __commonJS({
     }
     __name(makeStringFormula, "makeStringFormula");
     exports2.makeStringFormula = makeStringFormula;
-    function makeFormula2(fullDefinition) {
+    function makeFormula3(fullDefinition) {
       let formula;
       switch (fullDefinition.resultType) {
         case schema_2.ValueType.String: {
@@ -5131,8 +4967,8 @@ var require_api = __commonJS({
       }
       return maybeRewriteConnectionForFormula(formula, fullDefinition.connectionRequirement);
     }
-    __name(makeFormula2, "makeFormula");
-    exports2.makeFormula = makeFormula2;
+    __name(makeFormula3, "makeFormula");
+    exports2.makeFormula = makeFormula3;
     function normalizePropertyOptionsResultsArray(results) {
       return results.map((r) => {
         if (typeof r === "object" && Object.keys(r).length === 2 && "display" in r && "value" in r) {
@@ -5171,13 +5007,13 @@ var require_api = __commonJS({
           return execute(context, search, formulaContext);
         },
         parameters: [
-          makeParameter2({
+          makeParameter6({
             type: api_types_3.ParameterType.String,
             name: "search",
             description: "Metadata to search for.",
             optional: true
           }),
-          makeParameter2({
+          makeParameter6({
             type: api_types_3.ParameterType.String,
             name: "formulaContext",
             description: "Serialized JSON for metadata.",
@@ -5205,7 +5041,7 @@ var require_api = __commonJS({
         resultType: schema_2.ValueType.Array,
         items: schema
       };
-      const formula = makeFormula2(formulaDefn);
+      const formula = makeFormula3(formulaDefn);
       return formula;
     }
     __name(makePropertyOptionsFormula, "makePropertyOptionsFormula");
@@ -5236,7 +5072,7 @@ var require_api = __commonJS({
     }
     __name(simpleAutocomplete, "simpleAutocomplete");
     exports2.simpleAutocomplete = simpleAutocomplete;
-    async function autocompleteSearchObjects2(search, objs, displayKey, valueKey) {
+    async function autocompleteSearchObjects4(search, objs, displayKey, valueKey) {
       if (typeof search !== "string") {
         throw new TypeError(`Expecting a string for "search" parameter but received ${search}`);
       }
@@ -5252,8 +5088,8 @@ var require_api = __commonJS({
       }
       return metadataResults;
     }
-    __name(autocompleteSearchObjects2, "autocompleteSearchObjects");
-    exports2.autocompleteSearchObjects = autocompleteSearchObjects2;
+    __name(autocompleteSearchObjects4, "autocompleteSearchObjects");
+    exports2.autocompleteSearchObjects = autocompleteSearchObjects4;
     function makeSimpleAutocompleteMetadataFormula(options) {
       return makeMetadataFormula((_context, search) => simpleAutocomplete(search, options), {
         // A connection won't be used here, but if the parent formula uses a connection
@@ -5756,8 +5592,8 @@ var require_builder = __commonJS({
         this.formats.push(format);
         return this;
       }
-      _wrapAuthenticationFunctions(authentication2) {
-        const { getConnectionName: getConnectionNameDef, getConnectionUserId: getConnectionUserIdDef, postSetup: postSetupDef, ...rest } = authentication2;
+      _wrapAuthenticationFunctions(authentication) {
+        const { getConnectionName: getConnectionNameDef, getConnectionUserId: getConnectionUserIdDef, postSetup: postSetupDef, ...rest } = authentication;
         const getConnectionName = (0, api_7.wrapMetadataFunction)(getConnectionNameDef);
         const getConnectionUserId = (0, api_7.wrapMetadataFunction)(getConnectionUserIdDef);
         const postSetup = postSetupDef === null || postSetupDef === void 0 ? void 0 : postSetupDef.map((step) => {
@@ -5789,13 +5625,13 @@ var require_builder = __commonJS({
        * ```
        */
       setUserAuthentication(authDef) {
-        const { defaultConnectionRequirement = api_types_1.ConnectionRequirement.Required, ...authentication2 } = authDef;
-        if (authentication2.type === types_1.AuthenticationType.None || authentication2.type === types_1.AuthenticationType.Various) {
-          this.defaultAuthentication = authentication2;
+        const { defaultConnectionRequirement = api_types_1.ConnectionRequirement.Required, ...authentication } = authDef;
+        if (authentication.type === types_1.AuthenticationType.None || authentication.type === types_1.AuthenticationType.Various) {
+          this.defaultAuthentication = authentication;
         } else {
-          this.defaultAuthentication = this._wrapAuthenticationFunctions(authentication2);
+          this.defaultAuthentication = this._wrapAuthenticationFunctions(authentication);
         }
-        if (authentication2.type !== types_1.AuthenticationType.None) {
+        if (authentication.type !== types_1.AuthenticationType.None) {
           this._setDefaultConnectionRequirement(defaultConnectionRequirement);
         }
         return this;
@@ -6197,674 +6033,1684 @@ __export(pack_exports, {
 });
 module.exports = __toCommonJS(pack_exports);
 init_crypto_shim();
-var coda7 = __toESM(require_dist());
-
-// src/auth/authentication.ts
-init_crypto_shim();
-var coda = __toESM(require_dist());
-var authentication = {
-  type: coda.AuthenticationType.None
-};
+var coda12 = __toESM(require_dist());
 
 // src/cards/ParcelCard.ts
 init_crypto_shim();
 var coda2 = __toESM(require_dist());
+
+// src/helpers.ts
+init_crypto_shim();
+var coda = __toESM(require_dist());
+function handleArcGISError(error) {
+  if (error.response?.body?.error) {
+    const arcgisError = error.response.body.error;
+    throw new coda.UserVisibleError(
+      `ArcGIS Error ${arcgisError.code}: ${arcgisError.message}`
+    );
+  }
+  throw new coda.UserVisibleError(`Error: ${error.message}`);
+}
+__name(handleArcGISError, "handleArcGISError");
+function buildQueryParams(params) {
+  const queryParams = {
+    f: "json"
+  };
+  for (const [key, value] of Object.entries(params)) {
+    if (value != null) {
+      if (Array.isArray(value)) {
+        queryParams[key] = value.join(",");
+      } else if (typeof value === "object") {
+        queryParams[key] = JSON.stringify(value);
+      } else {
+        queryParams[key] = String(value);
+      }
+    }
+  }
+  return queryParams;
+}
+__name(buildQueryParams, "buildQueryParams");
+function validateArcGISUrl(url) {
+  try {
+    const parsed = new URL(url);
+    if (!parsed.hostname.includes("arcgis.com")) {
+      throw new coda.UserVisibleError("URL must be from arcgis.com domain");
+    }
+    return url;
+  } catch (error) {
+    throw new coda.UserVisibleError("Invalid URL format");
+  }
+}
+__name(validateArcGISUrl, "validateArcGISUrl");
+
+// src/cards/ParcelCard.ts
+async function getProviders(context, search) {
+  try {
+    const response = await context.fetcher.fetch({
+      method: "GET",
+      url: "https://www.arcgis.com/sharing/rest/portals/self",
+      cacheTtlSecs: 300
+    });
+    const orgId = response.body.id;
+    const providers = response.body.services.filter((service) => service.type === "FeatureServer").map((service) => ({
+      name: service.name,
+      url: service.url
+    }));
+    if (search) {
+      return providers.filter(
+        (provider) => provider.name.toLowerCase().includes(search.toLowerCase())
+      );
+    }
+    return providers;
+  } catch (error) {
+    console.error("Error fetching providers:", error);
+    return [];
+  }
+}
+__name(getProviders, "getProviders");
 var ParcelCardSchema = coda2.makeObjectSchema({
   properties: {
-    parcelId: { type: coda2.ValueType.String, description: "Parcel identifier" },
-    address: { type: coda2.ValueType.String, description: "Property address" },
-    owner: { type: coda2.ValueType.String, description: "Property owner" },
-    landUse: { type: coda2.ValueType.String, description: "Land use designation" },
-    zoning: { type: coda2.ValueType.String, description: "Zoning classification" },
-    acreage: {
-      type: coda2.ValueType.Number,
-      description: "Property size in acres",
-      precision: 2
+    parcelId: {
+      type: coda2.ValueType.String,
+      description: "The unique identifier for the parcel"
     },
-    value: {
+    apn: {
+      type: coda2.ValueType.String,
+      description: "The Assessor's Parcel Number"
+    },
+    address: {
+      type: coda2.ValueType.String,
+      description: "The street address of the parcel"
+    },
+    owner: {
+      type: coda2.ValueType.String,
+      description: "The name of the parcel owner"
+    },
+    landValue: {
       type: coda2.ValueType.Number,
-      description: "Assessed value",
+      description: "The assessed value of the land",
       codaType: coda2.ValueHintType.Currency
     },
-    mapUrl: {
-      type: coda2.ValueType.String,
-      description: "Link to parcel on map",
-      codaType: coda2.ValueHintType.Url
+    improvementValue: {
+      type: coda2.ValueType.Number,
+      description: "The assessed value of the improvements on the land",
+      codaType: coda2.ValueHintType.Currency
     },
-    lastUpdated: {
+    totalValue: {
+      type: coda2.ValueType.Number,
+      description: "The total assessed value of the parcel",
+      codaType: coda2.ValueHintType.Currency
+    },
+    landUse: {
       type: coda2.ValueType.String,
-      description: "Last update date",
-      codaType: coda2.ValueHintType.DateTime
+      description: "The land use designation of the parcel"
+    },
+    zoning: {
+      type: coda2.ValueType.String,
+      description: "The zoning designation of the parcel"
+    },
+    acres: {
+      type: coda2.ValueType.Number,
+      description: "The size of the parcel in acres"
+    },
+    lastSaleDate: {
+      type: coda2.ValueType.String,
+      description: "The date of the last sale of the parcel",
+      codaType: coda2.ValueHintType.Date
+    },
+    lastSalePrice: {
+      type: coda2.ValueType.Number,
+      description: "The price of the last sale of the parcel",
+      codaType: coda2.ValueHintType.Currency
+    },
+    taxInfo: {
+      type: coda2.ValueType.Object,
+      description: "Tax information for the parcel",
+      properties: {
+        year: {
+          type: coda2.ValueType.Number,
+          description: "The tax year"
+        },
+        amount: {
+          type: coda2.ValueType.Number,
+          description: "The tax amount",
+          codaType: coda2.ValueHintType.Currency
+        }
+      }
+    },
+    buildingInfo: {
+      type: coda2.ValueType.Object,
+      description: "Building information for the parcel",
+      properties: {
+        yearBuilt: {
+          type: coda2.ValueType.Number,
+          description: "The year the building was built"
+        },
+        squareFeet: {
+          type: coda2.ValueType.Number,
+          description: "The square footage of the building"
+        },
+        bedrooms: {
+          type: coda2.ValueType.Number,
+          description: "The number of bedrooms in the building"
+        },
+        bathrooms: {
+          type: coda2.ValueType.Number,
+          description: "The number of bathrooms in the building"
+        },
+        stories: {
+          type: coda2.ValueType.Number,
+          description: "The number of stories in the building"
+        },
+        condition: {
+          type: coda2.ValueType.String,
+          description: "The condition of the building"
+        },
+        improvements: {
+          type: coda2.ValueType.Array,
+          items: {
+            type: coda2.ValueType.String
+          },
+          description: "A list of improvements made to the building"
+        }
+      }
+    },
+    geometry: {
+      type: coda2.ValueType.Object,
+      description: "The geometry of the parcel",
+      properties: {
+        type: {
+          type: coda2.ValueType.String,
+          description: "The type of geometry (e.g., Polygon)"
+        },
+        coordinates: {
+          type: coda2.ValueType.Array,
+          items: {
+            type: coda2.ValueType.Array,
+            items: {
+              type: coda2.ValueType.Array,
+              items: {
+                type: coda2.ValueType.Number
+              }
+            }
+          },
+          description: "The coordinates of the geometry"
+        }
+      }
+    },
+    metadata: {
+      type: coda2.ValueType.Object,
+      description: "Metadata about the parcel data",
+      properties: {
+        lastUpdated: {
+          type: coda2.ValueType.String,
+          description: "The date the parcel data was last updated",
+          codaType: coda2.ValueHintType.DateTime
+        },
+        dataSource: {
+          type: coda2.ValueType.String,
+          description: "The source of the parcel data"
+        },
+        accuracy: {
+          type: coda2.ValueType.String,
+          description: "The accuracy of the parcel data"
+        }
+      }
     }
   },
   displayProperty: "address",
-  featuredProperties: ["parcelId", "owner", "value", "mapUrl"],
-  identity: {
-    name: "Parcel"
-  }
+  idProperty: "parcelId",
+  featuredProperties: [
+    "apn",
+    "owner",
+    "landValue",
+    "improvementValue",
+    "totalValue"
+  ]
 });
-var formulaDef = {
+var ParcelCard = {
   name: "ParcelCard",
-  description: "Get detailed information about a parcel",
+  description: "Get comprehensive information about a parcel",
   parameters: [
     coda2.makeParameter({
       type: coda2.ParameterType.String,
       name: "parcelId",
-      description: "The parcel identifier"
+      description: "The unique identifier for the parcel"
     }),
     coda2.makeParameter({
       type: coda2.ParameterType.String,
       name: "provider",
-      description: "The GIS service provider",
+      description: "The GIS service provider URL",
       autocomplete: async function(context, search) {
-        const providers = await context.fetcher.fetch({
-          method: "GET",
-          url: "https://services6.arcgis.com/z6WYi9VRHfgwgtyW/ArcGIS/rest/services?f=pjson"
-        });
-        return coda2.autocompleteSearchObjects(
-          search,
-          providers.body.services,
-          "name",
-          "url"
-        );
+        const providers = await getProviders(context, search);
+        return coda2.autocompleteSearchObjects(search, providers, "name", "url");
       }
+    }),
+    coda2.makeParameter({
+      type: coda2.ParameterType.Boolean,
+      name: "includeGeometry",
+      description: "Whether to include geometry information",
+      optional: true
     })
   ],
   resultType: coda2.ValueType.Object,
   schema: ParcelCardSchema,
-  execute: async function([parcelId, provider], context) {
-    const response = await context.fetcher.fetch({
-      method: "GET",
-      url: coda2.withQueryParams(`${provider}/query`, {
-        f: "json",
-        where: `PIN='${parcelId}'`,
-        outFields: "*"
-      })
-    });
-    const parcel = response.body.features[0]?.attributes;
-    if (!parcel) {
-      throw new coda2.UserVisibleError(`Parcel ${parcelId} not found`);
+  execute: async function([parcelId, provider, includeGeometry], context) {
+    try {
+      const validatedUrl = validateArcGISUrl(provider);
+      const queryParams = buildQueryParams({
+        where: `ParcelID = '${parcelId}'`,
+        outFields: "*",
+        returnGeometry: includeGeometry,
+        f: "json"
+      });
+      const response = await context.fetcher.fetch({
+        method: "GET",
+        url: coda2.withQueryParams(`${validatedUrl}/query`, queryParams)
+      });
+      if (!response.body.features || response.body.features.length === 0) {
+        throw new coda2.UserVisibleError(
+          `No parcel found with ParcelID: ${parcelId}`
+        );
+      }
+      const feature = response.body.features[0];
+      const attrs = feature.attributes;
+      return {
+        parcelId: attrs.ParcelID || "",
+        apn: attrs.APN || "",
+        address: attrs.Address || "",
+        owner: attrs.Owner || attrs.OwnerName || "",
+        landUse: attrs.LandUse || attrs.UseCode || "",
+        zoning: attrs.Zoning || attrs.ZoneCode || "",
+        acres: attrs.Acres || attrs.LotSize || 0,
+        landValue: attrs.LandValue || 0,
+        improvementValue: attrs.ImprovementValue || 0,
+        totalValue: attrs.TotalValue || 0,
+        lastSaleDate: attrs.SaleDate || "",
+        lastSalePrice: attrs.SalePrice || 0,
+        taxInfo: {
+          year: attrs.TaxYear || 0,
+          amount: attrs.TaxAmount || 0
+        },
+        buildingInfo: {
+          yearBuilt: attrs.YearBuilt || 0,
+          squareFeet: attrs.SquareFeet || 0,
+          bedrooms: attrs.Bedrooms || 0,
+          bathrooms: attrs.Bathrooms || 0,
+          stories: attrs.Stories || 0,
+          condition: attrs.Condition || "",
+          improvements: []
+        },
+        metadata: {
+          lastUpdated: (/* @__PURE__ */ new Date()).toISOString(),
+          dataSource: provider.split("/").slice(-2, -1)[0] || "",
+          accuracy: ""
+        },
+        geometry: includeGeometry ? {
+          type: feature.geometry.type || "Polygon",
+          coordinates: feature.geometry.coordinates || []
+        } : null
+      };
+    } catch (error) {
+      return handleArcGISError(error);
     }
-    return {
-      parcelId: parcel.PIN || parcelId,
-      address: parcel.SITUS || parcel.ADDRESS || "No address available",
-      owner: parcel.OWNER || "Unknown owner",
-      landUse: parcel.LANDUSE || parcel.LAND_USE || "Unknown",
-      zoning: parcel.ZONING || "Unknown",
-      acreage: parcel.ACRES || parcel.ACREAGE || 0,
-      value: parcel.VALUE || parcel.TOTAL_VALUE || 0,
-      mapUrl: `${provider}/map?parcel=${parcelId}`,
-      lastUpdated: (/* @__PURE__ */ new Date()).toISOString()
-    };
   }
 };
-var ParcelCard = coda2.makeFormula(formulaDef);
 
-// src/syncTables/GisRestServicesAggregator.ts
+// src/cards/ParcelTaxHistoryCard.ts
 init_crypto_shim();
 var coda4 = __toESM(require_dist());
 
-// src/helpers.ts
+// src/schemas/ParcelTaxHistorySchema.ts
 init_crypto_shim();
 var coda3 = __toESM(require_dist());
-function makeStringSchema(options = {}) {
-  return {
-    type: coda3.ValueType.String,
-    ...options
-  };
-}
-__name(makeStringSchema, "makeStringSchema");
-function makeNumberSchema(options = {}) {
-  return {
-    type: coda3.ValueType.Number,
-    codaType: void 0,
-    ...options
-  };
-}
-__name(makeNumberSchema, "makeNumberSchema");
-function makeObjectSchema2(options) {
-  return {
-    type: coda3.ValueType.Object,
-    ...options
-  };
-}
-__name(makeObjectSchema2, "makeObjectSchema");
-
-// src/syncTables/GisRestServicesAggregator.ts
-var AggregatedServicesSchema = makeObjectSchema2({
+var TaxPaymentSchema = coda3.makeObjectSchema({
   properties: {
-    name: makeStringSchema({
-      description: "Name of the service"
-    }),
-    type: makeStringSchema({
-      description: "Type of service (FeatureServer, MapServer, etc)"
-    }),
-    url: makeStringSchema({
-      description: "URL of the service",
-      codaType: coda4.ValueHintType.Url
-    }),
-    parentUrl: makeStringSchema({
-      description: "URL of the parent service",
-      codaType: coda4.ValueHintType.Url
-    }),
-    parentName: makeStringSchema({
-      description: "Name of the parent service"
-    }),
-    depth: makeNumberSchema({
-      description: "Depth in the service hierarchy (0 = root)"
-    }),
-    path: makeStringSchema({
-      description: "Full path in the service hierarchy"
-    }),
-    hasChildren: makeStringSchema({
-      description: "Whether this service has child services or layers"
-    }),
-    serviceType: makeStringSchema({
-      description: "Type of service (Directory, Service, Layer)"
-    }),
-    itemCount: makeNumberSchema({
-      description: "Number of child items"
-    }),
-    metadata: makeObjectSchema2({
-      properties: {
-        description: makeStringSchema({
-          description: "Service description"
-        }),
-        copyrightText: makeStringSchema({
-          description: "Copyright information"
-        }),
-        capabilities: makeStringSchema({
-          description: "Service capabilities"
-        }),
-        version: makeNumberSchema({
-          description: "Service version"
-        }),
-        lastUpdated: makeStringSchema({
-          description: "Last update timestamp",
-          codaType: coda4.ValueHintType.DateTime
-        })
-      },
-      displayProperty: "description"
-    })
+    date: {
+      type: coda3.ValueType.String,
+      description: "Payment date",
+      codaType: coda3.ValueHintType.DateTime
+    },
+    amount: {
+      type: coda3.ValueType.Number,
+      description: "Payment amount",
+      codaType: coda3.ValueHintType.Currency
+    },
+    method: {
+      type: coda3.ValueType.String,
+      description: "Payment Method",
+      codaType: coda3.ValueHintType.SelectList,
+      options: ["Cash", "Check", "Credit Card", "Online", "Other"]
+    },
+    status: {
+      type: coda3.ValueType.String,
+      description: "Payment Status",
+      codaType: coda3.ValueHintType.SelectList,
+      options: ["Paid", "Pending", "Cancelled", "Refunded"]
+    }
   },
-  displayProperty: "name",
-  idProperty: "url",
-  featuredProperties: ["name", "type", "parentName", "depth", "serviceType"]
+  displayProperty: "date"
 });
-var GisRestServicesAggregatorTable = {
-  name: "AllGisServices",
-  description: "Hierarchical view of all GIS services",
-  identityName: "AllGisServices",
-  schema: AggregatedServicesSchema,
+var TaxYearSchema = coda3.makeObjectSchema({
+  properties: {
+    year: {
+      type: coda3.ValueType.Number,
+      description: "Tax year"
+    },
+    assessedValue: {
+      type: coda3.ValueType.Number,
+      description: "Total assessed value",
+      codaType: coda3.ValueHintType.Currency
+    },
+    taxableValue: {
+      type: coda3.ValueType.Number,
+      description: "Taxable value after exemptions",
+      codaType: coda3.ValueHintType.Currency
+    },
+    millageRate: {
+      type: coda3.ValueType.Number,
+      description: "Millage rate"
+    },
+    totalTax: {
+      type: coda3.ValueType.Number,
+      description: "Total tax amount",
+      codaType: coda3.ValueHintType.Currency
+    },
+    payments: {
+      type: coda3.ValueType.Array,
+      items: TaxPaymentSchema,
+      description: "Tax payments made"
+    },
+    dueDate: {
+      type: coda3.ValueType.String,
+      description: "Tax due date",
+      codaType: coda3.ValueHintType.Date
+    },
+    status: {
+      type: coda3.ValueType.String,
+      description: "Payment Status",
+      codaType: coda3.ValueHintType.SelectList,
+      options: ["Paid", "Due", "Overdue", "Delinquent"]
+    },
+    balance: {
+      type: coda3.ValueType.Number,
+      description: "Remaining balance",
+      codaType: coda3.ValueHintType.Currency
+    }
+  },
+  displayProperty: "year"
+});
+var ParcelTaxHistorySchema = coda3.makeObjectSchema({
+  properties: {
+    parcelId: {
+      type: coda3.ValueType.String,
+      description: "Parcel identifier"
+    },
+    taxYears: {
+      type: coda3.ValueType.Array,
+      items: TaxYearSchema,
+      description: "Tax history by year"
+    },
+    summary: {
+      type: coda3.ValueType.Object,
+      properties: {
+        totalPaid: {
+          type: coda3.ValueType.Number,
+          description: "Total amount paid across all years",
+          codaType: coda3.ValueHintType.Currency
+        },
+        averageAnnualTax: {
+          type: coda3.ValueType.Number,
+          description: "Average annual tax amount",
+          codaType: coda3.ValueHintType.Currency
+        },
+        currentBalance: {
+          type: coda3.ValueType.Number,
+          description: "Current outstanding balance",
+          codaType: coda3.ValueHintType.Currency
+        },
+        lastPaymentDate: {
+          type: coda3.ValueType.String,
+          description: "Date of last payment",
+          codaType: coda3.ValueHintType.DateTime
+        },
+        lastPaymentAmount: {
+          type: coda3.ValueType.Number,
+          description: "Amount of last payment",
+          codaType: coda3.ValueHintType.Currency
+        }
+      }
+    },
+    metadata: {
+      type: coda3.ValueType.Object,
+      properties: {
+        lastUpdated: {
+          type: coda3.ValueType.String,
+          description: "Last data update timestamp",
+          codaType: coda3.ValueHintType.DateTime
+        },
+        source: {
+          type: coda3.ValueType.String,
+          description: "Data source"
+        },
+        description: {
+          type: coda3.ValueType.String,
+          description: "Description of the tax history"
+        }
+      }
+    }
+  },
+  displayProperty: "parcelId",
+  titleProperty: "parcelId",
+  subtitleProperties: ["summary.totalPaid", "summary.currentBalance"],
+  snippetProperty: "metadata.description",
+  featuredProperties: ["parcelId", "summary.totalPaid", "summary.currentBalance"],
+  idProperty: "parcelId"
+});
+
+// src/cards/ParcelTaxHistoryCard.ts
+var ParcelTaxHistoryCard = coda4.makeFormula({
+  name: "ParcelTaxHistory",
+  description: "Get detailed tax history for a parcel",
+  parameters: [
+    coda4.makeParameter({
+      type: coda4.ParameterType.String,
+      name: "parcelId",
+      description: "The unique identifier for the parcel"
+    }),
+    coda4.makeParameter({
+      type: coda4.ParameterType.String,
+      name: "provider",
+      description: "The GIS service provider URL"
+    }),
+    coda4.makeParameter({
+      type: coda4.ParameterType.Number,
+      name: "years",
+      description: "Number of years of history to retrieve",
+      optional: true,
+      suggestedValue: 5
+    })
+  ],
+  resultType: coda4.ValueType.Object,
+  schema: ParcelTaxHistorySchema,
+  execute: async function([parcelId, provider, years = 5], context) {
+    return {
+      parcelId,
+      taxYears: [],
+      summary: {},
+      metadata: {}
+    };
+  }
+});
+
+// src/cards/SalesHistoryCard.ts
+init_crypto_shim();
+var coda6 = __toESM(require_dist());
+
+// src/schemas/SalesHistorySchema.ts
+init_crypto_shim();
+var coda5 = __toESM(require_dist());
+var SaleTransactionSchema = coda5.makeObjectSchema({
+  properties: {
+    date: {
+      type: coda5.ValueType.String,
+      description: "Sale date",
+      codaType: coda5.ValueHintType.DateTime
+    },
+    price: {
+      type: coda5.ValueType.Number,
+      description: "Sale price",
+      codaType: coda5.ValueHintType.Currency
+    },
+    type: {
+      type: coda5.ValueType.String,
+      description: "Type of sale",
+      codaType: coda5.ValueHintType.SelectList,
+      options: ["Standard", "Foreclosure", "Short Sale", "Tax Sale", "Other"]
+    },
+    buyer: {
+      type: coda5.ValueType.String,
+      description: "Name of buyer"
+    },
+    seller: {
+      type: coda5.ValueType.String,
+      description: "Name of seller"
+    },
+    deedType: {
+      type: coda5.ValueType.String,
+      description: "Type of deed"
+    },
+    deedNumber: {
+      type: coda5.ValueType.String,
+      description: "Deed reference number"
+    },
+    instrument: {
+      type: coda5.ValueType.String,
+      description: "Legal instrument used"
+    },
+    verified: {
+      type: coda5.ValueType.Boolean,
+      description: "Whether the sale is verified"
+    },
+    remarks: {
+      type: coda5.ValueType.String,
+      description: "Additional remarks about the sale"
+    }
+  },
+  displayProperty: "date",
+  featuredProperties: ["date", "price", "type"]
+});
+var MarketValueSchema = coda5.makeObjectSchema({
+  properties: {
+    year: {
+      type: coda5.ValueType.Number,
+      description: "Assessment year"
+    },
+    marketValue: {
+      type: coda5.ValueType.Number,
+      description: "Market value",
+      codaType: coda5.ValueHintType.Currency
+    },
+    assessedValue: {
+      type: coda5.ValueType.Number,
+      description: "Assessed value",
+      codaType: coda5.ValueHintType.Currency
+    },
+    changePercent: {
+      type: coda5.ValueType.Number,
+      description: "Percentage change from previous year",
+      codaType: coda5.ValueHintType.Percent
+    }
+  },
+  displayProperty: "year"
+});
+var SalesHistorySchema = coda5.makeObjectSchema({
+  properties: {
+    parcelId: {
+      type: coda5.ValueType.String,
+      description: "Parcel identifier"
+    },
+    salesHistory: {
+      type: coda5.ValueType.Array,
+      items: SaleTransactionSchema,
+      description: "History of sales transactions"
+    },
+    marketValueHistory: {
+      type: coda5.ValueType.Array,
+      items: MarketValueSchema,
+      description: "History of market values"
+    },
+    summary: {
+      type: coda5.ValueType.Object,
+      properties: {
+        lastSaleDate: {
+          type: coda5.ValueType.String,
+          description: "Date of most recent sale",
+          codaType: coda5.ValueHintType.DateTime
+        },
+        lastSalePrice: {
+          type: coda5.ValueType.Number,
+          description: "Price of most recent sale",
+          codaType: coda5.ValueHintType.Currency
+        },
+        averageSalePrice: {
+          type: coda5.ValueType.Number,
+          description: "Average sale price",
+          codaType: coda5.ValueHintType.Currency
+        },
+        totalTransactions: {
+          type: coda5.ValueType.Number,
+          description: "Total number of sales transactions"
+        },
+        currentMarketValue: {
+          type: coda5.ValueType.Number,
+          description: "Current market value",
+          codaType: coda5.ValueHintType.Currency
+        },
+        valueChangeLastYear: {
+          type: coda5.ValueType.Number,
+          description: "Value change from previous year",
+          codaType: coda5.ValueHintType.Percent
+        }
+      }
+    },
+    metadata: {
+      type: coda5.ValueType.Object,
+      properties: {
+        lastUpdated: {
+          type: coda5.ValueType.String,
+          description: "Last data update timestamp",
+          codaType: coda5.ValueHintType.DateTime
+        },
+        source: {
+          type: coda5.ValueType.String,
+          description: "Data source"
+        },
+        description: {
+          type: coda5.ValueType.String,
+          description: "Description of the sales history"
+        }
+      }
+    }
+  },
+  displayProperty: "parcelId",
+  titleProperty: "parcelId",
+  subtitleProperties: ["summary.lastSalePrice", "summary.currentMarketValue"],
+  snippetProperty: "metadata.description",
+  featuredProperties: [
+    "parcelId",
+    "summary.lastSalePrice",
+    "summary.currentMarketValue"
+  ],
+  idProperty: "parcelId"
+});
+
+// src/cards/SalesHistoryCard.ts
+var SalesHistoryCard = coda6.makeFormula({
+  name: "SalesHistory",
+  description: "Get detailed sales history for a parcel",
+  parameters: [
+    coda6.makeParameter({
+      type: coda6.ParameterType.String,
+      name: "parcelId",
+      description: "The unique identifier for the parcel"
+    }),
+    coda6.makeParameter({
+      type: coda6.ParameterType.String,
+      name: "provider",
+      description: "The GIS service provider URL"
+    })
+  ],
+  resultType: coda6.ValueType.Object,
+  schema: SalesHistorySchema,
+  execute: async function([parcelId, provider], context) {
+    return {
+      parcelId,
+      salesHistory: [],
+      summary: {},
+      metadata: {}
+    };
+  }
+});
+
+// src/formulas/LookupParcel.ts
+init_crypto_shim();
+var coda7 = __toESM(require_dist());
+async function getProviders2(context, search) {
+  try {
+    const response = await context.fetcher.fetch({
+      method: "GET",
+      url: "https://www.arcgis.com/sharing/rest/portals/self",
+      cacheTtlSecs: 300
+    });
+    const orgId = response.body.id;
+    const providersResponse = await context.fetcher.fetch({
+      method: "GET",
+      url: coda7.withQueryParams(`https://www.arcgis.com/sharing/rest/search`, {
+        q: `orgid:${orgId} AND (type:("Feature Service" OR "Map Service"))`,
+        f: "json",
+        num: 100
+      }),
+      cacheTtlSecs: 300
+    });
+    const providers = (providersResponse.body.results || []).map(
+      (item) => ({
+        name: item.title,
+        url: item.url
+      })
+    );
+    if (search) {
+      return providers.filter(
+        (provider) => provider.name.toLowerCase().includes(search.toLowerCase())
+      );
+    }
+    return providers;
+  } catch (error) {
+    console.error("Error fetching providers:", error);
+    return [];
+  }
+}
+__name(getProviders2, "getProviders");
+var LookupParcelSchema = coda7.makeObjectSchema({
+  properties: {
+    parcelId: {
+      type: coda7.ValueType.String,
+      description: "The unique identifier for the parcel"
+    },
+    apn: {
+      type: coda7.ValueType.String,
+      description: "The Assessor's Parcel Number"
+    },
+    address: {
+      type: coda7.ValueType.String,
+      description: "The street address of the parcel"
+    },
+    owner: {
+      type: coda7.ValueType.String,
+      description: "The name of the parcel owner"
+    },
+    landValue: {
+      type: coda7.ValueType.Number,
+      description: "The assessed value of the land",
+      codaType: coda7.ValueHintType.Currency
+    },
+    improvementValue: {
+      type: coda7.ValueType.Number,
+      description: "The assessed value of the improvements on the land",
+      codaType: coda7.ValueHintType.Currency
+    },
+    totalValue: {
+      type: coda7.ValueType.Number,
+      description: "The total assessed value of the parcel",
+      codaType: coda7.ValueHintType.Currency
+    },
+    landUse: {
+      type: coda7.ValueType.String,
+      description: "The land use designation of the parcel"
+    },
+    zoning: {
+      type: coda7.ValueType.String,
+      description: "The zoning designation of the parcel"
+    },
+    acres: {
+      type: coda7.ValueType.Number,
+      description: "The size of the parcel in acres"
+    },
+    lastSaleDate: {
+      type: coda7.ValueType.String,
+      description: "The date of the last sale of the parcel",
+      codaType: coda7.ValueHintType.Date
+    },
+    lastSalePrice: {
+      type: coda7.ValueType.Number,
+      description: "The price of the last sale of the parcel",
+      codaType: coda7.ValueHintType.Currency
+    },
+    taxInfo: {
+      type: coda7.ValueType.Object,
+      description: "Tax information for the parcel",
+      properties: {
+        year: {
+          type: coda7.ValueType.Number,
+          description: "The tax year"
+        },
+        amount: {
+          type: coda7.ValueType.Number,
+          description: "The tax amount",
+          codaType: coda7.ValueHintType.Currency
+        }
+      }
+    },
+    buildingInfo: {
+      type: coda7.ValueType.Object,
+      description: "Building information for the parcel",
+      properties: {
+        yearBuilt: {
+          type: coda7.ValueType.Number,
+          description: "The year the building was built"
+        },
+        squareFeet: {
+          type: coda7.ValueType.Number,
+          description: "The square footage of the building"
+        },
+        bedrooms: {
+          type: coda7.ValueType.Number,
+          description: "The number of bedrooms in the building"
+        },
+        bathrooms: {
+          type: coda7.ValueType.Number,
+          description: "The number of bathrooms in the building"
+        },
+        stories: {
+          type: coda7.ValueType.Number,
+          description: "The number of stories in the building"
+        },
+        condition: {
+          type: coda7.ValueType.String,
+          description: "The condition of the building"
+        },
+        improvements: {
+          type: coda7.ValueType.Array,
+          items: {
+            type: coda7.ValueType.String
+          },
+          description: "A list of improvements made to the building"
+        }
+      }
+    },
+    geometry: {
+      type: coda7.ValueType.Object,
+      description: "The geometry of the parcel",
+      properties: {
+        type: {
+          type: coda7.ValueType.String,
+          description: "The type of geometry (e.g., Polygon)"
+        },
+        coordinates: {
+          type: coda7.ValueType.Array,
+          items: {
+            type: coda7.ValueType.Array,
+            items: {
+              type: coda7.ValueType.Array,
+              items: {
+                type: coda7.ValueType.Number
+              }
+            }
+          },
+          description: "The coordinates of the geometry"
+        }
+      }
+    }
+  },
+  displayProperty: "address",
+  idProperty: "parcelId",
+  featuredProperties: [
+    "apn",
+    "owner",
+    "landValue",
+    "improvementValue",
+    "totalValue"
+  ]
+});
+var LookupParcel = {
+  name: "LookupParcel",
+  description: "Looks up a parcel by various attributes and returns comprehensive parcel information",
+  parameters: [
+    coda7.makeParameter({
+      type: coda7.ParameterType.String,
+      name: "query",
+      description: "The search query (e.g., APN, address, or owner name)"
+    }),
+    coda7.makeParameter({
+      type: coda7.ParameterType.String,
+      name: "provider",
+      description: "The GIS service provider URL",
+      autocomplete: async function(context, search) {
+        const providers = await getProviders2(context, search);
+        return coda7.autocompleteSearchObjects(search, providers, "name", "url");
+      }
+    }),
+    coda7.makeParameter({
+      type: coda7.ParameterType.String,
+      name: "searchType",
+      description: "The type of search to perform (APN, Address, or Owner)",
+      autocomplete: async function(context, search) {
+        return coda7.autocompleteSearchObjects(
+          search,
+          ["APN", "Address", "Owner"],
+          "name",
+          "name"
+        );
+      }
+    }),
+    coda7.makeParameter({
+      type: coda7.ParameterType.Boolean,
+      name: "includeGeometry",
+      description: "Whether to include geometry information",
+      optional: true
+    })
+  ],
+  resultType: coda7.ValueType.Object,
+  schema: LookupParcelSchema,
+  execute: async function([query, provider, searchType, includeGeometry], context) {
+    try {
+      const validatedUrl = validateArcGISUrl(provider);
+      let whereClause;
+      switch (searchType.toLowerCase()) {
+        case "apn":
+          whereClause = `APN = '${query}'`;
+          break;
+        case "address":
+          whereClause = `Address LIKE '%${query}%'`;
+          break;
+        case "owner":
+          whereClause = `Owner LIKE '%${query}%'`;
+          break;
+        default:
+          throw new coda7.UserVisibleError(
+            "Invalid search type. Choose from APN, Address, or Owner."
+          );
+      }
+      const queryParams = buildQueryParams({
+        where: whereClause,
+        outFields: "*",
+        returnGeometry: includeGeometry,
+        f: "json"
+      });
+      const response = await context.fetcher.fetch({
+        method: "GET",
+        url: coda7.withQueryParams(`${validatedUrl}/query`, queryParams)
+      });
+      if (!response.body.features || response.body.features.length === 0) {
+        throw new coda7.UserVisibleError(
+          `No parcel found for ${searchType}: ${query}`
+        );
+      }
+      const parcel = response.body.features[0].attributes;
+      const geometry = includeGeometry ? response.body.features[0].geometry : null;
+      return {
+        parcelId: parcel.ParcelID || "",
+        apn: parcel.APN || "",
+        address: parcel.Address || "",
+        owner: parcel.Owner || "",
+        landValue: parcel.LandValue || 0,
+        improvementValue: parcel.ImprovementValue || 0,
+        totalValue: parcel.TotalValue || 0,
+        landUse: parcel.LandUse || "",
+        zoning: parcel.Zoning || "",
+        acres: parcel.Acres || 0,
+        lastSaleDate: parcel.SaleDate || "",
+        lastSalePrice: parcel.SalePrice || 0,
+        taxInfo: {
+          year: parcel.TaxYear || 0,
+          amount: parcel.TaxAmount || 0
+        },
+        buildingInfo: {
+          yearBuilt: parcel.YearBuilt || 0,
+          squareFeet: parcel.SquareFeet || 0,
+          bedrooms: parcel.Bedrooms || 0,
+          bathrooms: parcel.Bathrooms || 0,
+          stories: parcel.Stories || 0,
+          condition: parcel.Condition || "",
+          improvements: []
+        },
+        geometry: geometry ? {
+          type: geometry.type || "Polygon",
+          coordinates: geometry.coordinates || []
+        } : null
+      };
+    } catch (error) {
+      return handleArcGISError(error);
+    }
+  }
+};
+
+// src/formulas/Lookups.ts
+init_crypto_shim();
+var coda8 = __toESM(require_dist());
+async function lookupParcelByField(context, provider, fieldName, fieldValue, outFields = ["ParcelID"]) {
+  try {
+    const validatedUrl = validateArcGISUrl(provider);
+    const queryParams = buildQueryParams({
+      where: `${fieldName} = '${fieldValue}'`,
+      outFields: outFields.join(","),
+      returnGeometry: false,
+      resultRecordCount: 1
+    });
+    const response = await context.fetcher.fetch({
+      method: "GET",
+      url: coda8.withQueryParams(`${validatedUrl}/query`, queryParams),
+      cacheTtlSecs: 300
+      // Cache for 5 minutes
+    });
+    if (!response.body.features || response.body.features.length === 0) {
+      throw new coda8.UserVisibleError(
+        `No parcel found with ${fieldName} = '${fieldValue}'`
+      );
+    }
+    return response.body.features[0].attributes;
+  } catch (error) {
+    if (error instanceof coda8.UserVisibleError) {
+      throw error;
+    }
+    if (error instanceof Error) {
+      throw new coda8.UserVisibleError(`Error looking up parcel: ${error.message}`);
+    }
+    throw new coda8.UserVisibleError("Error looking up parcel");
+  }
+}
+__name(lookupParcelByField, "lookupParcelByField");
+async function getProviders3(context, search) {
+  try {
+    const response = await context.fetcher.fetch({
+      method: "GET",
+      url: "https://www.arcgis.com/sharing/rest/portals/self",
+      cacheTtlSecs: 300
+    });
+    const orgId = response.body.id;
+    const providersResponse = await context.fetcher.fetch({
+      method: "GET",
+      url: coda8.withQueryParams(`https://www.arcgis.com/sharing/rest/search`, {
+        q: `orgid:${orgId} AND (type:("Feature Service" OR "Map Service"))`,
+        f: "json",
+        num: 100
+      }),
+      cacheTtlSecs: 300
+    });
+    const providers = (providersResponse.body.results || []).map(
+      (item) => ({
+        name: item.title,
+        url: item.url
+      })
+    );
+    if (search) {
+      return providers.filter(
+        (provider) => provider.name.toLowerCase().includes(search.toLowerCase())
+      );
+    }
+    return providers;
+  } catch (error) {
+    console.error("Error fetching providers:", error);
+    return [];
+  }
+}
+__name(getProviders3, "getProviders");
+var LookupParcelByAPN = {
+  name: "LookupParcelByAPN",
+  description: "Looks up a parcel by APN",
+  parameters: [
+    coda8.makeParameter({
+      type: coda8.ParameterType.String,
+      name: "apn",
+      description: "The APN of the parcel"
+    }),
+    coda8.makeParameter({
+      type: coda8.ParameterType.String,
+      name: "provider",
+      description: "The GIS service provider URL",
+      autocomplete: async function(context, search) {
+        const providers = await getProviders3(context, search);
+        return coda8.autocompleteSearchObjects(search, providers, "name", "url");
+      }
+    }),
+    coda8.makeParameter({
+      type: coda8.ParameterType.StringArray,
+      name: "fields",
+      description: "Additional fields to return (comma-separated)",
+      optional: true
+    })
+  ],
+  resultType: coda8.ValueType.Object,
+  schema: {
+    type: coda8.ValueType.Object,
+    properties: {
+      ParcelID: { type: coda8.ValueType.String },
+      APN: { type: coda8.ValueType.String },
+      Address: { type: coda8.ValueType.String },
+      Owner: { type: coda8.ValueType.String }
+      // Add other fields as needed
+    }
+  },
+  execute: async function([apn, provider, fields = []], context) {
+    const defaultFields = ["ParcelID", "APN", "Address", "Owner"];
+    const allFields = [.../* @__PURE__ */ new Set([...defaultFields, ...fields])];
+    return await lookupParcelByField(context, provider, "APN", apn, allFields);
+  }
+};
+var LookupParcelByAddress = {
+  name: "LookupParcelByAddress",
+  description: "Looks up a parcel by its street address",
+  parameters: [
+    coda8.makeParameter({
+      type: coda8.ParameterType.String,
+      name: "address",
+      description: "The street address of the parcel"
+    }),
+    coda8.makeParameter({
+      type: coda8.ParameterType.String,
+      name: "provider",
+      description: "The GIS service provider URL",
+      autocomplete: async function(context, search) {
+        const providers = await getProviders3(context, search);
+        return coda8.autocompleteSearchObjects(search, providers, "name", "url");
+      }
+    }),
+    coda8.makeParameter({
+      type: coda8.ParameterType.StringArray,
+      name: "fields",
+      description: "Additional fields to return (comma-separated)",
+      optional: true
+    })
+  ],
+  resultType: coda8.ValueType.Object,
+  schema: {
+    type: coda8.ValueType.Object,
+    properties: {
+      ParcelID: { type: coda8.ValueType.String },
+      APN: { type: coda8.ValueType.String },
+      Address: { type: coda8.ValueType.String },
+      Owner: { type: coda8.ValueType.String }
+      // Add other fields as needed
+    }
+  },
+  execute: async function([address, provider, fields = []], context) {
+    const defaultFields = ["ParcelID", "APN", "Address", "Owner"];
+    const allFields = [.../* @__PURE__ */ new Set([...defaultFields, ...fields])];
+    return lookupParcelByField(
+      context,
+      provider,
+      "Address",
+      address,
+      allFields
+    );
+  }
+};
+var LookupParcelByOwner = {
+  name: "LookupParcelByOwner",
+  description: "Looks up parcels by owner name",
+  parameters: [
+    coda8.makeParameter({
+      type: coda8.ParameterType.String,
+      name: "owner",
+      description: "The name of the parcel owner"
+    }),
+    coda8.makeParameter({
+      type: coda8.ParameterType.String,
+      name: "provider",
+      description: "The GIS service provider URL",
+      autocomplete: async function(context, search) {
+        const providers = await getProviders3(context, search);
+        return coda8.autocompleteSearchObjects(search, providers, "name", "url");
+      }
+    }),
+    coda8.makeParameter({
+      type: coda8.ParameterType.StringArray,
+      name: "fields",
+      description: "Additional fields to return (comma-separated)",
+      optional: true
+    })
+  ],
+  resultType: coda8.ValueType.Array,
+  items: {
+    type: coda8.ValueType.Object,
+    properties: {
+      ParcelID: { type: coda8.ValueType.String },
+      APN: { type: coda8.ValueType.String },
+      Address: { type: coda8.ValueType.String },
+      Owner: { type: coda8.ValueType.String },
+      LandValue: { type: coda8.ValueType.Number },
+      ImprovementValue: { type: coda8.ValueType.Number },
+      TotalValue: { type: coda8.ValueType.Number },
+      LandUse: { type: coda8.ValueType.String },
+      Zoning: { type: coda8.ValueType.String },
+      Acres: { type: coda8.ValueType.Number }
+    },
+    required: ["ParcelID", "APN", "Address", "Owner"]
+  },
+  execute: async function([owner, provider, fields = []], context) {
+    try {
+      const validatedUrl = validateArcGISUrl(provider);
+      const defaultFields = ["ParcelID", "APN", "Address", "Owner"];
+      const allFields = [.../* @__PURE__ */ new Set([...defaultFields, ...fields])];
+      const queryParams = buildQueryParams({
+        where: `Owner LIKE '%${owner}%'`,
+        outFields: allFields.join(","),
+        returnGeometry: false,
+        resultRecordCount: 100
+      });
+      const response = await context.fetcher.fetch({
+        method: "GET",
+        url: coda8.withQueryParams(`${validatedUrl}/query`, queryParams)
+      });
+      if (!response.body.features || response.body.features.length === 0) {
+        throw new coda8.UserVisibleError(`No parcels found for owner: ${owner}`);
+      }
+      return response.body.features.map((feature) => feature.attributes);
+    } catch (error) {
+      if (error instanceof coda8.UserVisibleError) {
+        throw error;
+      }
+      if (error instanceof Error) {
+        throw new coda8.UserVisibleError(`Error looking up parcels: ${error.message}`);
+      }
+      throw new coda8.UserVisibleError("Error looking up parcels");
+    }
+  }
+};
+
+// src/syncTables/GisFeatureLayerFeatures.ts
+init_crypto_shim();
+var coda9 = __toESM(require_dist());
+var GeometrySchema = coda9.makeObjectSchema({
+  properties: {
+    type: { type: coda9.ValueType.String },
+    coordinates: {
+      type: coda9.ValueType.Array,
+      items: {
+        type: coda9.ValueType.Array,
+        items: { type: coda9.ValueType.Number }
+      }
+    },
+    spatialReference: {
+      type: coda9.ValueType.Object,
+      properties: {
+        wkid: { type: coda9.ValueType.Number },
+        latestWkid: { type: coda9.ValueType.Number }
+      }
+    }
+  }
+});
+var AttachmentSchema = coda9.makeObjectSchema({
+  properties: {
+    id: { type: coda9.ValueType.Number },
+    name: { type: coda9.ValueType.String },
+    contentType: { type: coda9.ValueType.String },
+    size: { type: coda9.ValueType.Number },
+    url: {
+      type: coda9.ValueType.String,
+      codaType: coda9.ValueHintType.Url
+    }
+  }
+});
+var GisFeatureLayerFeaturesSchema = coda9.makeObjectSchema({
+  properties: {
+    objectId: { type: coda9.ValueType.Number },
+    globalId: { type: coda9.ValueType.String },
+    attributes: {
+      type: coda9.ValueType.Object,
+      properties: {}
+      // Will be populated dynamically based on layer fields
+    },
+    geometry: GeometrySchema,
+    attachments: {
+      type: coda9.ValueType.Array,
+      items: AttachmentSchema
+    },
+    metadata: {
+      type: coda9.ValueType.Object,
+      properties: {
+        lastUpdate: {
+          type: coda9.ValueType.String,
+          codaType: coda9.ValueHintType.DateTime
+        },
+        editor: { type: coda9.ValueType.String },
+        editDate: {
+          type: coda9.ValueType.String,
+          codaType: coda9.ValueHintType.DateTime
+        },
+        creationDate: {
+          type: coda9.ValueType.String,
+          codaType: coda9.ValueHintType.DateTime
+        }
+      }
+    }
+  },
+  displayProperty: "objectId",
+  idProperty: "objectId",
+  featuredProperties: ["objectId", "globalId"]
+});
+var GisFeatureLayerFeatures = {
+  name: "GisFeatureLayerFeatures",
+  description: "Lists all features from an ArcGIS feature layer",
+  identityName: "GisFeatureLayerFeature",
+  schema: GisFeatureLayerFeaturesSchema,
   formula: {
-    name: "SyncAllServices",
-    description: "Syncs all available GIS services",
+    name: "SyncGisFeatureLayerFeatures",
+    description: "Syncs ArcGIS feature layer features",
     parameters: [],
     execute: async function([], context) {
-      const allServices = [];
-      const MAX_CONCURRENT = 10;
-      const MAX_DEPTH = 2;
-      const CHUNK_SIZE = 25;
-      const serviceInfoCache = /* @__PURE__ */ new Map();
-      async function fetchServiceInfo(url) {
-        if (serviceInfoCache.has(url)) {
-          return serviceInfoCache.get(url);
-        }
+      try {
         const response = await context.fetcher.fetch({
           method: "GET",
-          url: coda4.withQueryParams(url, { f: "json" })
+          url: coda9.withQueryParams("https://services.arcgis.com/v1/services", { f: "json" }),
+          cacheTtlSecs: 300
         });
-        serviceInfoCache.set(url, response.body);
-        return response.body;
-      }
-      __name(fetchServiceInfo, "fetchServiceInfo");
-      async function processServices(services, parentUrl = null, depth = 0) {
-        if (depth > MAX_DEPTH)
-          return [];
-        const results = await Promise.all(
-          services.map(async (service) => {
-            try {
-              const serviceInfo = await fetchServiceInfo(service.url);
-              const results2 = [];
-              results2.push({
-                name: service.name,
-                type: service.type,
-                url: service.url,
-                parentUrl,
-                parentName: parentUrl ? (await fetchServiceInfo(parentUrl)).name : "Root",
-                depth,
-                path: parentUrl ? `${(await fetchServiceInfo(parentUrl)).name} / ${service.name}` : service.name,
-                hasChildren: !!(serviceInfo.services || serviceInfo.layers),
-                serviceType: getServiceType(serviceInfo),
-                itemCount: (serviceInfo.services?.length || 0) + (serviceInfo.layers?.length || 0),
-                metadata: {
-                  description: serviceInfo.serviceDescription || serviceInfo.description,
-                  copyrightText: serviceInfo.copyrightText,
-                  capabilities: serviceInfo.capabilities,
-                  version: serviceInfo.currentVersion,
-                  lastUpdated: serviceInfo.currentVersion ? (/* @__PURE__ */ new Date()).toISOString() : void 0
-                }
-              });
-              if (depth < MAX_DEPTH) {
-                if (serviceInfo.services) {
-                  const childServices = await processServices(serviceInfo.services, service.url, depth + 1);
-                  results2.push(...childServices);
-                }
-                if (serviceInfo.layers) {
-                  results2.push(...serviceInfo.layers.map((layer) => ({
-                    name: layer.name,
-                    type: "Layer",
-                    url: `${service.url}/${layer.id}`,
-                    parentUrl: service.url,
-                    parentName: service.name,
-                    depth: depth + 1,
-                    path: `${service.name} / ${layer.name}`,
-                    hasChildren: false,
-                    serviceType: "Feature Layer",
-                    itemCount: 0,
-                    metadata: {
-                      description: layer.description,
-                      capabilities: layer.capabilities,
-                      version: serviceInfo.currentVersion,
-                      lastUpdated: serviceInfo.currentVersion ? (/* @__PURE__ */ new Date()).toISOString() : void 0
-                    }
-                  })));
-                }
-              }
-              return results2;
-            } catch (error) {
-              console.error(`Error processing service ${service.url}:`, error);
-              return [];
-            }
-          })
-        );
-        return results.flat();
-      }
-      __name(processServices, "processServices");
-      try {
-        console.log("Starting service crawl...");
-        const rootUrl = "https://services6.arcgis.com/z6WYi9VRHfgwgtyW/ArcGIS/rest/services";
-        const rootInfo = await fetchServiceInfo(rootUrl);
-        if (!rootInfo.services) {
-          throw new coda4.UserVisibleError("No services found at root URL");
+        const layerInfo = response.body;
+        if (!layerInfo.fields) {
+          throw new coda9.UserVisibleError("Invalid layer: no fields defined.");
         }
-        const allServices2 = await processServices([{
-          name: "Root",
-          type: "Directory",
-          url: rootUrl
-        }], null, 0);
-        console.log(`Completed crawl, found ${allServices2.length} services`);
+        const queryParams = buildQueryParams({
+          where: "1=1",
+          outFields: "*",
+          returnGeometry: true,
+          outSR: 4326,
+          // WGS84
+          f: "json"
+        });
+        const featuresResponse = await context.fetcher.fetch({
+          method: "GET",
+          url: coda9.withQueryParams(`${layerInfo.url}/query`, queryParams)
+        });
+        const features = featuresResponse.body.features || [];
         return {
-          result: allServices2
+          result: features.map((feature) => ({
+            objectId: feature.attributes.OBJECTID,
+            globalId: feature.attributes.GlobalID,
+            attributes: feature.attributes,
+            geometry: feature.geometry,
+            attachments: [],
+            metadata: {
+              lastUpdate: (/* @__PURE__ */ new Date()).toISOString(),
+              editor: feature.attributes.Editor || "",
+              editDate: feature.attributes.EditDate ? new Date(feature.attributes.EditDate).toISOString() : "",
+              creationDate: feature.attributes.CreationDate ? new Date(feature.attributes.CreationDate).toISOString() : ""
+            }
+          }))
         };
       } catch (error) {
-        if (error instanceof Error) {
-          throw new coda4.UserVisibleError(
-            `Failed to fetch services: ${error.message}
-Try checking the service endpoints manually`
-          );
-        }
-        throw error;
+        return handleArcGISError(error);
       }
     }
   }
 };
-function getServiceType(serviceInfo) {
-  if (serviceInfo.services)
-    return "Directory";
-  if (serviceInfo.layers)
-    return "Service";
-  if (serviceInfo.type === "Feature Layer")
-    return "Layer";
-  return "Unknown";
-}
-__name(getServiceType, "getServiceType");
 
-// src/syncTables/GisRestServicesDirectory.ts
+// src/syncTables/GisFeatureLayerFields.ts
 init_crypto_shim();
-var coda6 = __toESM(require_dist());
-var import_console = __toESM(require("console"));
-
-// src/schemas/dynamicSchemas.ts
-init_crypto_shim();
-var coda5 = __toESM(require_dist());
-async function getServiceSchema(context, url) {
-  const response = await context.fetcher.fetch({
-    method: "GET",
-    url: `${url}?f=pjson`
-  });
-  const data = response.body;
-  const properties = {
-    name: makeStringSchema({
-      description: "Name of the service or feature"
-    }),
-    type: makeStringSchema({
-      description: "Type of the service or feature"
-    }),
-    url: makeStringSchema({
-      description: "URL of the service or feature",
-      codaType: coda5.ValueHintType.Url
-    }),
-    serviceType: makeStringSchema({
-      description: "Category of service (Directory, Layer, Feature, etc)"
-    })
-  };
-  if (data.serviceDescription) {
-    properties.serviceDescription = makeStringSchema({
-      description: "Description of the service"
-    });
-  }
-  if (data.currentVersion) {
-    properties.version = makeNumberSchema({
-      description: "Version of the service"
-    });
-  }
-  if (data.capabilities) {
-    properties.capabilities = makeStringSchema({
-      description: "Available capabilities of the service"
-    });
-  }
-  if (data.layers) {
-    properties.layerId = makeStringSchema({
-      description: "Unique identifier for the layer"
-    });
-    properties.geometryType = makeStringSchema({
-      description: "Type of geometry used in the layer"
-    });
-    properties.description = makeStringSchema({
-      description: "Layer description"
-    });
-    properties.copyrightText = makeStringSchema({
-      description: "Copyright information"
-    });
-    properties.minScale = makeNumberSchema({
-      description: "Minimum scale for layer visibility"
-    });
-    properties.maxScale = makeNumberSchema({
-      description: "Maximum scale for layer visibility"
-    });
-    properties.defaultVisibility = makeStringSchema({
-      description: "Whether the layer is visible by default"
-    });
-  }
-  properties.metadata = makeObjectSchema2({
-    properties: {
-      created: makeStringSchema({
-        description: "Creation date",
-        codaType: coda5.ValueHintType.DateTime
-      }),
-      modified: makeStringSchema({
-        description: "Last modified date",
-        codaType: coda5.ValueHintType.DateTime
-      }),
-      access: makeStringSchema({
-        description: "Access level"
-      }),
-      status: makeStringSchema({
-        description: "Service status"
+var coda10 = __toESM(require_dist());
+var DomainSchema = coda10.makeObjectSchema({
+  properties: {
+    type: { type: coda10.ValueType.String },
+    name: { type: coda10.ValueType.String },
+    description: { type: coda10.ValueType.String },
+    codedValues: {
+      type: coda10.ValueType.Array,
+      items: coda10.makeObjectSchema({
+        properties: {
+          name: { type: coda10.ValueType.String },
+          code: { type: coda10.ValueType.String }
+        }
       })
     },
-    displayProperty: "modified"
-  });
-  if (data.fields) {
-    data.fields.forEach((field) => {
-      properties[field.name] = getFieldSchema(field);
-    });
-  }
-  if (data.spatialReference) {
-    properties.spatialReference = makeObjectSchema2({
+    range: {
+      type: coda10.ValueType.Object,
       properties: {
-        wkid: makeNumberSchema({
-          description: "Well-known ID of the spatial reference system"
-        }),
-        latestWkid: makeNumberSchema({
-          description: "Latest well-known ID"
-        })
-      },
-      displayProperty: "wkid"
-    });
-  }
-  return makeObjectSchema2({
-    properties,
-    displayProperty: "name",
-    idProperty: "url",
-    featuredProperties: [
-      "name",
-      "type",
-      "serviceType",
-      "description",
-      "version",
-      ...data.fields?.map((f) => f.name) || []
-    ]
-  });
-}
-__name(getServiceSchema, "getServiceSchema");
-function getFieldSchema(field) {
-  const baseSchema = {
-    description: field.description || field.alias || field.name
-  };
-  switch (field.type) {
-    case "esriFieldTypeOID":
-    case "esriFieldTypeInteger":
-    case "esriFieldTypeSmallInteger":
-      return makeNumberSchema({
-        ...baseSchema
-      });
-    case "esriFieldTypeDouble":
-    case "esriFieldTypeSingle":
-      return makeNumberSchema({
-        ...baseSchema
-      });
-    case "esriFieldTypeDate":
-      return makeStringSchema({
-        ...baseSchema,
-        codaType: coda5.ValueHintType.DateTime
-      });
-    case "esriFieldTypeString":
-      return makeStringSchema({
-        ...baseSchema,
-        codaType: field.domain?.codedValues ? coda5.ValueHintType.SelectList : void 0,
-        options: field.domain?.codedValues?.map((cv) => cv.name)
-      });
-    case "esriFieldTypeGeometry":
-      return makeStringSchema({
-        ...baseSchema,
-        codaType: coda5.ValueHintType.Url
-      });
-    default:
-      return makeStringSchema(baseSchema);
-  }
-}
-__name(getFieldSchema, "getFieldSchema");
-
-// src/syncTables/GisRestServicesDirectory.ts
-var GisRestServicesDirectorySyncTable = {
-  name: "GisRestServices",
-  description: "Syncs with ArcGIS REST services directories",
-  identityName: "GisRestService",
-  listDynamicUrls: async function(context) {
-    try {
-      const response = await context.fetcher.fetch({
-        method: "GET",
-        url: "https://services6.arcgis.com/z6WYi9VRHfgwgtyW/ArcGIS/rest/services?f=pjson"
-      });
-      const services = response.body.services || [];
-      const dynamicUrls = services.map((service) => ({
-        display: `${service.name} (${service.type})`,
-        value: service.url
-      }));
-      dynamicUrls.sort((a, b) => a.display.localeCompare(b.display));
-      return dynamicUrls;
-    } catch (error) {
-      import_console.default.error("Error in listDynamicUrls:", error);
-      throw new coda6.UserVisibleError(
-        `Failed to fetch services: ${error.message}
-Please check if the service endpoints are accessible.`
-      );
-    }
-  },
-  getName: async function(context) {
-    if (!context.sync?.dynamicUrl) {
-      throw new coda6.UserVisibleError("No dynamic URL provided");
-    }
-    const response = await context.fetcher.fetch({
-      method: "GET",
-      url: `${context.sync.dynamicUrl}?f=pjson`
-    });
-    const name = response.body.name;
-    if (!name) {
-      const urlParts = context.sync.dynamicUrl.split("/");
-      return urlParts[urlParts.length - 2] || "ArcGIS Service";
-    }
-    return name;
-  },
-  getDisplayUrl: async function(context) {
-    if (!context.sync?.dynamicUrl) {
-      throw new coda6.UserVisibleError("No dynamic URL provided");
-    }
-    return context.sync.dynamicUrl;
-  },
-  getSchema: async function(context) {
-    if (!context.sync?.dynamicUrl) {
-      throw new coda6.UserVisibleError("No dynamic URL provided");
-    }
-    const schema = await getServiceSchema(context, context.sync.dynamicUrl);
-    return {
-      ...schema,
-      identity: {
-        name: "GisRestService",
-        packId: 36680
+        min: { type: coda10.ValueType.Number },
+        max: { type: coda10.ValueType.Number }
       }
-    };
+    }
+  }
+});
+var GisFeatureLayerFieldsSchema = coda10.makeObjectSchema({
+  properties: {
+    name: { type: coda10.ValueType.String },
+    alias: { type: coda10.ValueType.String },
+    type: { type: coda10.ValueType.String },
+    length: { type: coda10.ValueType.Number },
+    nullable: { type: coda10.ValueType.Boolean },
+    editable: { type: coda10.ValueType.Boolean },
+    required: { type: coda10.ValueType.Boolean },
+    defaultValue: { type: coda10.ValueType.String },
+    domain: DomainSchema,
+    description: { type: coda10.ValueType.String },
+    precision: { type: coda10.ValueType.Number },
+    scale: { type: coda10.ValueType.Number },
+    metadata: {
+      type: coda10.ValueType.Object,
+      properties: {
+        isSystemField: { type: coda10.ValueType.Boolean },
+        isSearchable: { type: coda10.ValueType.Boolean },
+        isIndexed: { type: coda10.ValueType.Boolean },
+        lastUpdate: {
+          type: coda10.ValueType.String,
+          codaType: coda10.ValueHintType.DateTime
+        }
+      }
+    }
   },
+  displayProperty: "name",
+  idProperty: "name",
+  featuredProperties: ["name", "alias", "type", "nullable"]
+});
+var GisFeatureLayerFields = {
+  name: "GisFeatureLayerFields",
+  description: "Lists all fields from an ArcGIS feature layer",
+  identityName: "GisFeatureLayerField",
+  schema: GisFeatureLayerFieldsSchema,
   formula: {
-    name: "SyncGisService",
-    description: "Syncs data from an ArcGIS REST service",
+    name: "SyncGisFeatureLayerFields",
+    description: "Syncs ArcGIS feature layer fields",
     parameters: [],
     execute: async function([], context) {
-      if (!context.sync?.dynamicUrl) {
-        throw new coda6.UserVisibleError("No dynamic URL provided");
-      }
       try {
-        const baseUrl = context.sync.dynamicUrl;
-        import_console.default.log(`Fetching service info from: ${baseUrl}`);
-        const serviceResponse = await context.fetcher.fetch({
+        const response = await context.fetcher.fetch({
           method: "GET",
-          url: coda6.withQueryParams(baseUrl, { f: "json" })
+          url: coda10.withQueryParams("https://services.arcgis.com/v1/services", { f: "json" }),
+          cacheTtlSecs: 300
         });
-        const serviceInfo = serviceResponse.body;
-        import_console.default.log(`Service type detected: ${serviceInfo.type || "Directory"}`);
-        if (serviceInfo.services) {
-          import_console.default.log(`Found ${serviceInfo.services.length} services in directory`);
-          return {
-            result: serviceInfo.services.map((service) => ({
-              name: service.name,
-              type: service.type,
-              url: service.url,
-              serviceType: "Directory Service",
-              itemCount: serviceInfo.services.length
-            }))
-          };
+        const layerInfo = response.body;
+        if (!layerInfo.fields) {
+          throw new coda10.UserVisibleError("No fields found in this layer.");
         }
-        if (serviceInfo.layers) {
-          import_console.default.log(`Found ${serviceInfo.layers.length} layers in feature service`);
-          return {
-            result: serviceInfo.layers.map((layer) => ({
-              name: layer.name,
-              type: "Layer",
-              url: `${baseUrl}/${layer.id}`,
-              id: layer.id,
-              geometryType: layer.geometryType,
-              description: layer.description || "No description available",
-              serviceType: "Feature Service Layer",
-              minScale: layer.minScale,
-              maxScale: layer.maxScale,
-              defaultVisibility: layer.defaultVisibility
-            }))
-          };
-        }
-        if (serviceInfo.type === "Feature Layer") {
-          const queryUrl = `${baseUrl}/query`;
-          import_console.default.log(`Querying features from: ${queryUrl}`);
-          const countResponse = await context.fetcher.fetch({
-            method: "GET",
-            url: coda6.withQueryParams(queryUrl, {
-              f: "json",
-              returnCountOnly: true,
-              where: "1=1"
-            })
-          });
-          const totalCount = countResponse.body.count || 0;
-          const maxRecords = 1e3;
-          import_console.default.log(`Found ${totalCount} features (fetching in batches of ${maxRecords})`);
-          const allFeatures = [];
-          let batchNumber = 1;
-          for (let offset = 0; offset < totalCount; offset += maxRecords) {
-            import_console.default.log(`Fetching batch ${batchNumber} (offset: ${offset})`);
-            const response = await context.fetcher.fetch({
-              method: "GET",
-              url: coda6.withQueryParams(queryUrl, {
-                f: "json",
-                outFields: "*",
-                where: "1=1",
-                returnGeometry: false,
-                resultOffset: offset,
-                resultRecordCount: maxRecords
-              })
-            });
-            if (response.body.features) {
-              const features = response.body.features.map((feature) => ({
-                ...feature.attributes,
-                url: baseUrl,
-                type: "Feature",
-                name: feature.attributes.NAME || feature.attributes.name || `Feature ${feature.attributes.OBJECTID}`,
-                serviceType: "Feature Layer Record",
-                batchNumber,
-                totalFeatures: totalCount
-              }));
-              allFeatures.push(...features);
-              import_console.default.log(`Added ${features.length} features from batch ${batchNumber}`);
-            }
-            batchNumber++;
-          }
-          import_console.default.log(`Successfully fetched all ${allFeatures.length} features`);
-          return {
-            result: allFeatures
-          };
-        }
-        import_console.default.log(`Unknown service type: ${JSON.stringify(serviceInfo, null, 2)}`);
         return {
-          result: [{
-            name: "Unknown Service Type",
-            type: "Error",
-            url: baseUrl,
-            serviceType: "Unknown",
-            error: "Could not determine service type",
-            serviceInfo: JSON.stringify(serviceInfo, null, 2)
-          }]
+          result: layerInfo.fields.map((field) => ({
+            name: field.name,
+            alias: field.alias || field.name,
+            type: field.type,
+            length: field.length,
+            nullable: field.nullable,
+            editable: field.editable,
+            required: !field.nullable,
+            defaultValue: field.defaultValue?.toString() || "",
+            domain: field.domain ? {
+              type: field.domain.type,
+              name: field.domain.name || "",
+              description: field.domain.description || "",
+              codedValues: field.domain.codedValues || [],
+              range: field.domain.range || { min: 0, max: 0 }
+            } : void 0,
+            description: field.description || "",
+            precision: field.precision,
+            scale: field.scale,
+            metadata: {
+              isSystemField: field.name.startsWith("OBJECTID") || field.name === "SHAPE",
+              isSearchable: field.type === "esriFieldTypeString",
+              isIndexed: field.name === "OBJECTID" || field.name === "SHAPE",
+              lastUpdate: (/* @__PURE__ */ new Date()).toISOString()
+            }
+          }))
         };
       } catch (error) {
-        import_console.default.error("Error in sync execution:", error);
-        if (error instanceof Error) {
-          throw new coda6.UserVisibleError(
-            `Failed to fetch data: ${error.message}
-URL: ${context.sync.dynamicUrl}
-Try accessing the URL directly in a browser with ?f=json appended`
-          );
+        return handleArcGISError(error);
+      }
+    }
+  }
+};
+
+// src/syncTables/GisFeatureLayers.ts
+init_crypto_shim();
+var coda11 = __toESM(require_dist());
+var GisFeatureLayersSchema = coda11.makeObjectSchema({
+  properties: {
+    id: { type: coda11.ValueType.Number },
+    name: { type: coda11.ValueType.String },
+    type: { type: coda11.ValueType.String },
+    url: {
+      type: coda11.ValueType.String,
+      codaType: coda11.ValueHintType.Url
+    },
+    geometryType: { type: coda11.ValueType.String },
+    description: { type: coda11.ValueType.String },
+    displayField: { type: coda11.ValueType.String },
+    typeIdField: { type: coda11.ValueType.String },
+    capabilities: { type: coda11.ValueType.String },
+    maxRecordCount: { type: coda11.ValueType.Number },
+    supportedQueryFormats: { type: coda11.ValueType.String },
+    hasAttachments: { type: coda11.ValueType.Boolean },
+    hasZ: { type: coda11.ValueType.Boolean },
+    hasM: { type: coda11.ValueType.Boolean },
+    extent: {
+      type: coda11.ValueType.Object,
+      properties: {
+        xmin: { type: coda11.ValueType.Number },
+        ymin: { type: coda11.ValueType.Number },
+        xmax: { type: coda11.ValueType.Number },
+        ymax: { type: coda11.ValueType.Number }
+      }
+    },
+    metadata: {
+      type: coda11.ValueType.Object,
+      properties: {
+        lastUpdate: {
+          type: coda11.ValueType.String,
+          codaType: coda11.ValueHintType.DateTime
+        },
+        totalFeatures: { type: coda11.ValueType.Number },
+        status: { type: coda11.ValueType.Number }
+      }
+    }
+  },
+  displayProperty: "name",
+  idProperty: "id",
+  featuredProperties: ["name", "type", "geometryType", "capabilities"]
+});
+var GisFeatureLayers = {
+  name: "GisFeatureLayers",
+  description: "Lists all feature layers from an ArcGIS REST service",
+  identityName: "GisFeatureLayer",
+  schema: GisFeatureLayersSchema,
+  formula: {
+    name: "SyncGisFeatureLayers",
+    description: "Syncs ArcGIS feature layers",
+    parameters: [],
+    execute: async function([], context) {
+      try {
+        const response = await context.fetcher.fetch({
+          method: "GET",
+          url: coda11.withQueryParams("https://services.arcgis.com/v1/services", { f: "json" }),
+          cacheTtlSecs: 300
+        });
+        const serviceInfo = response.body;
+        if (!serviceInfo.layers) {
+          throw new coda11.UserVisibleError("No layers found in this service.");
         }
-        throw error;
+        const layerPromises = serviceInfo.layers.map(async (layer) => {
+          const layerUrl = `${layer.url}`;
+          const layerResponse = await context.fetcher.fetch({
+            method: "GET",
+            url: coda11.withQueryParams(layerUrl, { f: "json" }),
+            cacheTtlSecs: 300
+          });
+          const layerInfo = layerResponse.body;
+          return {
+            id: layer.id,
+            name: layer.name,
+            type: layer.type,
+            url: layerUrl,
+            geometryType: layerInfo.geometryType || "Unknown",
+            description: layerInfo.description || "",
+            displayField: layerInfo.displayField || "",
+            typeIdField: layerInfo.typeIdField || "",
+            capabilities: layerInfo.capabilities || "",
+            maxRecordCount: layerInfo.maxRecordCount || 1e3,
+            supportedQueryFormats: layerInfo.supportedQueryFormats || "",
+            hasAttachments: layerInfo.hasAttachments || false,
+            hasZ: layerInfo.hasZ || false,
+            hasM: layerInfo.hasM || false,
+            extent: layerInfo.extent || {
+              xmin: 0,
+              ymin: 0,
+              xmax: 0,
+              ymax: 0
+            },
+            metadata: {
+              lastUpdate: (/* @__PURE__ */ new Date()).toISOString(),
+              totalFeatures: layerInfo.totalFeatures || 0,
+              status: layerInfo.status || 0
+            }
+          };
+        });
+        const layers = await Promise.all(layerPromises);
+        return {
+          result: layers
+        };
+      } catch (error) {
+        return handleArcGISError(error);
       }
     }
   }
 };
 
 // src/pack.ts
-var pack = coda7.newPack();
+var pack = coda12.newPack();
 pack.addNetworkDomain("arcgis.com");
-pack.setUserAuthentication(authentication);
-pack.addDynamicSyncTable(GisRestServicesDirectorySyncTable);
-pack.addSyncTable(GisRestServicesAggregatorTable);
-pack.addFormula(ParcelCard);
+pack.addFormula({
+  name: ParcelCard.name,
+  description: ParcelCard.description,
+  parameters: ParcelCard.parameters,
+  resultType: coda12.ValueType.Object,
+  schema: ParcelCard.schema,
+  execute: ParcelCard.execute
+});
+pack.addFormula({
+  name: ParcelTaxHistoryCard.name,
+  description: ParcelTaxHistoryCard.description,
+  parameters: ParcelTaxHistoryCard.parameters,
+  resultType: coda12.ValueType.Object,
+  schema: ParcelTaxHistoryCard.schema,
+  execute: ParcelTaxHistoryCard.execute
+});
+pack.addFormula({
+  name: SalesHistoryCard.name,
+  description: SalesHistoryCard.description,
+  parameters: SalesHistoryCard.parameters,
+  resultType: coda12.ValueType.Object,
+  schema: SalesHistoryCard.schema,
+  execute: SalesHistoryCard.execute
+});
+pack.addFormula({
+  name: LookupParcel.name,
+  description: LookupParcel.description,
+  parameters: LookupParcel.parameters,
+  resultType: coda12.ValueType.Object,
+  schema: LookupParcel.schema,
+  execute: LookupParcel.execute
+});
+pack.addFormula({
+  name: LookupParcelByAPN.name,
+  description: LookupParcelByAPN.description,
+  parameters: LookupParcelByAPN.parameters,
+  resultType: coda12.ValueType.Object,
+  schema: LookupParcelByAPN.schema,
+  execute: LookupParcelByAPN.execute
+});
+pack.addFormula({
+  name: LookupParcelByAddress.name,
+  description: LookupParcelByAddress.description,
+  parameters: LookupParcelByAddress.parameters,
+  resultType: coda12.ValueType.Object,
+  schema: LookupParcelByAddress.schema,
+  execute: LookupParcelByAddress.execute
+});
+pack.addFormula({
+  name: LookupParcelByOwner.name,
+  description: LookupParcelByOwner.description,
+  parameters: LookupParcelByOwner.parameters,
+  resultType: coda12.ValueType.Array,
+  items: LookupParcelByOwner.items,
+  execute: LookupParcelByOwner.execute
+});
+pack.addSyncTable({
+  ...GisFeatureLayers,
+  formula: {
+    ...GisFeatureLayers.formula,
+    parameters: []
+  }
+});
+pack.addSyncTable({
+  ...GisFeatureLayerFields,
+  formula: {
+    ...GisFeatureLayerFields.formula,
+    parameters: []
+  }
+});
+pack.addSyncTable({
+  ...GisFeatureLayerFeatures,
+  formula: {
+    ...GisFeatureLayerFeatures.formula,
+    parameters: []
+  }
+});
+pack.addColumnFormat({
+  name: "ParcelCard",
+  formulaName: "ParcelCard",
+  matchers: [
+    new RegExp("https://gis\\..*\\.gov/arcgis/rest/services/.*Parcel.*")
+  ]
+});
+pack.addColumnFormat({
+  name: "ParcelTaxHistory",
+  formulaName: "ParcelTaxHistory",
+  matchers: [
+    new RegExp("https://gis\\..*\\.gov/arcgis/rest/services/.*Tax.*")
+  ]
+});
+pack.addColumnFormat({
+  name: "SalesHistory",
+  formulaName: "SalesHistory",
+  matchers: [
+    new RegExp("https://gis\\..*\\.gov/arcgis/rest/services/.*Sales.*")
+  ]
+});
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   pack
@@ -6883,1141 +7729,7 @@ pascalcase/index.js:
 
 }).call(this)}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {},require("buffer").Buffer)
 
-},{"buffer":8,"console":18,"util":62}],2:[function(require,module,exports){
-(function (global){(function (){
-'use strict';
-
-var objectAssign = require('object.assign/polyfill')();
-
-// compare and isBuffer taken from https://github.com/feross/buffer/blob/680e9e5e488f22aac27599a57dc844a6315928dd/index.js
-// original notice:
-
-/*!
- * The buffer module from node.js, for the browser.
- *
- * @author   Feross Aboukhadijeh <feross@feross.org> <http://feross.org>
- * @license  MIT
- */
-function compare(a, b) {
-  if (a === b) {
-    return 0;
-  }
-
-  var x = a.length;
-  var y = b.length;
-
-  for (var i = 0, len = Math.min(x, y); i < len; ++i) {
-    if (a[i] !== b[i]) {
-      x = a[i];
-      y = b[i];
-      break;
-    }
-  }
-
-  if (x < y) {
-    return -1;
-  }
-  if (y < x) {
-    return 1;
-  }
-  return 0;
-}
-function isBuffer(b) {
-  if (global.Buffer && typeof global.Buffer.isBuffer === 'function') {
-    return global.Buffer.isBuffer(b);
-  }
-  return !!(b != null && b._isBuffer);
-}
-
-// based on node assert, original notice:
-// NB: The URL to the CommonJS spec is kept just for tradition.
-//     node-assert has evolved a lot since then, both in API and behavior.
-
-// http://wiki.commonjs.org/wiki/Unit_Testing/1.0
-//
-// THIS IS NOT TESTED NOR LIKELY TO WORK OUTSIDE V8!
-//
-// Originally from narwhal.js (http://narwhaljs.org)
-// Copyright (c) 2009 Thomas Robinson <280north.com>
-//
-// Permission is hereby granted, free of charge, to any person obtaining a copy
-// of this software and associated documentation files (the 'Software'), to
-// deal in the Software without restriction, including without limitation the
-// rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
-// sell copies of the Software, and to permit persons to whom the Software is
-// furnished to do so, subject to the following conditions:
-//
-// The above copyright notice and this permission notice shall be included in
-// all copies or substantial portions of the Software.
-//
-// THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-// AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
-// ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
-// WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-var util = require('util/');
-var hasOwn = Object.prototype.hasOwnProperty;
-var pSlice = Array.prototype.slice;
-var functionsHaveNames = (function () {
-  return function foo() {}.name === 'foo';
-}());
-function pToString (obj) {
-  return Object.prototype.toString.call(obj);
-}
-function isView(arrbuf) {
-  if (isBuffer(arrbuf)) {
-    return false;
-  }
-  if (typeof global.ArrayBuffer !== 'function') {
-    return false;
-  }
-  if (typeof ArrayBuffer.isView === 'function') {
-    return ArrayBuffer.isView(arrbuf);
-  }
-  if (!arrbuf) {
-    return false;
-  }
-  if (arrbuf instanceof DataView) {
-    return true;
-  }
-  if (arrbuf.buffer && arrbuf.buffer instanceof ArrayBuffer) {
-    return true;
-  }
-  return false;
-}
-// 1. The assert module provides functions that throw
-// AssertionError's when particular conditions are not met. The
-// assert module must conform to the following interface.
-
-var assert = module.exports = ok;
-
-// 2. The AssertionError is defined in assert.
-// new assert.AssertionError({ message: message,
-//                             actual: actual,
-//                             expected: expected })
-
-var regex = /\s*function\s+([^\(\s]*)\s*/;
-// based on https://github.com/ljharb/function.prototype.name/blob/adeeeec8bfcc6068b187d7d9fb3d5bb1d3a30899/implementation.js
-function getName(func) {
-  if (!util.isFunction(func)) {
-    return;
-  }
-  if (functionsHaveNames) {
-    return func.name;
-  }
-  var str = func.toString();
-  var match = str.match(regex);
-  return match && match[1];
-}
-assert.AssertionError = function AssertionError(options) {
-  this.name = 'AssertionError';
-  this.actual = options.actual;
-  this.expected = options.expected;
-  this.operator = options.operator;
-  if (options.message) {
-    this.message = options.message;
-    this.generatedMessage = false;
-  } else {
-    this.message = getMessage(this);
-    this.generatedMessage = true;
-  }
-  var stackStartFunction = options.stackStartFunction || fail;
-  if (Error.captureStackTrace) {
-    Error.captureStackTrace(this, stackStartFunction);
-  } else {
-    // non v8 browsers so we can have a stacktrace
-    var err = new Error();
-    if (err.stack) {
-      var out = err.stack;
-
-      // try to strip useless frames
-      var fn_name = getName(stackStartFunction);
-      var idx = out.indexOf('\n' + fn_name);
-      if (idx >= 0) {
-        // once we have located the function frame
-        // we need to strip out everything before it (and its line)
-        var next_line = out.indexOf('\n', idx + 1);
-        out = out.substring(next_line + 1);
-      }
-
-      this.stack = out;
-    }
-  }
-};
-
-// assert.AssertionError instanceof Error
-util.inherits(assert.AssertionError, Error);
-
-function truncate(s, n) {
-  if (typeof s === 'string') {
-    return s.length < n ? s : s.slice(0, n);
-  } else {
-    return s;
-  }
-}
-function inspect(something) {
-  if (functionsHaveNames || !util.isFunction(something)) {
-    return util.inspect(something);
-  }
-  var rawname = getName(something);
-  var name = rawname ? ': ' + rawname : '';
-  return '[Function' +  name + ']';
-}
-function getMessage(self) {
-  return truncate(inspect(self.actual), 128) + ' ' +
-         self.operator + ' ' +
-         truncate(inspect(self.expected), 128);
-}
-
-// At present only the three keys mentioned above are used and
-// understood by the spec. Implementations or sub modules can pass
-// other keys to the AssertionError's constructor - they will be
-// ignored.
-
-// 3. All of the following functions must throw an AssertionError
-// when a corresponding condition is not met, with a message that
-// may be undefined if not provided.  All assertion methods provide
-// both the actual and expected values to the assertion error for
-// display purposes.
-
-function fail(actual, expected, message, operator, stackStartFunction) {
-  throw new assert.AssertionError({
-    message: message,
-    actual: actual,
-    expected: expected,
-    operator: operator,
-    stackStartFunction: stackStartFunction
-  });
-}
-
-// EXTENSION! allows for well behaved errors defined elsewhere.
-assert.fail = fail;
-
-// 4. Pure assertion tests whether a value is truthy, as determined
-// by !!guard.
-// assert.ok(guard, message_opt);
-// This statement is equivalent to assert.equal(true, !!guard,
-// message_opt);. To test strictly for the value true, use
-// assert.strictEqual(true, guard, message_opt);.
-
-function ok(value, message) {
-  if (!value) fail(value, true, message, '==', assert.ok);
-}
-assert.ok = ok;
-
-// 5. The equality assertion tests shallow, coercive equality with
-// ==.
-// assert.equal(actual, expected, message_opt);
-
-assert.equal = function equal(actual, expected, message) {
-  if (actual != expected) fail(actual, expected, message, '==', assert.equal);
-};
-
-// 6. The non-equality assertion tests for whether two objects are not equal
-// with != assert.notEqual(actual, expected, message_opt);
-
-assert.notEqual = function notEqual(actual, expected, message) {
-  if (actual == expected) {
-    fail(actual, expected, message, '!=', assert.notEqual);
-  }
-};
-
-// 7. The equivalence assertion tests a deep equality relation.
-// assert.deepEqual(actual, expected, message_opt);
-
-assert.deepEqual = function deepEqual(actual, expected, message) {
-  if (!_deepEqual(actual, expected, false)) {
-    fail(actual, expected, message, 'deepEqual', assert.deepEqual);
-  }
-};
-
-assert.deepStrictEqual = function deepStrictEqual(actual, expected, message) {
-  if (!_deepEqual(actual, expected, true)) {
-    fail(actual, expected, message, 'deepStrictEqual', assert.deepStrictEqual);
-  }
-};
-
-function _deepEqual(actual, expected, strict, memos) {
-  // 7.1. All identical values are equivalent, as determined by ===.
-  if (actual === expected) {
-    return true;
-  } else if (isBuffer(actual) && isBuffer(expected)) {
-    return compare(actual, expected) === 0;
-
-  // 7.2. If the expected value is a Date object, the actual value is
-  // equivalent if it is also a Date object that refers to the same time.
-  } else if (util.isDate(actual) && util.isDate(expected)) {
-    return actual.getTime() === expected.getTime();
-
-  // 7.3 If the expected value is a RegExp object, the actual value is
-  // equivalent if it is also a RegExp object with the same source and
-  // properties (`global`, `multiline`, `lastIndex`, `ignoreCase`).
-  } else if (util.isRegExp(actual) && util.isRegExp(expected)) {
-    return actual.source === expected.source &&
-           actual.global === expected.global &&
-           actual.multiline === expected.multiline &&
-           actual.lastIndex === expected.lastIndex &&
-           actual.ignoreCase === expected.ignoreCase;
-
-  // 7.4. Other pairs that do not both pass typeof value == 'object',
-  // equivalence is determined by ==.
-  } else if ((actual === null || typeof actual !== 'object') &&
-             (expected === null || typeof expected !== 'object')) {
-    return strict ? actual === expected : actual == expected;
-
-  // If both values are instances of typed arrays, wrap their underlying
-  // ArrayBuffers in a Buffer each to increase performance
-  // This optimization requires the arrays to have the same type as checked by
-  // Object.prototype.toString (aka pToString). Never perform binary
-  // comparisons for Float*Arrays, though, since e.g. +0 === -0 but their
-  // bit patterns are not identical.
-  } else if (isView(actual) && isView(expected) &&
-             pToString(actual) === pToString(expected) &&
-             !(actual instanceof Float32Array ||
-               actual instanceof Float64Array)) {
-    return compare(new Uint8Array(actual.buffer),
-                   new Uint8Array(expected.buffer)) === 0;
-
-  // 7.5 For all other Object pairs, including Array objects, equivalence is
-  // determined by having the same number of owned properties (as verified
-  // with Object.prototype.hasOwnProperty.call), the same set of keys
-  // (although not necessarily the same order), equivalent values for every
-  // corresponding key, and an identical 'prototype' property. Note: this
-  // accounts for both named and indexed properties on Arrays.
-  } else if (isBuffer(actual) !== isBuffer(expected)) {
-    return false;
-  } else {
-    memos = memos || {actual: [], expected: []};
-
-    var actualIndex = memos.actual.indexOf(actual);
-    if (actualIndex !== -1) {
-      if (actualIndex === memos.expected.indexOf(expected)) {
-        return true;
-      }
-    }
-
-    memos.actual.push(actual);
-    memos.expected.push(expected);
-
-    return objEquiv(actual, expected, strict, memos);
-  }
-}
-
-function isArguments(object) {
-  return Object.prototype.toString.call(object) == '[object Arguments]';
-}
-
-function objEquiv(a, b, strict, actualVisitedObjects) {
-  if (a === null || a === undefined || b === null || b === undefined)
-    return false;
-  // if one is a primitive, the other must be same
-  if (util.isPrimitive(a) || util.isPrimitive(b))
-    return a === b;
-  if (strict && Object.getPrototypeOf(a) !== Object.getPrototypeOf(b))
-    return false;
-  var aIsArgs = isArguments(a);
-  var bIsArgs = isArguments(b);
-  if ((aIsArgs && !bIsArgs) || (!aIsArgs && bIsArgs))
-    return false;
-  if (aIsArgs) {
-    a = pSlice.call(a);
-    b = pSlice.call(b);
-    return _deepEqual(a, b, strict);
-  }
-  var ka = objectKeys(a);
-  var kb = objectKeys(b);
-  var key, i;
-  // having the same number of owned properties (keys incorporates
-  // hasOwnProperty)
-  if (ka.length !== kb.length)
-    return false;
-  //the same set of keys (although not necessarily the same order),
-  ka.sort();
-  kb.sort();
-  //~~~cheap key test
-  for (i = ka.length - 1; i >= 0; i--) {
-    if (ka[i] !== kb[i])
-      return false;
-  }
-  //equivalent values for every corresponding key, and
-  //~~~possibly expensive deep test
-  for (i = ka.length - 1; i >= 0; i--) {
-    key = ka[i];
-    if (!_deepEqual(a[key], b[key], strict, actualVisitedObjects))
-      return false;
-  }
-  return true;
-}
-
-// 8. The non-equivalence assertion tests for any deep inequality.
-// assert.notDeepEqual(actual, expected, message_opt);
-
-assert.notDeepEqual = function notDeepEqual(actual, expected, message) {
-  if (_deepEqual(actual, expected, false)) {
-    fail(actual, expected, message, 'notDeepEqual', assert.notDeepEqual);
-  }
-};
-
-assert.notDeepStrictEqual = notDeepStrictEqual;
-function notDeepStrictEqual(actual, expected, message) {
-  if (_deepEqual(actual, expected, true)) {
-    fail(actual, expected, message, 'notDeepStrictEqual', notDeepStrictEqual);
-  }
-}
-
-
-// 9. The strict equality assertion tests strict equality, as determined by ===.
-// assert.strictEqual(actual, expected, message_opt);
-
-assert.strictEqual = function strictEqual(actual, expected, message) {
-  if (actual !== expected) {
-    fail(actual, expected, message, '===', assert.strictEqual);
-  }
-};
-
-// 10. The strict non-equality assertion tests for strict inequality, as
-// determined by !==.  assert.notStrictEqual(actual, expected, message_opt);
-
-assert.notStrictEqual = function notStrictEqual(actual, expected, message) {
-  if (actual === expected) {
-    fail(actual, expected, message, '!==', assert.notStrictEqual);
-  }
-};
-
-function expectedException(actual, expected) {
-  if (!actual || !expected) {
-    return false;
-  }
-
-  if (Object.prototype.toString.call(expected) == '[object RegExp]') {
-    return expected.test(actual);
-  }
-
-  try {
-    if (actual instanceof expected) {
-      return true;
-    }
-  } catch (e) {
-    // Ignore.  The instanceof check doesn't work for arrow functions.
-  }
-
-  if (Error.isPrototypeOf(expected)) {
-    return false;
-  }
-
-  return expected.call({}, actual) === true;
-}
-
-function _tryBlock(block) {
-  var error;
-  try {
-    block();
-  } catch (e) {
-    error = e;
-  }
-  return error;
-}
-
-function _throws(shouldThrow, block, expected, message) {
-  var actual;
-
-  if (typeof block !== 'function') {
-    throw new TypeError('"block" argument must be a function');
-  }
-
-  if (typeof expected === 'string') {
-    message = expected;
-    expected = null;
-  }
-
-  actual = _tryBlock(block);
-
-  message = (expected && expected.name ? ' (' + expected.name + ').' : '.') +
-            (message ? ' ' + message : '.');
-
-  if (shouldThrow && !actual) {
-    fail(actual, expected, 'Missing expected exception' + message);
-  }
-
-  var userProvidedMessage = typeof message === 'string';
-  var isUnwantedException = !shouldThrow && util.isError(actual);
-  var isUnexpectedException = !shouldThrow && actual && !expected;
-
-  if ((isUnwantedException &&
-      userProvidedMessage &&
-      expectedException(actual, expected)) ||
-      isUnexpectedException) {
-    fail(actual, expected, 'Got unwanted exception' + message);
-  }
-
-  if ((shouldThrow && actual && expected &&
-      !expectedException(actual, expected)) || (!shouldThrow && actual)) {
-    throw actual;
-  }
-}
-
-// 11. Expected to throw an error:
-// assert.throws(block, Error_opt, message_opt);
-
-assert.throws = function(block, /*optional*/error, /*optional*/message) {
-  _throws(true, block, error, message);
-};
-
-// EXTENSION! This is annoying to write outside this module.
-assert.doesNotThrow = function(block, /*optional*/error, /*optional*/message) {
-  _throws(false, block, error, message);
-};
-
-assert.ifError = function(err) { if (err) throw err; };
-
-// Expose a strict only variant of assert
-function strict(value, message) {
-  if (!value) fail(value, true, message, '==', strict);
-}
-assert.strict = objectAssign(strict, assert, {
-  equal: assert.strictEqual,
-  deepEqual: assert.deepStrictEqual,
-  notEqual: assert.notStrictEqual,
-  notDeepEqual: assert.notDeepStrictEqual
-});
-assert.strict.strict = assert.strict;
-
-var objectKeys = Object.keys || function (obj) {
-  var keys = [];
-  for (var key in obj) {
-    if (hasOwn.call(obj, key)) keys.push(key);
-  }
-  return keys;
-};
-
-}).call(this)}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-
-},{"object.assign/polyfill":56,"util/":5}],3:[function(require,module,exports){
-if (typeof Object.create === 'function') {
-  // implementation from standard node.js 'util' module
-  module.exports = function inherits(ctor, superCtor) {
-    ctor.super_ = superCtor
-    ctor.prototype = Object.create(superCtor.prototype, {
-      constructor: {
-        value: ctor,
-        enumerable: false,
-        writable: true,
-        configurable: true
-      }
-    });
-  };
-} else {
-  // old school shim for old browsers
-  module.exports = function inherits(ctor, superCtor) {
-    ctor.super_ = superCtor
-    var TempCtor = function () {}
-    TempCtor.prototype = superCtor.prototype
-    ctor.prototype = new TempCtor()
-    ctor.prototype.constructor = ctor
-  }
-}
-
-},{}],4:[function(require,module,exports){
-module.exports = function isBuffer(arg) {
-  return arg && typeof arg === 'object'
-    && typeof arg.copy === 'function'
-    && typeof arg.fill === 'function'
-    && typeof arg.readUInt8 === 'function';
-}
-},{}],5:[function(require,module,exports){
-(function (process,global){(function (){
-// Copyright Joyent, Inc. and other Node contributors.
-//
-// Permission is hereby granted, free of charge, to any person obtaining a
-// copy of this software and associated documentation files (the
-// "Software"), to deal in the Software without restriction, including
-// without limitation the rights to use, copy, modify, merge, publish,
-// distribute, sublicense, and/or sell copies of the Software, and to permit
-// persons to whom the Software is furnished to do so, subject to the
-// following conditions:
-//
-// The above copyright notice and this permission notice shall be included
-// in all copies or substantial portions of the Software.
-//
-// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-// OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-// MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
-// NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
-// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
-// OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
-// USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-var formatRegExp = /%[sdj%]/g;
-exports.format = function(f) {
-  if (!isString(f)) {
-    var objects = [];
-    for (var i = 0; i < arguments.length; i++) {
-      objects.push(inspect(arguments[i]));
-    }
-    return objects.join(' ');
-  }
-
-  var i = 1;
-  var args = arguments;
-  var len = args.length;
-  var str = String(f).replace(formatRegExp, function(x) {
-    if (x === '%%') return '%';
-    if (i >= len) return x;
-    switch (x) {
-      case '%s': return String(args[i++]);
-      case '%d': return Number(args[i++]);
-      case '%j':
-        try {
-          return JSON.stringify(args[i++]);
-        } catch (_) {
-          return '[Circular]';
-        }
-      default:
-        return x;
-    }
-  });
-  for (var x = args[i]; i < len; x = args[++i]) {
-    if (isNull(x) || !isObject(x)) {
-      str += ' ' + x;
-    } else {
-      str += ' ' + inspect(x);
-    }
-  }
-  return str;
-};
-
-
-// Mark that a method should not be used.
-// Returns a modified function which warns once by default.
-// If --no-deprecation is set, then it is a no-op.
-exports.deprecate = function(fn, msg) {
-  // Allow for deprecating things in the process of starting up.
-  if (isUndefined(global.process)) {
-    return function() {
-      return exports.deprecate(fn, msg).apply(this, arguments);
-    };
-  }
-
-  if (process.noDeprecation === true) {
-    return fn;
-  }
-
-  var warned = false;
-  function deprecated() {
-    if (!warned) {
-      if (process.throwDeprecation) {
-        throw new Error(msg);
-      } else if (process.traceDeprecation) {
-        console.trace(msg);
-      } else {
-        console.error(msg);
-      }
-      warned = true;
-    }
-    return fn.apply(this, arguments);
-  }
-
-  return deprecated;
-};
-
-
-var debugs = {};
-var debugEnviron;
-exports.debuglog = function(set) {
-  if (isUndefined(debugEnviron))
-    debugEnviron = process.env.NODE_DEBUG || '';
-  set = set.toUpperCase();
-  if (!debugs[set]) {
-    if (new RegExp('\\b' + set + '\\b', 'i').test(debugEnviron)) {
-      var pid = process.pid;
-      debugs[set] = function() {
-        var msg = exports.format.apply(exports, arguments);
-        console.error('%s %d: %s', set, pid, msg);
-      };
-    } else {
-      debugs[set] = function() {};
-    }
-  }
-  return debugs[set];
-};
-
-
-/**
- * Echos the value of a value. Trys to print the value out
- * in the best way possible given the different types.
- *
- * @param {Object} obj The object to print out.
- * @param {Object} opts Optional options object that alters the output.
- */
-/* legacy: obj, showHidden, depth, colors*/
-function inspect(obj, opts) {
-  // default options
-  var ctx = {
-    seen: [],
-    stylize: stylizeNoColor
-  };
-  // legacy...
-  if (arguments.length >= 3) ctx.depth = arguments[2];
-  if (arguments.length >= 4) ctx.colors = arguments[3];
-  if (isBoolean(opts)) {
-    // legacy...
-    ctx.showHidden = opts;
-  } else if (opts) {
-    // got an "options" object
-    exports._extend(ctx, opts);
-  }
-  // set default options
-  if (isUndefined(ctx.showHidden)) ctx.showHidden = false;
-  if (isUndefined(ctx.depth)) ctx.depth = 2;
-  if (isUndefined(ctx.colors)) ctx.colors = false;
-  if (isUndefined(ctx.customInspect)) ctx.customInspect = true;
-  if (ctx.colors) ctx.stylize = stylizeWithColor;
-  return formatValue(ctx, obj, ctx.depth);
-}
-exports.inspect = inspect;
-
-
-// http://en.wikipedia.org/wiki/ANSI_escape_code#graphics
-inspect.colors = {
-  'bold' : [1, 22],
-  'italic' : [3, 23],
-  'underline' : [4, 24],
-  'inverse' : [7, 27],
-  'white' : [37, 39],
-  'grey' : [90, 39],
-  'black' : [30, 39],
-  'blue' : [34, 39],
-  'cyan' : [36, 39],
-  'green' : [32, 39],
-  'magenta' : [35, 39],
-  'red' : [31, 39],
-  'yellow' : [33, 39]
-};
-
-// Don't use 'blue' not visible on cmd.exe
-inspect.styles = {
-  'special': 'cyan',
-  'number': 'yellow',
-  'boolean': 'yellow',
-  'undefined': 'grey',
-  'null': 'bold',
-  'string': 'green',
-  'date': 'magenta',
-  // "name": intentionally not styling
-  'regexp': 'red'
-};
-
-
-function stylizeWithColor(str, styleType) {
-  var style = inspect.styles[styleType];
-
-  if (style) {
-    return '\u001b[' + inspect.colors[style][0] + 'm' + str +
-           '\u001b[' + inspect.colors[style][1] + 'm';
-  } else {
-    return str;
-  }
-}
-
-
-function stylizeNoColor(str, styleType) {
-  return str;
-}
-
-
-function arrayToHash(array) {
-  var hash = {};
-
-  array.forEach(function(val, idx) {
-    hash[val] = true;
-  });
-
-  return hash;
-}
-
-
-function formatValue(ctx, value, recurseTimes) {
-  // Provide a hook for user-specified inspect functions.
-  // Check that value is an object with an inspect function on it
-  if (ctx.customInspect &&
-      value &&
-      isFunction(value.inspect) &&
-      // Filter out the util module, it's inspect function is special
-      value.inspect !== exports.inspect &&
-      // Also filter out any prototype objects using the circular check.
-      !(value.constructor && value.constructor.prototype === value)) {
-    var ret = value.inspect(recurseTimes, ctx);
-    if (!isString(ret)) {
-      ret = formatValue(ctx, ret, recurseTimes);
-    }
-    return ret;
-  }
-
-  // Primitive types cannot have properties
-  var primitive = formatPrimitive(ctx, value);
-  if (primitive) {
-    return primitive;
-  }
-
-  // Look up the keys of the object.
-  var keys = Object.keys(value);
-  var visibleKeys = arrayToHash(keys);
-
-  if (ctx.showHidden) {
-    keys = Object.getOwnPropertyNames(value);
-  }
-
-  // IE doesn't make error fields non-enumerable
-  // http://msdn.microsoft.com/en-us/library/ie/dww52sbt(v=vs.94).aspx
-  if (isError(value)
-      && (keys.indexOf('message') >= 0 || keys.indexOf('description') >= 0)) {
-    return formatError(value);
-  }
-
-  // Some type of object without properties can be shortcutted.
-  if (keys.length === 0) {
-    if (isFunction(value)) {
-      var name = value.name ? ': ' + value.name : '';
-      return ctx.stylize('[Function' + name + ']', 'special');
-    }
-    if (isRegExp(value)) {
-      return ctx.stylize(RegExp.prototype.toString.call(value), 'regexp');
-    }
-    if (isDate(value)) {
-      return ctx.stylize(Date.prototype.toString.call(value), 'date');
-    }
-    if (isError(value)) {
-      return formatError(value);
-    }
-  }
-
-  var base = '', array = false, braces = ['{', '}'];
-
-  // Make Array say that they are Array
-  if (isArray(value)) {
-    array = true;
-    braces = ['[', ']'];
-  }
-
-  // Make functions say that they are functions
-  if (isFunction(value)) {
-    var n = value.name ? ': ' + value.name : '';
-    base = ' [Function' + n + ']';
-  }
-
-  // Make RegExps say that they are RegExps
-  if (isRegExp(value)) {
-    base = ' ' + RegExp.prototype.toString.call(value);
-  }
-
-  // Make dates with properties first say the date
-  if (isDate(value)) {
-    base = ' ' + Date.prototype.toUTCString.call(value);
-  }
-
-  // Make error with message first say the error
-  if (isError(value)) {
-    base = ' ' + formatError(value);
-  }
-
-  if (keys.length === 0 && (!array || value.length == 0)) {
-    return braces[0] + base + braces[1];
-  }
-
-  if (recurseTimes < 0) {
-    if (isRegExp(value)) {
-      return ctx.stylize(RegExp.prototype.toString.call(value), 'regexp');
-    } else {
-      return ctx.stylize('[Object]', 'special');
-    }
-  }
-
-  ctx.seen.push(value);
-
-  var output;
-  if (array) {
-    output = formatArray(ctx, value, recurseTimes, visibleKeys, keys);
-  } else {
-    output = keys.map(function(key) {
-      return formatProperty(ctx, value, recurseTimes, visibleKeys, key, array);
-    });
-  }
-
-  ctx.seen.pop();
-
-  return reduceToSingleString(output, base, braces);
-}
-
-
-function formatPrimitive(ctx, value) {
-  if (isUndefined(value))
-    return ctx.stylize('undefined', 'undefined');
-  if (isString(value)) {
-    var simple = '\'' + JSON.stringify(value).replace(/^"|"$/g, '')
-                                             .replace(/'/g, "\\'")
-                                             .replace(/\\"/g, '"') + '\'';
-    return ctx.stylize(simple, 'string');
-  }
-  if (isNumber(value))
-    return ctx.stylize('' + value, 'number');
-  if (isBoolean(value))
-    return ctx.stylize('' + value, 'boolean');
-  // For some reason typeof null is "object", so special case here.
-  if (isNull(value))
-    return ctx.stylize('null', 'null');
-}
-
-
-function formatError(value) {
-  return '[' + Error.prototype.toString.call(value) + ']';
-}
-
-
-function formatArray(ctx, value, recurseTimes, visibleKeys, keys) {
-  var output = [];
-  for (var i = 0, l = value.length; i < l; ++i) {
-    if (hasOwnProperty(value, String(i))) {
-      output.push(formatProperty(ctx, value, recurseTimes, visibleKeys,
-          String(i), true));
-    } else {
-      output.push('');
-    }
-  }
-  keys.forEach(function(key) {
-    if (!key.match(/^\d+$/)) {
-      output.push(formatProperty(ctx, value, recurseTimes, visibleKeys,
-          key, true));
-    }
-  });
-  return output;
-}
-
-
-function formatProperty(ctx, value, recurseTimes, visibleKeys, key, array) {
-  var name, str, desc;
-  desc = Object.getOwnPropertyDescriptor(value, key) || { value: value[key] };
-  if (desc.get) {
-    if (desc.set) {
-      str = ctx.stylize('[Getter/Setter]', 'special');
-    } else {
-      str = ctx.stylize('[Getter]', 'special');
-    }
-  } else {
-    if (desc.set) {
-      str = ctx.stylize('[Setter]', 'special');
-    }
-  }
-  if (!hasOwnProperty(visibleKeys, key)) {
-    name = '[' + key + ']';
-  }
-  if (!str) {
-    if (ctx.seen.indexOf(desc.value) < 0) {
-      if (isNull(recurseTimes)) {
-        str = formatValue(ctx, desc.value, null);
-      } else {
-        str = formatValue(ctx, desc.value, recurseTimes - 1);
-      }
-      if (str.indexOf('\n') > -1) {
-        if (array) {
-          str = str.split('\n').map(function(line) {
-            return '  ' + line;
-          }).join('\n').substr(2);
-        } else {
-          str = '\n' + str.split('\n').map(function(line) {
-            return '   ' + line;
-          }).join('\n');
-        }
-      }
-    } else {
-      str = ctx.stylize('[Circular]', 'special');
-    }
-  }
-  if (isUndefined(name)) {
-    if (array && key.match(/^\d+$/)) {
-      return str;
-    }
-    name = JSON.stringify('' + key);
-    if (name.match(/^"([a-zA-Z_][a-zA-Z_0-9]*)"$/)) {
-      name = name.substr(1, name.length - 2);
-      name = ctx.stylize(name, 'name');
-    } else {
-      name = name.replace(/'/g, "\\'")
-                 .replace(/\\"/g, '"')
-                 .replace(/(^"|"$)/g, "'");
-      name = ctx.stylize(name, 'string');
-    }
-  }
-
-  return name + ': ' + str;
-}
-
-
-function reduceToSingleString(output, base, braces) {
-  var numLinesEst = 0;
-  var length = output.reduce(function(prev, cur) {
-    numLinesEst++;
-    if (cur.indexOf('\n') >= 0) numLinesEst++;
-    return prev + cur.replace(/\u001b\[\d\d?m/g, '').length + 1;
-  }, 0);
-
-  if (length > 60) {
-    return braces[0] +
-           (base === '' ? '' : base + '\n ') +
-           ' ' +
-           output.join(',\n  ') +
-           ' ' +
-           braces[1];
-  }
-
-  return braces[0] + base + ' ' + output.join(', ') + ' ' + braces[1];
-}
-
-
-// NOTE: These type checking functions intentionally don't use `instanceof`
-// because it is fragile and can be easily faked with `Object.create()`.
-function isArray(ar) {
-  return Array.isArray(ar);
-}
-exports.isArray = isArray;
-
-function isBoolean(arg) {
-  return typeof arg === 'boolean';
-}
-exports.isBoolean = isBoolean;
-
-function isNull(arg) {
-  return arg === null;
-}
-exports.isNull = isNull;
-
-function isNullOrUndefined(arg) {
-  return arg == null;
-}
-exports.isNullOrUndefined = isNullOrUndefined;
-
-function isNumber(arg) {
-  return typeof arg === 'number';
-}
-exports.isNumber = isNumber;
-
-function isString(arg) {
-  return typeof arg === 'string';
-}
-exports.isString = isString;
-
-function isSymbol(arg) {
-  return typeof arg === 'symbol';
-}
-exports.isSymbol = isSymbol;
-
-function isUndefined(arg) {
-  return arg === void 0;
-}
-exports.isUndefined = isUndefined;
-
-function isRegExp(re) {
-  return isObject(re) && objectToString(re) === '[object RegExp]';
-}
-exports.isRegExp = isRegExp;
-
-function isObject(arg) {
-  return typeof arg === 'object' && arg !== null;
-}
-exports.isObject = isObject;
-
-function isDate(d) {
-  return isObject(d) && objectToString(d) === '[object Date]';
-}
-exports.isDate = isDate;
-
-function isError(e) {
-  return isObject(e) &&
-      (objectToString(e) === '[object Error]' || e instanceof Error);
-}
-exports.isError = isError;
-
-function isFunction(arg) {
-  return typeof arg === 'function';
-}
-exports.isFunction = isFunction;
-
-function isPrimitive(arg) {
-  return arg === null ||
-         typeof arg === 'boolean' ||
-         typeof arg === 'number' ||
-         typeof arg === 'string' ||
-         typeof arg === 'symbol' ||  // ES6 symbol
-         typeof arg === 'undefined';
-}
-exports.isPrimitive = isPrimitive;
-
-exports.isBuffer = require('./support/isBuffer');
-
-function objectToString(o) {
-  return Object.prototype.toString.call(o);
-}
-
-
-function pad(n) {
-  return n < 10 ? '0' + n.toString(10) : n.toString(10);
-}
-
-
-var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
-              'Oct', 'Nov', 'Dec'];
-
-// 26 Feb 16:19:34
-function timestamp() {
-  var d = new Date();
-  var time = [pad(d.getHours()),
-              pad(d.getMinutes()),
-              pad(d.getSeconds())].join(':');
-  return [d.getDate(), months[d.getMonth()], time].join(' ');
-}
-
-
-// log is just a thin wrapper to console.log that prepends a timestamp
-exports.log = function() {
-  console.log('%s - %s', timestamp(), exports.format.apply(exports, arguments));
-};
-
-
-/**
- * Inherit the prototype methods from one constructor into another.
- *
- * The Function.prototype.inherits from lang.js rewritten as a standalone
- * function (not on Function.prototype). NOTE: If this file is to be loaded
- * during bootstrapping this function needs to be rewritten using some native
- * functions as prototype setup using normal JavaScript does not work as
- * expected during bootstrapping (see mirror.js in r114903).
- *
- * @param {function} ctor Constructor function which needs to inherit the
- *     prototype.
- * @param {function} superCtor Constructor function to inherit prototype from.
- */
-exports.inherits = require('inherits');
-
-exports._extend = function(origin, add) {
-  // Don't do anything if add isn't an object
-  if (!add || !isObject(add)) return origin;
-
-  var keys = Object.keys(add);
-  var i = keys.length;
-  while (i--) {
-    origin[keys[i]] = add[keys[i]];
-  }
-  return origin;
-};
-
-function hasOwnProperty(obj, prop) {
-  return Object.prototype.hasOwnProperty.call(obj, prop);
-}
-
-}).call(this)}).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-
-},{"./support/isBuffer":4,"_process":58,"inherits":3}],6:[function(require,module,exports){
+},{"buffer":4,"util":51}],2:[function(require,module,exports){
 (function (global){(function (){
 'use strict';
 
@@ -8039,7 +7751,7 @@ module.exports = function availableTypedArrays() {
 
 }).call(this)}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
 
-},{"possible-typed-array-names":57}],7:[function(require,module,exports){
+},{"possible-typed-array-names":46}],3:[function(require,module,exports){
 'use strict'
 
 exports.byteLength = byteLength
@@ -8191,7 +7903,7 @@ function fromByteArray (uint8) {
   return parts.join('')
 }
 
-},{}],8:[function(require,module,exports){
+},{}],4:[function(require,module,exports){
 (function (Buffer){(function (){
 /*!
  * The buffer module from node.js, for the browser.
@@ -9973,7 +9685,7 @@ function numberIsNaN (obj) {
 
 }).call(this)}).call(this,require("buffer").Buffer)
 
-},{"base64-js":7,"buffer":8,"ieee754":41}],9:[function(require,module,exports){
+},{"base64-js":3,"buffer":4,"ieee754":35}],5:[function(require,module,exports){
 'use strict';
 
 var bind = require('function-bind');
@@ -9985,7 +9697,7 @@ var $reflectApply = require('./reflectApply');
 /** @type {import('./actualApply')} */
 module.exports = $reflectApply || bind.call($call, $apply);
 
-},{"./functionApply":11,"./functionCall":12,"./reflectApply":14,"function-bind":32}],10:[function(require,module,exports){
+},{"./functionApply":7,"./functionCall":8,"./reflectApply":10,"function-bind":26}],6:[function(require,module,exports){
 'use strict';
 
 var bind = require('function-bind');
@@ -9997,19 +9709,19 @@ module.exports = function applyBind() {
 	return actualApply(bind, $apply, arguments);
 };
 
-},{"./actualApply":9,"./functionApply":11,"function-bind":32}],11:[function(require,module,exports){
+},{"./actualApply":5,"./functionApply":7,"function-bind":26}],7:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./functionApply')} */
 module.exports = Function.prototype.apply;
 
-},{}],12:[function(require,module,exports){
+},{}],8:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./functionCall')} */
 module.exports = Function.prototype.call;
 
-},{}],13:[function(require,module,exports){
+},{}],9:[function(require,module,exports){
 'use strict';
 
 var bind = require('function-bind');
@@ -10026,30 +9738,13 @@ module.exports = function callBindBasic(args) {
 	return $actualApply(bind, $call, args);
 };
 
-},{"./actualApply":9,"./functionCall":12,"es-errors/type":27,"function-bind":32}],14:[function(require,module,exports){
+},{"./actualApply":5,"./functionCall":8,"es-errors/type":21,"function-bind":26}],10:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./reflectApply')} */
 module.exports = typeof Reflect !== 'undefined' && Reflect && Reflect.apply;
 
-},{}],15:[function(require,module,exports){
-'use strict';
-
-var GetIntrinsic = require('get-intrinsic');
-
-var callBind = require('./');
-
-var $indexOf = callBind(GetIntrinsic('String.prototype.indexOf'));
-
-module.exports = function callBoundIntrinsic(name, allowMissing) {
-	var intrinsic = GetIntrinsic(name, !!allowMissing);
-	if (typeof intrinsic === 'function' && $indexOf(name, '.prototype.') > -1) {
-		return callBind(intrinsic);
-	}
-	return intrinsic;
-};
-
-},{"./":16,"get-intrinsic":33}],16:[function(require,module,exports){
+},{}],11:[function(require,module,exports){
 'use strict';
 
 var setFunctionLength = require('set-function-length');
@@ -10075,119 +9770,27 @@ if ($defineProperty) {
 	module.exports.apply = applyBind;
 }
 
-},{"call-bind-apply-helpers":13,"call-bind-apply-helpers/applyBind":10,"es-define-property":21,"set-function-length":59}],17:[function(require,module,exports){
+},{"call-bind-apply-helpers":9,"call-bind-apply-helpers/applyBind":6,"es-define-property":15,"set-function-length":48}],12:[function(require,module,exports){
 'use strict';
 
 var GetIntrinsic = require('get-intrinsic');
 
-var callBind = require('call-bind');
+var callBindBasic = require('call-bind-apply-helpers');
 
-// eslint-disable-next-line no-extra-parens
-var $indexOf = callBind(/** @type {typeof String.prototype.indexOf} */ (GetIntrinsic('String.prototype.indexOf')));
+/** @type {(thisArg: string, searchString: string, position?: number) => number} */
+var $indexOf = callBindBasic([GetIntrinsic('%String.prototype.indexOf%')]);
 
 /** @type {import('.')} */
 module.exports = function callBoundIntrinsic(name, allowMissing) {
 	// eslint-disable-next-line no-extra-parens
-	var intrinsic = /** @type {Parameters<typeof callBind>[0]} */ (GetIntrinsic(name, !!allowMissing));
+	var intrinsic = /** @type {Parameters<typeof callBindBasic>[0][0]} */ (GetIntrinsic(name, !!allowMissing));
 	if (typeof intrinsic === 'function' && $indexOf(name, '.prototype.') > -1) {
-		return callBind(intrinsic);
+		return callBindBasic([intrinsic]);
 	}
 	return intrinsic;
 };
 
-},{"call-bind":16,"get-intrinsic":33}],18:[function(require,module,exports){
-(function (global){(function (){
-/*global window, global*/
-var util = require("util")
-var assert = require("assert")
-function now() { return new Date().getTime() }
-
-var slice = Array.prototype.slice
-var console
-var times = {}
-
-if (typeof global !== "undefined" && global.console) {
-    console = global.console
-} else if (typeof window !== "undefined" && window.console) {
-    console = window.console
-} else {
-    console = {}
-}
-
-var functions = [
-    [log, "log"],
-    [info, "info"],
-    [warn, "warn"],
-    [error, "error"],
-    [time, "time"],
-    [timeEnd, "timeEnd"],
-    [trace, "trace"],
-    [dir, "dir"],
-    [consoleAssert, "assert"]
-]
-
-for (var i = 0; i < functions.length; i++) {
-    var tuple = functions[i]
-    var f = tuple[0]
-    var name = tuple[1]
-
-    if (!console[name]) {
-        console[name] = f
-    }
-}
-
-module.exports = console
-
-function log() {}
-
-function info() {
-    console.log.apply(console, arguments)
-}
-
-function warn() {
-    console.log.apply(console, arguments)
-}
-
-function error() {
-    console.warn.apply(console, arguments)
-}
-
-function time(label) {
-    times[label] = now()
-}
-
-function timeEnd(label) {
-    var time = times[label]
-    if (!time) {
-        throw new Error("No such label: " + label)
-    }
-
-    delete times[label]
-    var duration = now() - time
-    console.log(label + ": " + duration + "ms")
-}
-
-function trace() {
-    var err = new Error()
-    err.name = "Trace"
-    err.message = util.format.apply(null, arguments)
-    console.error(err.stack)
-}
-
-function dir(object) {
-    console.log(util.inspect(object) + "\n")
-}
-
-function consoleAssert(expression) {
-    if (!expression) {
-        var arr = slice.call(arguments, 1)
-        assert.ok(false, util.format.apply(null, arr))
-    }
-}
-
-}).call(this)}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-
-},{"assert":2,"util":62}],19:[function(require,module,exports){
+},{"call-bind-apply-helpers":9,"get-intrinsic":27}],13:[function(require,module,exports){
 'use strict';
 
 var $defineProperty = require('es-define-property');
@@ -10245,17 +9848,24 @@ module.exports = function defineDataProperty(
 	}
 };
 
-},{"es-define-property":21,"es-errors/syntax":26,"es-errors/type":27,"gopd":35}],20:[function(require,module,exports){
+},{"es-define-property":15,"es-errors/syntax":20,"es-errors/type":21,"gopd":29}],14:[function(require,module,exports){
 'use strict';
 
 var callBind = require('call-bind-apply-helpers');
 var gOPD = require('gopd');
 
-// eslint-disable-next-line no-extra-parens, no-proto
-var hasProtoAccessor = /** @type {{ __proto__?: typeof Array.prototype }} */ ([]).__proto__ === Array.prototype;
+var hasProtoAccessor;
+try {
+	// eslint-disable-next-line no-extra-parens, no-proto
+	hasProtoAccessor = /** @type {{ __proto__?: typeof Array.prototype }} */ ([]).__proto__ === Array.prototype;
+} catch (e) {
+	if (!e || typeof e !== 'object' || !('code' in e) || e.code !== 'ERR_PROTO_ACCESS') {
+		throw e;
+	}
+}
 
 // eslint-disable-next-line no-extra-parens
-var desc = hasProtoAccessor && gOPD && gOPD(Object.prototype, /** @type {keyof typeof Object.prototype} */ ('__proto__'));
+var desc = !!hasProtoAccessor && gOPD && gOPD(Object.prototype, /** @type {keyof typeof Object.prototype} */ ('__proto__'));
 
 var $Object = Object;
 var $getPrototypeOf = $Object.getPrototypeOf;
@@ -10270,7 +9880,7 @@ module.exports = desc && typeof desc.get === 'function'
 		}
 		: false;
 
-},{"call-bind-apply-helpers":13,"gopd":35}],21:[function(require,module,exports){
+},{"call-bind-apply-helpers":9,"gopd":29}],15:[function(require,module,exports){
 'use strict';
 
 /** @type {import('.')} */
@@ -10286,55 +9896,55 @@ if ($defineProperty) {
 
 module.exports = $defineProperty;
 
-},{}],22:[function(require,module,exports){
+},{}],16:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./eval')} */
 module.exports = EvalError;
 
-},{}],23:[function(require,module,exports){
+},{}],17:[function(require,module,exports){
 'use strict';
 
 /** @type {import('.')} */
 module.exports = Error;
 
-},{}],24:[function(require,module,exports){
+},{}],18:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./range')} */
 module.exports = RangeError;
 
-},{}],25:[function(require,module,exports){
+},{}],19:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./ref')} */
 module.exports = ReferenceError;
 
-},{}],26:[function(require,module,exports){
+},{}],20:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./syntax')} */
 module.exports = SyntaxError;
 
-},{}],27:[function(require,module,exports){
+},{}],21:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./type')} */
 module.exports = TypeError;
 
-},{}],28:[function(require,module,exports){
+},{}],22:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./uri')} */
 module.exports = URIError;
 
-},{}],29:[function(require,module,exports){
+},{}],23:[function(require,module,exports){
 'use strict';
 
 /** @type {import('.')} */
 module.exports = Object;
 
-},{}],30:[function(require,module,exports){
+},{}],24:[function(require,module,exports){
 'use strict';
 
 var isCallable = require('is-callable');
@@ -10398,7 +10008,7 @@ var forEach = function forEach(list, iterator, thisArg) {
 
 module.exports = forEach;
 
-},{"is-callable":44}],31:[function(require,module,exports){
+},{"is-callable":38}],25:[function(require,module,exports){
 'use strict';
 
 /* eslint no-invalid-this: 1 */
@@ -10484,14 +10094,14 @@ module.exports = function bind(that) {
     return bound;
 };
 
-},{}],32:[function(require,module,exports){
+},{}],26:[function(require,module,exports){
 'use strict';
 
 var implementation = require('./implementation');
 
 module.exports = Function.prototype.bind || implementation;
 
-},{"./implementation":31}],33:[function(require,module,exports){
+},{"./implementation":25}],27:[function(require,module,exports){
 'use strict';
 
 var undefined;
@@ -10865,13 +10475,13 @@ module.exports = function GetIntrinsic(name, allowMissing) {
 	return value;
 };
 
-},{"call-bind-apply-helpers/functionApply":11,"call-bind-apply-helpers/functionCall":12,"dunder-proto/get":20,"es-define-property":21,"es-errors":23,"es-errors/eval":22,"es-errors/range":24,"es-errors/ref":25,"es-errors/syntax":26,"es-errors/type":27,"es-errors/uri":28,"es-object-atoms":29,"function-bind":32,"gopd":35,"has-symbols":37,"hasown":40,"math-intrinsics/abs":47,"math-intrinsics/floor":48,"math-intrinsics/max":49,"math-intrinsics/min":50,"math-intrinsics/pow":51}],34:[function(require,module,exports){
+},{"call-bind-apply-helpers/functionApply":7,"call-bind-apply-helpers/functionCall":8,"dunder-proto/get":14,"es-define-property":15,"es-errors":17,"es-errors/eval":16,"es-errors/range":18,"es-errors/ref":19,"es-errors/syntax":20,"es-errors/type":21,"es-errors/uri":22,"es-object-atoms":23,"function-bind":26,"gopd":29,"has-symbols":31,"hasown":34,"math-intrinsics/abs":41,"math-intrinsics/floor":42,"math-intrinsics/max":43,"math-intrinsics/min":44,"math-intrinsics/pow":45}],28:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./gOPD')} */
 module.exports = Object.getOwnPropertyDescriptor;
 
-},{}],35:[function(require,module,exports){
+},{}],29:[function(require,module,exports){
 'use strict';
 
 /** @type {import('.')} */
@@ -10888,7 +10498,7 @@ if ($gOPD) {
 
 module.exports = $gOPD;
 
-},{"./gOPD":34}],36:[function(require,module,exports){
+},{"./gOPD":28}],30:[function(require,module,exports){
 'use strict';
 
 var $defineProperty = require('es-define-property');
@@ -10912,7 +10522,7 @@ hasPropertyDescriptors.hasArrayLengthDefineBug = function hasArrayLengthDefineBu
 
 module.exports = hasPropertyDescriptors;
 
-},{"es-define-property":21}],37:[function(require,module,exports){
+},{"es-define-property":15}],31:[function(require,module,exports){
 'use strict';
 
 var origSymbol = typeof Symbol !== 'undefined' && Symbol;
@@ -10928,7 +10538,7 @@ module.exports = function hasNativeSymbols() {
 	return hasSymbolSham();
 };
 
-},{"./shams":38}],38:[function(require,module,exports){
+},{"./shams":32}],32:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./shams')} */
@@ -10975,7 +10585,7 @@ module.exports = function hasSymbols() {
 	return true;
 };
 
-},{}],39:[function(require,module,exports){
+},{}],33:[function(require,module,exports){
 'use strict';
 
 var hasSymbols = require('has-symbols/shams');
@@ -10985,7 +10595,7 @@ module.exports = function hasToStringTagShams() {
 	return hasSymbols() && !!Symbol.toStringTag;
 };
 
-},{"has-symbols/shams":38}],40:[function(require,module,exports){
+},{"has-symbols/shams":32}],34:[function(require,module,exports){
 'use strict';
 
 var call = Function.prototype.call;
@@ -10995,7 +10605,7 @@ var bind = require('function-bind');
 /** @type {import('.')} */
 module.exports = bind.call(call, $hasOwn);
 
-},{"function-bind":32}],41:[function(require,module,exports){
+},{"function-bind":26}],35:[function(require,module,exports){
 /*! ieee754. BSD-3-Clause License. Feross Aboukhadijeh <https://feross.org/opensource> */
 exports.read = function (buffer, offset, isLE, mLen, nBytes) {
   var e, m
@@ -11082,7 +10692,7 @@ exports.write = function (buffer, value, offset, isLE, mLen, nBytes) {
   buffer[offset + i - d] |= s * 128
 }
 
-},{}],42:[function(require,module,exports){
+},{}],36:[function(require,module,exports){
 if (typeof Object.create === 'function') {
   // implementation from standard node.js 'util' module
   module.exports = function inherits(ctor, superCtor) {
@@ -11111,7 +10721,7 @@ if (typeof Object.create === 'function') {
   }
 }
 
-},{}],43:[function(require,module,exports){
+},{}],37:[function(require,module,exports){
 'use strict';
 
 var hasToStringTag = require('has-tostringtag/shams')();
@@ -11157,7 +10767,7 @@ isStandardArguments.isLegacyArguments = isLegacyArguments; // for tests
 /** @type {import('.')} */
 module.exports = supportsStandardArguments ? isStandardArguments : isLegacyArguments;
 
-},{"call-bound":17,"has-tostringtag/shams":39}],44:[function(require,module,exports){
+},{"call-bound":12,"has-tostringtag/shams":33}],38:[function(require,module,exports){
 'use strict';
 
 var fnToStr = Function.prototype.toString;
@@ -11260,7 +10870,7 @@ module.exports = reflectApply
 		return tryFunctionObject(value);
 	};
 
-},{}],45:[function(require,module,exports){
+},{}],39:[function(require,module,exports){
 'use strict';
 
 var toStr = Object.prototype.toString;
@@ -11300,7 +10910,7 @@ module.exports = function isGeneratorFunction(fn) {
 	return getProto(fn) === GeneratorFunction;
 };
 
-},{"has-tostringtag/shams":39}],46:[function(require,module,exports){
+},{"has-tostringtag/shams":33}],40:[function(require,module,exports){
 'use strict';
 
 var whichTypedArray = require('which-typed-array');
@@ -11310,319 +10920,37 @@ module.exports = function isTypedArray(value) {
 	return !!whichTypedArray(value);
 };
 
-},{"which-typed-array":63}],47:[function(require,module,exports){
+},{"which-typed-array":52}],41:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./abs')} */
 module.exports = Math.abs;
 
-},{}],48:[function(require,module,exports){
+},{}],42:[function(require,module,exports){
 'use strict';
 
-/** @type {import('./abs')} */
+/** @type {import('./floor')} */
 module.exports = Math.floor;
 
-},{}],49:[function(require,module,exports){
+},{}],43:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./max')} */
 module.exports = Math.max;
 
-},{}],50:[function(require,module,exports){
+},{}],44:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./min')} */
 module.exports = Math.min;
 
-},{}],51:[function(require,module,exports){
+},{}],45:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./pow')} */
 module.exports = Math.pow;
 
-},{}],52:[function(require,module,exports){
-'use strict';
-
-var keysShim;
-if (!Object.keys) {
-	// modified from https://github.com/es-shims/es5-shim
-	var has = Object.prototype.hasOwnProperty;
-	var toStr = Object.prototype.toString;
-	var isArgs = require('./isArguments'); // eslint-disable-line global-require
-	var isEnumerable = Object.prototype.propertyIsEnumerable;
-	var hasDontEnumBug = !isEnumerable.call({ toString: null }, 'toString');
-	var hasProtoEnumBug = isEnumerable.call(function () {}, 'prototype');
-	var dontEnums = [
-		'toString',
-		'toLocaleString',
-		'valueOf',
-		'hasOwnProperty',
-		'isPrototypeOf',
-		'propertyIsEnumerable',
-		'constructor'
-	];
-	var equalsConstructorPrototype = function (o) {
-		var ctor = o.constructor;
-		return ctor && ctor.prototype === o;
-	};
-	var excludedKeys = {
-		$applicationCache: true,
-		$console: true,
-		$external: true,
-		$frame: true,
-		$frameElement: true,
-		$frames: true,
-		$innerHeight: true,
-		$innerWidth: true,
-		$onmozfullscreenchange: true,
-		$onmozfullscreenerror: true,
-		$outerHeight: true,
-		$outerWidth: true,
-		$pageXOffset: true,
-		$pageYOffset: true,
-		$parent: true,
-		$scrollLeft: true,
-		$scrollTop: true,
-		$scrollX: true,
-		$scrollY: true,
-		$self: true,
-		$webkitIndexedDB: true,
-		$webkitStorageInfo: true,
-		$window: true
-	};
-	var hasAutomationEqualityBug = (function () {
-		/* global window */
-		if (typeof window === 'undefined') { return false; }
-		for (var k in window) {
-			try {
-				if (!excludedKeys['$' + k] && has.call(window, k) && window[k] !== null && typeof window[k] === 'object') {
-					try {
-						equalsConstructorPrototype(window[k]);
-					} catch (e) {
-						return true;
-					}
-				}
-			} catch (e) {
-				return true;
-			}
-		}
-		return false;
-	}());
-	var equalsConstructorPrototypeIfNotBuggy = function (o) {
-		/* global window */
-		if (typeof window === 'undefined' || !hasAutomationEqualityBug) {
-			return equalsConstructorPrototype(o);
-		}
-		try {
-			return equalsConstructorPrototype(o);
-		} catch (e) {
-			return false;
-		}
-	};
-
-	keysShim = function keys(object) {
-		var isObject = object !== null && typeof object === 'object';
-		var isFunction = toStr.call(object) === '[object Function]';
-		var isArguments = isArgs(object);
-		var isString = isObject && toStr.call(object) === '[object String]';
-		var theKeys = [];
-
-		if (!isObject && !isFunction && !isArguments) {
-			throw new TypeError('Object.keys called on a non-object');
-		}
-
-		var skipProto = hasProtoEnumBug && isFunction;
-		if (isString && object.length > 0 && !has.call(object, 0)) {
-			for (var i = 0; i < object.length; ++i) {
-				theKeys.push(String(i));
-			}
-		}
-
-		if (isArguments && object.length > 0) {
-			for (var j = 0; j < object.length; ++j) {
-				theKeys.push(String(j));
-			}
-		} else {
-			for (var name in object) {
-				if (!(skipProto && name === 'prototype') && has.call(object, name)) {
-					theKeys.push(String(name));
-				}
-			}
-		}
-
-		if (hasDontEnumBug) {
-			var skipConstructor = equalsConstructorPrototypeIfNotBuggy(object);
-
-			for (var k = 0; k < dontEnums.length; ++k) {
-				if (!(skipConstructor && dontEnums[k] === 'constructor') && has.call(object, dontEnums[k])) {
-					theKeys.push(dontEnums[k]);
-				}
-			}
-		}
-		return theKeys;
-	};
-}
-module.exports = keysShim;
-
-},{"./isArguments":54}],53:[function(require,module,exports){
-'use strict';
-
-var slice = Array.prototype.slice;
-var isArgs = require('./isArguments');
-
-var origKeys = Object.keys;
-var keysShim = origKeys ? function keys(o) { return origKeys(o); } : require('./implementation');
-
-var originalKeys = Object.keys;
-
-keysShim.shim = function shimObjectKeys() {
-	if (Object.keys) {
-		var keysWorksWithArguments = (function () {
-			// Safari 5.0 bug
-			var args = Object.keys(arguments);
-			return args && args.length === arguments.length;
-		}(1, 2));
-		if (!keysWorksWithArguments) {
-			Object.keys = function keys(object) { // eslint-disable-line func-name-matching
-				if (isArgs(object)) {
-					return originalKeys(slice.call(object));
-				}
-				return originalKeys(object);
-			};
-		}
-	} else {
-		Object.keys = keysShim;
-	}
-	return Object.keys || keysShim;
-};
-
-module.exports = keysShim;
-
-},{"./implementation":52,"./isArguments":54}],54:[function(require,module,exports){
-'use strict';
-
-var toStr = Object.prototype.toString;
-
-module.exports = function isArguments(value) {
-	var str = toStr.call(value);
-	var isArgs = str === '[object Arguments]';
-	if (!isArgs) {
-		isArgs = str !== '[object Array]' &&
-			value !== null &&
-			typeof value === 'object' &&
-			typeof value.length === 'number' &&
-			value.length >= 0 &&
-			toStr.call(value.callee) === '[object Function]';
-	}
-	return isArgs;
-};
-
-},{}],55:[function(require,module,exports){
-'use strict';
-
-// modified from https://github.com/es-shims/es6-shim
-var objectKeys = require('object-keys');
-var hasSymbols = require('has-symbols/shams')();
-var callBound = require('call-bind/callBound');
-var toObject = Object;
-var $push = callBound('Array.prototype.push');
-var $propIsEnumerable = callBound('Object.prototype.propertyIsEnumerable');
-var originalGetSymbols = hasSymbols ? Object.getOwnPropertySymbols : null;
-
-// eslint-disable-next-line no-unused-vars
-module.exports = function assign(target, source1) {
-	if (target == null) { throw new TypeError('target must be an object'); }
-	var to = toObject(target); // step 1
-	if (arguments.length === 1) {
-		return to; // step 2
-	}
-	for (var s = 1; s < arguments.length; ++s) {
-		var from = toObject(arguments[s]); // step 3.a.i
-
-		// step 3.a.ii:
-		var keys = objectKeys(from);
-		var getSymbols = hasSymbols && (Object.getOwnPropertySymbols || originalGetSymbols);
-		if (getSymbols) {
-			var syms = getSymbols(from);
-			for (var j = 0; j < syms.length; ++j) {
-				var key = syms[j];
-				if ($propIsEnumerable(from, key)) {
-					$push(keys, key);
-				}
-			}
-		}
-
-		// step 3.a.iii:
-		for (var i = 0; i < keys.length; ++i) {
-			var nextKey = keys[i];
-			if ($propIsEnumerable(from, nextKey)) { // step 3.a.iii.2
-				var propValue = from[nextKey]; // step 3.a.iii.2.a
-				to[nextKey] = propValue; // step 3.a.iii.2.b
-			}
-		}
-	}
-
-	return to; // step 4
-};
-
-},{"call-bind/callBound":15,"has-symbols/shams":38,"object-keys":53}],56:[function(require,module,exports){
-'use strict';
-
-var implementation = require('./implementation');
-
-var lacksProperEnumerationOrder = function () {
-	if (!Object.assign) {
-		return false;
-	}
-	/*
-	 * v8, specifically in node 4.x, has a bug with incorrect property enumeration order
-	 * note: this does not detect the bug unless there's 20 characters
-	 */
-	var str = 'abcdefghijklmnopqrst';
-	var letters = str.split('');
-	var map = {};
-	for (var i = 0; i < letters.length; ++i) {
-		map[letters[i]] = letters[i];
-	}
-	var obj = Object.assign({}, map);
-	var actual = '';
-	for (var k in obj) {
-		actual += k;
-	}
-	return str !== actual;
-};
-
-var assignHasPendingExceptions = function () {
-	if (!Object.assign || !Object.preventExtensions) {
-		return false;
-	}
-	/*
-	 * Firefox 37 still has "pending exception" logic in its Object.assign implementation,
-	 * which is 72% slower than our shim, and Firefox 40's native implementation.
-	 */
-	var thrower = Object.preventExtensions({ 1: 2 });
-	try {
-		Object.assign(thrower, 'xy');
-	} catch (e) {
-		return thrower[1] === 'y';
-	}
-	return false;
-};
-
-module.exports = function getPolyfill() {
-	if (!Object.assign) {
-		return implementation;
-	}
-	if (lacksProperEnumerationOrder()) {
-		return implementation;
-	}
-	if (assignHasPendingExceptions()) {
-		return implementation;
-	}
-	return Object.assign;
-};
-
-},{"./implementation":55}],57:[function(require,module,exports){
+},{}],46:[function(require,module,exports){
 'use strict';
 
 /** @type {import('.')} */
@@ -11640,7 +10968,7 @@ module.exports = [
 	'BigUint64Array'
 ];
 
-},{}],58:[function(require,module,exports){
+},{}],47:[function(require,module,exports){
 // shim for using process in browser
 var process = module.exports = {};
 
@@ -11826,7 +11154,7 @@ process.chdir = function (dir) {
 };
 process.umask = function() { return 0; };
 
-},{}],59:[function(require,module,exports){
+},{}],48:[function(require,module,exports){
 'use strict';
 
 var GetIntrinsic = require('get-intrinsic');
@@ -11870,9 +11198,14 @@ module.exports = function setFunctionLength(fn, length) {
 	return fn;
 };
 
-},{"define-data-property":19,"es-errors/type":27,"get-intrinsic":33,"gopd":35,"has-property-descriptors":36}],60:[function(require,module,exports){
-arguments[4][4][0].apply(exports,arguments)
-},{"dup":4}],61:[function(require,module,exports){
+},{"define-data-property":13,"es-errors/type":21,"get-intrinsic":27,"gopd":29,"has-property-descriptors":30}],49:[function(require,module,exports){
+module.exports = function isBuffer(arg) {
+  return arg && typeof arg === 'object'
+    && typeof arg.copy === 'function'
+    && typeof arg.fill === 'function'
+    && typeof arg.readUInt8 === 'function';
+}
+},{}],50:[function(require,module,exports){
 // Currently in sync with Node.js lib/internal/util/types.js
 // https://github.com/nodejs/node/commit/112cc7c27551254aa2b17098fb774867f05ed0d9
 
@@ -12208,7 +11541,7 @@ exports.isAnyArrayBuffer = isAnyArrayBuffer;
   });
 });
 
-},{"is-arguments":43,"is-generator-function":45,"is-typed-array":46,"which-typed-array":63}],62:[function(require,module,exports){
+},{"is-arguments":37,"is-generator-function":39,"is-typed-array":40,"which-typed-array":52}],51:[function(require,module,exports){
 (function (process){(function (){
 // Copyright Joyent, Inc. and other Node contributors.
 //
@@ -12928,14 +12261,14 @@ exports.callbackify = callbackify;
 
 }).call(this)}).call(this,require('_process'))
 
-},{"./support/isBuffer":60,"./support/types":61,"_process":58,"inherits":42}],63:[function(require,module,exports){
+},{"./support/isBuffer":49,"./support/types":50,"_process":47,"inherits":36}],52:[function(require,module,exports){
 (function (global){(function (){
 'use strict';
 
 var forEach = require('for-each');
 var availableTypedArrays = require('available-typed-arrays');
 var callBind = require('call-bind');
-var callBound = require('call-bind/callBound');
+var callBound = require('call-bound');
 var gOPD = require('gopd');
 
 /** @type {(O: object) => string} */
@@ -13049,6 +12382,6 @@ module.exports = function whichTypedArray(value) {
 
 }).call(this)}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
 
-},{"available-typed-arrays":6,"call-bind":16,"call-bind/callBound":15,"for-each":30,"gopd":35,"has-tostringtag/shams":39}]},{},[1])(1)
+},{"available-typed-arrays":2,"call-bind":11,"call-bound":12,"for-each":24,"gopd":29,"has-tostringtag/shams":33}]},{},[1])(1)
 });
 //# sourceMappingURL=browserify-bundle.js.map

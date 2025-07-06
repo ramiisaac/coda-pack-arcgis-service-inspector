@@ -11,14 +11,16 @@
     "**/*tsconfig.json": true,
     ".cache": true,
     "retool.config.json": true,
-    "renovate.json": true
+    "renovate.json": true,
+    "dist/": true,
+    "node_modules/": true,
+    "coda_sdk_docs/": true
   },
   "files.autoSave": "afterDelay",
-  "files.autoSaveDelay": 0,
+  "files.autoSaveDelay": 1000,
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit",
-    "source.organizeImports": "explicit",
-    "source.addMissingImports.ts": "explicit"
+    "source.fixAll.eslint": "always",
+    "source.organizeImports": "always"
   },
   "editor.formatOnSave": true,
   "breadcrumbs.enabled": true,
@@ -27,10 +29,46 @@
     "comments": true,
     "strings": true
   },
-  "hide-files.files": ["yarn.lock"],
-  "editor.defaultFormatter": "rvest.vs-code-prettier-eslint",
-  "editor.formatOnPaste": false,
-  "editor.formatOnType": false,
+  "editor.defaultFormatter": "dbaeumer.vscode-eslint",
+  "editor.formatOnPaste": true,
+  "editor.formatOnType": true,
   "editor.formatOnSaveMode": "file",
-  "vs-code-prettier-eslint.prettierLast": true
+  "files.associations": {
+    "*.ts": "typescript",
+    "*.json": "jsonc"
+  },
+  "typescript.tsdk": "../node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "eslint.validate": ["javascript", "typescript", "json"],
+  "typescript.suggest.autoImports": true,
+  "typescript.suggest.paths": true,
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/coda_sdk_docs": true,
+    "**/.git": true
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "always",
+      "source.organizeImports": "always"
+    }
+  },
+  "[json]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+  "eslint.workingDirectories": [
+    {
+      "mode": "auto"
+    }
+  ],
+  "eslint.options": {
+    "configFile": "../eslint.config.js"
+  },
+  "hide-files.files": []
 }

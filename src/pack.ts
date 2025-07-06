@@ -1,14 +1,58 @@
 import * as coda from '@codahq/packs-sdk';
-import { authentication } from "./auth/authentication";
-import { GisRestServicesAggregatorTable } from "./syncTables/GisRestServicesAggregator";
-import { GisRestServicesDirectorySyncTable } from "./syncTables/GisRestServicesDirectory";
+import { GisFeatureLayerFeatures } from './syncTables/GisFeatureLayerFeatures';
+import { GisFeatureLayerFields } from './syncTables/GisFeatureLayerFields';
+import { GisFeatureLayers } from './syncTables/GisFeatureLayers';
+import { GisRestServicesAggregator } from './syncTables/GisRestServicesAggregator';
+import { GisRestServicesDirectory } from './syncTables/GisRestServicesDirectory';
 
+// Initialize the pack
 export const pack = coda.newPack();
 
-pack.addNetworkDomain("arcgis.com");
+// // Add authentication
+// pack.setUserAuthentication({
+//   type: coda.AuthenticationType.Custom,
+//   instructionsUrl: 'https://your-instructions-url.com',
+//   getConnectionName: async function (
+//     connection: any,
+//     context: coda.ExecutionContext
+//   ) {
+//     return 'Your Connection Name';
+//   },
+//   login: async function (connection, loginRequest, context) {
+//     // Implement your login logic here
+//   },
+// });
 
-pack.setUserAuthentication(authentication);
+// // Add formulas
+// pack.addFormula(LookupParcelByAPN);
+// pack.addFormula(LookupParcelByAddress);
+// pack.addFormula(LookupParcelByOwner);
+// pack.addFormula(GetToken);
 
-pack.addDynamicSyncTable(GisRestServicesDirectorySyncTable);
-pack.addSyncTable(GisRestServicesAggregatorTable);
-// pack.addFormula(ParcelCard);
+// // Add sync tables
+pack.addDynamicSyncTable(GisRestServicesDirectory);
+pack.addSyncTable(GisFeatureLayers);
+pack.addSyncTable(GisFeatureLayerFields);
+pack.addSyncTable(GisFeatureLayerFeatures);
+pack.addSyncTable(GisRestServicesAggregator);
+
+// // Add custom cards
+// pack.addCard(ParcelCard);
+// pack.addCard(ParcelTaxHistoryCard);
+// pack.addCard(SalesHistoryCard);
+
+// // Add custom column formats
+// pack.addColumnFormat(
+//   'SalesHistory',
+//   'SalesHistory',
+//   'https://gis\\..*\\.gov/arcgis/rest/services/.*Sales.*'
+// );
+
+// TODO: Add placeholders for the following column formats
+// Parcel Lookup by APN
+// Parcel Lookup by Address
+// Parcel Lookup by Parcel ID
+// Parcel Lookup by Owner
+
+// Export the pack
+export default pack;
