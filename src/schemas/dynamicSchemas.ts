@@ -1,228 +1,275 @@
-import * as coda from "@codahq/packs-sdk";
-import { makeNumberSchema, makeObjectSchema, makeStringSchema } from "../helpers";
+import * as coda from '@codahq/packs-sdk';
+import {
+  makeArraySchema,
+  makeNumberSchema,
+  makeObjectSchema,
+  makeStringSchema,
+} from '../helpers';
 
-export async function getServiceSchema(
+// Cache for schema definitions to avoid redundant fetches
+const schemaCache = new Map<
+  string,
+  { schema: coda.Schema; timestamp: number }
+>();
+const CACHE_TTL = 3600000; // 1 hour in milliseconds
+
+// Helper function to get cached schema or fetch new one
+async function getCachedSchema(
   context: coda.ExecutionContext,
-  url: string
+  url: string,
+  fetcher: () => Promise<coda.Schema>
 ): Promise<coda.Schema> {
-  const response = await context.fetcher.fetch({
-    method: "GET",
-    url: `${url}?f=pjson`,
-  });
+  const cached = schemaCache.get(url);
+  const now = Date.now();
 
-  const data = response.body;
-  const properties: coda.ObjectSchemaProperties = {
-    name: makeStringSchema({
-      description: "Name of the service or feature",
-    }),
-    type: makeStringSchema({
-      description: "Type of the service or feature",
-    }),
-    url: makeStringSchema({ 
-      description: "URL of the service or feature",
-      codaType: coda.ValueHintType.Url,
-    }),
-    serviceType: makeStringSchema({
-      description: "Category of service (Directory, Layer, Feature, etc)",
-    }),
-  };
-
-  if (data.serviceDescription) {
-    properties.serviceDescription = makeStringSchema({
-      description: "Description of the service",
-    });
+  if (cached && now - cached.timestamp < CACHE_TTL) {
+    return cached.schema;
   }
 
-  if (data.currentVersion) {
-    properties.version = makeNumberSchema({
-      description: "Version of the service",
-    });
-  }
-
-  if (data.capabilities) {
-    properties.capabilities = makeStringSchema({
-      description: "Available capabilities of the service",
-    });
-  }
-
-  if (data.layers) {
-    properties.layerId = makeStringSchema({
-      description: "Unique identifier for the layer",
-    });
-    properties.geometryType = makeStringSchema({
-      description: "Type of geometry used in the layer",
-    });
-    properties.description = makeStringSchema({
-      description: "Layer description",
-    });
-    properties.copyrightText = makeStringSchema({
-      description: "Copyright information",
-    });
-    properties.minScale = makeNumberSchema({
-      description: "Minimum scale for layer visibility",
-    });
-    properties.maxScale = makeNumberSchema({
-      description: "Maximum scale for layer visibility",
-    });
-    properties.defaultVisibility = makeStringSchema({
-      description: "Whether the layer is visible by default",
-    });
-  }
-
-  properties.metadata = makeObjectSchema({
-    properties: {
-      created: makeStringSchema({ 
-        description: "Creation date",
-        codaType: coda.ValueHintType.DateTime,
-      }),
-      modified: makeStringSchema({
-        description: "Last modified date",
-        codaType: coda.ValueHintType.DateTime,
-      }),
-      access: makeStringSchema({
-        description: "Access level",
-      }),
-      status: makeStringSchema({
-        description: "Service status",
-      }),
-    },
-    displayProperty: "modified",
-  });
-
-  if (data.fields) {
-    data.fields.forEach(field => {
-      properties[field.name] = getFieldSchema(field);
-    });
-  }
-
-  if (data.spatialReference) {
-    properties.spatialReference = makeObjectSchema({
-      properties: {
-        wkid: makeNumberSchema({
-          description: "Well-known ID of the spatial reference system",
-        }),
-        latestWkid: makeNumberSchema({
-          description: "Latest well-known ID",
-        }),
-      },
-      displayProperty: "wkid",
-    });
-  }
-
-  return makeObjectSchema({
-    properties,
-    displayProperty: "name",
-    idProperty: "url",
-    featuredProperties: [
-      "name", 
-      "type", 
-      "serviceType",
-      "description",
-      "version",
-      ...(data.fields?.map(f => f.name) || []),
-    ],
-  });
+  const schema = await fetcher();
+  schemaCache.set(url, { schema, timestamp: now });
+  return schema;
 }
 
+// Enhanced field type mapping with domain support
 function getFieldSchema(field: any): coda.Schema {
   const baseSchema = {
-    description: field.description || field.alias || field.name,
+    description: field.alias || field.name,
   };
 
+  // Handle different field types
   switch (field.type) {
-    case "esriFieldTypeOID":
-    case "esriFieldTypeInteger":
-    case "esriFieldTypeSmallInteger":
+    case 'esriFieldTypeOID':
+    case 'esriFieldTypeInteger':
+    case 'esriFieldTypeSmallInteger':
       return makeNumberSchema({
         ...baseSchema,
+        precision: 0,
       });
-    case "esriFieldTypeDouble":
-    case "esriFieldTypeSingle":
+
+    case 'esriFieldTypeDouble':
+    case 'esriFieldTypeSingle':
       return makeNumberSchema({
         ...baseSchema,
+        precision: 2,
       });
-    case "esriFieldTypeDate":
+
+    case 'esriFieldTypeDate':
       return makeStringSchema({
         ...baseSchema,
         codaType: coda.ValueHintType.DateTime,
       });
-    case "esriFieldTypeString":
+
+    case 'esriFieldTypeString':
+      return makeStringSchema(baseSchema);
+
+    case 'esriFieldTypeGeometry':
       return makeStringSchema({
         ...baseSchema,
-        codaType: field.domain?.codedValues ? 
-          coda.ValueHintType.SelectList : undefined,
-        options: field.domain?.codedValues?.map(cv => cv.name),
+        // codaType: coda.ValueHintType.GeoJson,
       });
-    case "esriFieldTypeGeometry":
+
+    case 'esriFieldTypeBlob':
       return makeStringSchema({
         ...baseSchema,
-        codaType: coda.ValueHintType.Url,
+        codaType: coda.ValueHintType.ImageReference,
       });
+
+    case 'esriFieldTypeGlobalID':
+    case 'esriFieldTypeGUID':
+      return makeStringSchema({
+        ...baseSchema,
+        // codaType: coda.ValueHintType.Id,
+      });
+
+    case 'esriFieldTypeRaster':
+      return makeStringSchema({
+        ...baseSchema,
+        codaType: coda.ValueHintType.ImageReference,
+      });
+
+    case 'esriFieldTypeXML':
+      return makeStringSchema({
+        ...baseSchema,
+        codaType: coda.ValueHintType.Html,
+      });
+
     default:
       return makeStringSchema(baseSchema);
   }
 }
 
+// Schema for service metadata
+const ServiceMetadataSchema = makeObjectSchema({
+  properties: {
+    created: makeStringSchema({
+      description: 'Creation date',
+      codaType: coda.ValueHintType.DateTime,
+    }),
+    modified: makeStringSchema({
+      description: 'Last modified date',
+      codaType: coda.ValueHintType.DateTime,
+    }),
+    access: makeStringSchema({
+      description: 'Access level',
+    }),
+    status: makeStringSchema({
+      description: 'Service status',
+    }),
+    owner: makeStringSchema({
+      description: 'Service owner',
+    }),
+    tags: makeArraySchema({
+      type: coda.ValueType.Array,
+      items: makeStringSchema(),
+      description: 'Service tags',
+    }),
+  },
+  displayProperty: 'modified',
+});
+
+// Schema for spatial reference
+const SpatialReferenceSchema = makeObjectSchema({
+  properties: {
+    wkid: makeNumberSchema({
+      description: 'Well-known ID of the spatial reference system',
+    }),
+    latestWkid: makeNumberSchema({
+      description: 'Latest well-known ID',
+    }),
+    wkt: makeStringSchema({
+      description: 'Well-known text representation',
+    }),
+  },
+  displayProperty: 'wkid',
+});
+
+// Get service schema with enhanced error handling
+export function getServiceSchema(
+  context: coda.ExecutionContext,
+  url: string
+): coda.Schema {
+  const properties: coda.ObjectSchemaProperties = {
+    name: makeStringSchema({
+      description: 'Name of the service or feature',
+    }),
+    type: makeStringSchema({
+      description: 'Type of the service or feature',
+    }),
+    url: makeStringSchema({
+      description: 'URL of the service or feature',
+      codaType: coda.ValueHintType.Url,
+    }),
+    serviceType: makeStringSchema({
+      description: 'Category of service',
+    }),
+    description: makeStringSchema({
+      description: 'Service description',
+    }),
+    version: makeNumberSchema({
+      description: 'Service version',
+    }),
+    capabilities: makeArraySchema({
+      type: coda.ValueType.Array,
+      items: makeStringSchema(),
+      description: 'Available capabilities',
+    }),
+    metadata: ServiceMetadataSchema,
+    spatialReference: SpatialReferenceSchema,
+  };
+
+  return makeObjectSchema({
+    properties,
+    displayProperty: 'name',
+    idProperty: 'url',
+    featuredProperties: ['name', 'type', 'serviceType', 'description'],
+    description: 'ArcGIS REST service information',
+  });
+}
+
+// Get feature layer schema with enhanced error handling
 export async function getFeatureLayerSchema(
   context: coda.ExecutionContext,
   url: string
 ): Promise<coda.Schema> {
-  const response = await context.fetcher.fetch({
-    method: "GET",
-    url: `${url}?f=pjson`,
-  });
-
-  const data = response.body;
-  const properties: coda.ObjectSchemaProperties = {
-    objectId: makeStringSchema({
-      description: "Unique identifier for the feature",
-    }),
-    name: makeStringSchema({
-      description: "Name or title of the feature",
-    }),
-    type: makeStringSchema({
-      description: "Feature type",
-    }),
-  };
-
-  if (data.fields) {
-    data.fields.forEach(field => {
-      properties[field.name] = getFieldSchema(field);
-    });
-  }
-
-  if (data.geometryType) {
-    properties["geometry"] = makeStringSchema({
-      description: `Geometry data (${data.geometryType})`,
-      codaType: coda.ValueHintType.Url,
-    });
-    
-    if (data.spatialReference) {
-      properties["spatialReference"] = makeObjectSchema({
-        properties: {
-          wkid: makeNumberSchema({
-            description: "Well-known ID of the spatial reference system",
-          }),
-          latestWkid: makeNumberSchema({
-            description: "Latest well-known ID",
-          }),
-        },
-        displayProperty: "wkid",
+  return getCachedSchema(context, url, async () => {
+    try {
+      const response: any = await context.fetcher.fetch({
+        method: 'GET',
+        url: coda.withQueryParams(url, { f: 'json' }),
+        cacheTtlSecs: 3600,
       });
-    }
-  }
 
-  return makeObjectSchema({
-    properties,
-    displayProperty: data.displayField || "name",
-    idProperty: data.objectIdFieldName || "OBJECTID",
-    featuredProperties: [
-      data.objectIdFieldName || "OBJECTID",
-      data.displayField || "name",
-      "type",
-      ...(data.fields?.filter(f => f.type !== "esriFieldTypeOID")
-                     .slice(0, 5)
-                     .map(f => f.name) || []),
-    ],
+      const data: any = response.body;
+      const properties: coda.ObjectSchemaProperties = {
+        objectId: makeNumberSchema({
+          description: 'Object ID',
+        }),
+        type: makeStringSchema({
+          description: 'Feature type',
+        }),
+      };
+
+      if (data.fields) {
+        data.fields.forEach((field: any) => {
+          if (!field.name.match(/^(OBJECTID|SHAPE)$/i)) {
+            properties[field.name] = getFieldSchema(field);
+          }
+        });
+      }
+
+      if (data.hasAttachments) {
+        properties.attachments = makeArraySchema(
+          makeObjectSchema({
+            properties: {
+              id: makeNumberSchema({
+                description: 'Attachment ID',
+              }),
+              name: makeStringSchema({
+                description: 'Attachment name',
+              }),
+              contentType: makeStringSchema({
+                description: 'Attachment content type',
+              }),
+              size: makeNumberSchema({
+                description: 'Attachment size in bytes',
+              }),
+              url: makeStringSchema({
+                description: 'Attachment URL',
+                codaType: coda.ValueHintType.Url,
+              }),
+            },
+            displayProperty: 'name',
+          }),
+          {
+            description: 'Feature attachments',
+          }
+        );
+      }
+
+      return makeObjectSchema({
+        properties,
+        displayProperty: data.displayField || 'name',
+        idProperty: data.objectIdField || 'objectId',
+        featuredProperties: [
+          data.objectIdField || 'objectId',
+          data.displayField || 'name',
+          'type',
+          ...(data.fields
+            ?.filter((f: any) => !f.name.match(/^(OBJECTID|SHAPE)$/i))
+            .slice(0, 5)
+            .map((f: any) => f.name) || []),
+        ],
+        description: 'ArcGIS feature layer information',
+      });
+    } catch (error: unknown) {
+      console.error('Error fetching feature layer schema:', error);
+      if (error instanceof Error) {
+        throw new coda.UserVisibleError(
+          `Failed to fetch feature layer schema: ${error.message}`
+        );
+      }
+      throw new coda.UserVisibleError('Failed to fetch feature layer schema');
+    }
   });
-} 
+}

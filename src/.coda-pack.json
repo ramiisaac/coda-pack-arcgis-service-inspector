@@ -15,7 +15,7 @@
   "logoUrl": "https://example.com/logo.png",
   "manifestVersion": 1,
   "name": "GIS REST Services Directory",
-  "pack": "./dist/pack.js",
-  "packId": {},
+  "pack": "./src/pack.ts",
+  "packId": 36680,
   "version": "1.0.0"
 }
