@@ -8,14 +8,14 @@
   "type": "commonjs",
   "scripts": {
     "clean": "rm -rf dist",
-    "build": "yarn clean && coda build ./src/pack.ts",
-    "validate": "yarn build && coda validate ./src/pack.ts",
-    "test": "yarn build && mocha --timeout 10000 --exit dist/pack/test/index.js",
+    "build": "pnpm clean && coda build ./src/pack.ts",
+    "validate": "pnpm build && coda validate ./src/pack.ts",
+    "test": "pnpm build && mocha --timeout 10000 --exit dist/pack/test/index.js",
     "upload": "coda upload ./src/pack.ts --version $(node -p \"require('./package.json').version\")",
     "upload:beta": "coda upload ./src/pack.ts --version $(node -p \"require('./package.json').version\")-beta.$(date +%s)",
     "lint": "eslint ./src",
     "lint:fix": "eslint ./src --fix",
-    "build:watch": "yarn clean && coda build --watch ./src/pack.ts"
+    "build:watch": "pnpm clean && coda build --watch ./src/pack.ts"
   },
   "dependencies": {
     "@codahq/packs-sdk": "1.8.6",
