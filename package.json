@@ -1,6 +1,9 @@
 {
-  "name": "financial_formulas",
+  "name": "coda-asd-ii",
   "version": "1.0.0",
+  "description": "A Coda Pack for advanced ArcGIS Services Directory integration with enhanced parcel data analysis and tax history features",
+  "author": "Rami Isaac <https://github.com/ramiisaac>",
+  "license": "ISC",
   "main": "src/pack.ts",
   "type": "commonjs",
   "scripts": {
@@ -14,9 +17,6 @@
     "lint:fix": "eslint ./src --fix",
     "build:watch": "yarn clean && coda build --watch ./src/pack.ts"
   },
-  "author": "",
-  "license": "ISC",
-  "description": "",
   "dependencies": {
     "@codahq/packs-sdk": "1.8.6",
     "@esri/arcgis-rest-demographics": "4.0.3",
@@ -50,5 +50,5 @@
     "ts-node": "^10.9.1",
     "typescript": "^5.2.2"
   },
-  "packageManager": "yarn@1.22.22"
+  "packageManager": "pnpm@9.12.3"
 }

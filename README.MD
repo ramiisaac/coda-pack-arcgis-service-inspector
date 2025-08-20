@@ -1,185 +1,136 @@
-# Coda Pack for ArcGIS REST Services
+# Coda ArcGIS Services Directory Pack II
 
-## Overview
+An advanced Coda Pack for integrating with ArcGIS REST Services, focusing on dynamic service discovery, enhanced parcel data analysis, and rich geospatial data interaction. This pack is designed for professionals in real estate, urban planning, and municipal government who need to work with complex GIS data within their Coda documents.
 
-This Coda Pack provides a powerful integration with ArcGIS REST Services, enabling you to access, visualize, and analyze geospatial data directly within your Coda documents. It offers a variety of tools, including sync tables, custom cards, custom columns, and formulas, to interact with diverse ArcGIS data sources.
+## Features
 
-## Data Source
+- **Centralized Data Source Registry**: Manage all your ArcGIS service providers from a single, organized table.
+- **Dynamic Service Discovery**: Automatically discover and sync services, folders, and layers from any ArcGIS REST endpoint.
+- **Hierarchical Service Aggregation**: View all discovered services in a clean, hierarchical structure.
+- **Advanced Parcel Analysis**: Perform complex queries and analysis on parcel data, including tax and sales history.
+- **Rich Data Visualization**: Use custom cards to display detailed parcel information in a user-friendly format.
+- **Powerful Geospatial Formulas**: Execute spatial queries, calculate statistics, and analyze data without leaving Coda.
+- **Scalable Architecture**: Built to handle large and complex GIS datasets efficiently.
 
-- **Network Domain:** `arcgis.com`
-  - `pack.addNetworkDomain('arcgis.com');`
+## Setup
 
-**Note:** Coda currently supports only one network domain per pack. Therefore, all ArcGIS REST Services used in this pack must be hosted on the same domain (`arcgis.com`).
+### 1. Installation
 
-## Tables
+1.  In your Coda document, click "Packs" in the left sidebar.
+2.  Search for "ArcGIS Services Directory II" or install this pack directly.
+3.  Click "Install".
+4.  No authentication is required as this pack is designed to work with public ArcGIS REST services.
+
+### 2. Network Domain Configuration
+
+This pack is configured to access services hosted on the `arcgis.com` domain. Ensure that your target ArcGIS REST services are available through this domain.
+
+## Core Concepts
+
+### GisRestServicesProvider Table
+
+The `GisRestServicesProvider` table is the heart of this pack. It acts as a central registry where you define the ArcGIS data sources you want to connect to. This table is a static list that you populate with information about each provider (e.g., city, county, or federal agency). Once a provider is registered here, the pack's other tables can dynamically discover and sync its services.
+
+## Sync Tables
 
 ### GisRestServicesProvider
 
-This table serves as a central registry for available ArcGIS data sources. It's a static list with the following columns:
+A static table to register and manage your ArcGIS data sources.
 
-- **Type:** (City, County, Census, etc.)
-- **Name:** The name of the data source.
-- **URL:** The URL of the ArcGIS REST Service endpoint.
-- **Contact:**
-  - **Website:**
-  - **Email:**
-  - **Phone:**
-- **Code:**
-  - **CodeLink:**
-  - **CodePublisher:**
-  - **CodeTitle:**
-  - **CodeTitle2:**
-  - **ComprehensivePlan:**
-- **Other:**
-- **Officials:**
-- **Population:**
-- **OpenData:**
-- **DataPortal:**
+**Columns:**
+- **Type**: The category of the data source (e.g., City, County, Census).
+- **Name**: The name of the data provider.
+- **URL**: The base URL of the ArcGIS REST Service endpoint.
+- **Contact**: Contact information for the provider (Website, Email, Phone).
+- **Code**: Links to municipal codes or comprehensive plans.
+- **Population**: Official population data.
+- **OpenData**: Link to the provider's open data portal.
 
-### Other Tables
+### GisRestServicesDirectory
 
-- **GisRestServicesDirectory:** Dynamically syncs ArcGIS REST Services Directories, allowing you to browse and select services.
-- **AllGisServices:** Aggregates all discovered ArcGIS services into a single hierarchical view.
-- **GisFeatureLayers:** _(Planned)_ Syncs ArcGIS Feature Layers.
-- **GisFeatureLayerFields:** _(Planned)_ Syncs ArcGIS Feature Layer Fields.
-- **GisFeatureLayerFeatures:** _(Planned)_ Syncs ArcGIS Feature Layer Features.
-- **GisFeatureLayerFeatureAttributes:** _(Planned)_ Syncs ArcGIS Feature Layer Feature Attributes.
-- **GisFeatureLayerFeatureGeometry:** _(Planned)_ Syncs ArcGIS Feature Layer Feature Geometry.
+Dynamically syncs the contents of an ArcGIS REST Services Directory URL provided in the `GisRestServicesProvider` table. It allows you to browse folders and services.
+
+### AllGisServices
+
+Aggregates all discovered ArcGIS services from all registered providers into a single, comprehensive, and hierarchical view. This table provides a complete catalog of all accessible GIS data.
+
+### Dynamic Feature Tables
+
+The pack is designed to dynamically generate sync tables for discovered ArcGIS Feature Layers, including:
+- **GisFeatureLayers**: Syncs the layers within a selected Feature Service.
+- **GisFeatureLayerFields**: Syncs the fields (schema) for a selected layer.
+- **GisFeatureLayerFeatures**: Syncs the actual feature data (the rows) from a layer.
+- **GisFeatureLayerFeatureAttributes**: Syncs the non-spatial attributes of features.
+- **GisFeatureLayerFeatureGeometry**: Syncs the geometric data for features.
 
 ## Custom Cards
 
-### Parcels
+### ParcelCard
 
-Provides detailed information and analysis related to parcel data:
+A rich, detailed view for parcel data. When you have a table of parcels, this card provides a comprehensive overview of a single property.
 
-- Parcel Tax _(Partially Implemented)_
-- Parcel Tax History _(Planned)_
-- Parcel Tax Details _(Planned)_
-- Parcel Tax Details by Year _(Planned)_
-- Parcel Tax Details by Year and Quarter _(Planned)_
-- Sales _(Planned)_
-- Sales History _(Planned)_
-- Sales Details _(Planned)_
-- Ownership _(Planned)_
-- Ownership History _(Planned)_
-- Ownership Details _(Planned)_
-- Ownership Details by Year _(Planned)_
-- Ownership Details by Year and Quarter _(Planned)_
-- Zoning _(Planned)_
-- Zoning History _(Planned)_
-- Zoning Details _(Planned)_
-- Zoning Details by Year _(Planned)_
-- Zoning Details by Year and Quarter _(Planned)_
-
-## Custom Columns
-
-- **Parcel Lookup by APN:** _(Planned)_ Returns parcel details for a given APN.
-- **Parcel Lookup by Address:** _(Planned)_ Returns parcel details for a given address.
-- **Parcel Lookup by Parcel ID:** _(Planned)_ Returns parcel details for a given parcel ID.
+**Features:**
+- **Parcel Details**: Displays key information like APN, address, and legal description.
+- **Tax History**: Visualizes historical tax assessment and payment data.
+- **Sales History**: Shows a timeline of property sales and transaction amounts.
+- **Ownership Information**: Lists current and past owner details.
+- **Zoning Data**: Provides current zoning designations and links to relevant regulations.
 
 ## Formulas
 
-### Parcel Analysis
+### Parcel & Geospatial Analysis
 
-- `=CalculateAverage("Parcels", "VALUE", "ZONING")`: _(Planned)_ Calculate average property values by zone.
-- `=CountFieldValues("Parcels", "ZONING")`: _(Planned)_ Analyze zoning distribution.
-- `=AnalyzeRanges("Parcels", "TOTAL_VALUE", 10)`: _(Planned)_ Analyze property values in ranges.
-- `=FindNearest("Parcels", "Schools", 47.978, -122.202, 5)`: _(Planned)_ Find nearest schools to a property (replace `Schools` with the appropriate service name and provide latitude and longitude).
-- `=AnalyzeTimeField("Parcels", "SALE_DATE", "MONTH")`: _(Planned)_ Analyze sales patterns by month.
-- `=InspectService("Parcels")`: _(Planned)_ Get all fields in the Parcels service.
-- `=QueryFeatures("Parcels", "OBJECTID,ADDRESS,VALUE,ACRES", "VALUE > 500000", 100)`: _(Planned)_ Query specific parcel data.
-- `=SpatialQuery("Parcels", 47.978, -122.202, 1, "ADDRESS,VALUE")`: _(Planned)_ Find properties within 1 mile of a point (provide latitude, longitude, distance, and desired fields).
-- `=CalculateStats("Parcels", "VALUE", "VALUE > 0", "ZONING")`: _(Planned)_ Calculate average property values by zone (with a condition).
+#### QueryFeatures
+Query specific features from a service with advanced filtering.
+`=QueryFeatures("Parcels", "OBJECTID,ADDRESS,VALUE,ACRES", "VALUE > 500000", 100)`
 
-### ArcGIS Service Interaction
+#### SpatialQuery
+Find properties within a specified distance of a geographic point.
+`=SpatialQuery("Parcels", 47.978, -122.202, 1, "ADDRESS,VALUE")`
 
-- `=AvailableServices`: _(Planned)_ Lists all available ArcGIS services in the specified GIS directory.
-- `=ServiceFeatures`: _(Planned)_ Lists features from a specific ArcGIS service with detailed attributes.
-- `=IncrementalServiceFeatures`: _(Planned)_ Incrementally syncs new or updated features from ArcGIS services.
-- `=ListFeatureLayers`: _(Planned)_ List all layers within a specified Feature Service.
-- `=ListAllArcGISServices`: _(Planned)_ List all discovered ArcGIS services from the base URL.
+#### CalculateAverage
+Calculate the average value of a numeric field, grouped by another field.
+`=CalculateAverage("Parcels", "VALUE", "ZONING")`
 
-## Unimplemented Features Checklist
+#### FindNearest
+Find the nearest features from one service to a point or feature in another.
+`=FindNearest("Parcels", "Schools", 47.978, -122.202, 5)`
 
-- [ ] **GisFeatureLayers Table**
-- [ ] **GisFeatureLayerFields Table**
-- [ ] **GisFeatureLayerFeatures Table**
-- [ ] **GisFeatureLayerFeatureAttributes Table**
-- [ ] **GisFeatureLayerFeatureGeometry Table**
-- [ ] **Parcel Tax History Card**
-- [ ] **Parcel Tax Details Card**
-- [ ] **Parcel Tax Details by Year Card**
-- [ ] **Parcel Tax Details by Year and Quarter Card**
-- [ ] **Sales Card**
-- [ ] **Sales History Card**
-- [ ] **Sales Details Card**
-- [ ] **Ownership Card**
-- [ ] **Ownership History Card**
-- [ ] **Ownership Details Card**
-- [ ] **Ownership Details by Year Card**
-- [ ] **Ownership Details by Year and Quarter Card**
-- [ ] **Zoning Card**
-- [ ] **Zoning History Card**
-- [ ] **Zoning Details Card**
-- [ ] **Zoning Details by Year Card**
-- [ ] **Zoning Details by Year and Quarter Card**
-- [ ] **Parcel Lookup by APN Custom Column**
-- [ ] **Parcel Lookup by Address Custom Column**
-- [ ] **Parcel Lookup by Parcel ID Custom Column**
-- [ ] **`CalculateAverage` Formula**
-- [ ] **`CountFieldValues` Formula**
-- [ ] **`AnalyzeRanges` Formula**
-- [ ] **`FindNearest` Formula**
-- [ ] **`AnalyzeTimeField` Formula**
-- [ ] **`InspectService` Formula**
-- [ ] **`QueryFeatures` Formula**
-- [ ] **`SpatialQuery` Formula**
-- [ ] **`CalculateStats` Formula**
-- [ ] **`AvailableServices` Formula**
-- [ ] **`ServiceFeatures` Formula**
-- [ ] **`IncrementalServiceFeatures` Formula**
-- [ ] **`ListFeatureLayers` Formula**
-- [ ] **`ListAllArcGISServices` Formula**
+#### AnalyzeTimeField
+Analyze date-based patterns in your data (e.g., sales by month).
+`=AnalyzeTimeField("Parcels", "SALE_DATE", "MONTH")`
 
-## Suggested Enhancements Checklist
+### Service Interaction
 
-- [ ] **Implement caching for API requests** to improve performance and reduce redundant calls.
-- [ ] **Add support for different authentication methods** (e.g., API keys, OAuth 2.0).
-- [ ] **Implement rate limiting** to avoid exceeding API usage limits.
-- [ ] **Add more robust error handling** and user-friendly error messages.
-- [ ] **Improve the UI/UX** of the pack, including better descriptions and parameter hints.
-- [ ] **Add more comprehensive documentation** for each feature and formula.
-- [ ] **Implement more advanced query capabilities** (e.g., spatial queries, complex filters).
-- [ ] **Add support for different geometry types** (e.g., polygons, lines).
-- [ ] **Implement data transformation and aggregation** capabilities.
-- [ ] **Add support for web maps and scenes**
-- [ ] **Implement a more robust method for handling large datasets**
-- [ ] **Add support for ArcGIS Online and ArcGIS Enterprise**
-- [ ] **Implement a way to refresh the list of available services**
-- [ ] **Add a way to configure the network domain**
-- [ ] **Implement a way to configure the API version**
-- [ ] **Add support for custom projections**
-- [ ] **Implement a way to handle different data types**
-- [ ] **Add support for attachments**
-- [ ] **Implement a way to handle related tables**
-- [ ] **Add support for editing features**
-- [ ] **Implement a way to handle raster data**
-- [ ] **Add support for geocoding**
-- [ ] **Implement a way to handle time-enabled layers**
-- [ ] **Add support for custom renderers**
-- [ ] **Implement a way to handle subtypes and domains**
-- [ ] **Add support for versioned editing**
-- [ ] **Implement a way to handle secured services**
-- [ ] **Add support for feature templates**
-- [ ] **Implement a way to handle offline data**
-- [ ] **Add support for mobile map packages**
-- [ ] **Implement a way to handle 3D data**
-- [ ] **Add support for network analysis**
-- [ ] **Implement a way to handle geoprocessing services**
-- [ ] **Add support for custom widgets**
-- [ ] **Implement a way to handle custom tools**
-- [ ] **Add support for custom workflows**
-- [ ] **Implement a way to handle custom reports**
-- [ ] **Add support for custom dashboards**
-- [ ] **Implement a way to handle custom apps**
-- [ ] **Add support for custom solutions**
+#### AvailableServices
+Lists all available ArcGIS services in a specified GIS directory.
+
+#### ListAllArcGISServices
+Lists all discovered ArcGIS services from a base URL.
+
+#### InspectService
+Retrieves the schema (fields and types) for a specified service.
+`=InspectService("Parcels")`
+
+## Use Cases
+
+- **Real Estate Development**: Analyze property values, zoning regulations, and sales history to identify investment opportunities.
+- **Municipal Government**: Manage and analyze city or county parcel data, infrastructure assets, and public services.
+- **Urban Planning**: Use spatial queries to assess the impact of new developments and analyze demographic data.
+- **Environmental Assessment**: Sync and analyze environmental data layers to monitor changes and assess risks.
+
+## Error Handling and Best Practices
+
+- **Valid URLs**: Ensure all URLs in the `GisRestServicesProvider` table point to valid ArcGIS REST Service endpoints.
+- **Network Domain**: Remember that all services must be on the `arcgis.com` domain.
+- **Query Performance**: Use specific `WHERE` clauses in formulas like `QueryFeatures` to limit the amount of data returned and improve performance.
+- **Start Small**: When connecting to a new provider, start by syncing a single, small service to ensure the connection is working correctly.
+
+## Author
+
+Created by **Rami Isaac**  
+GitHub: [github.com/ramiisaac](https://github.com/ramiisaac)
+
+## License
+
+ISC License
