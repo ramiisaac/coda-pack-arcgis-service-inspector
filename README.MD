@@ -128,7 +128,7 @@ Retrieves the schema (fields and types) for a specified service.
 
 ## Author
 
-Created by **Rami Isaac**  
+Created by **Rami Isaac**
 GitHub: [github.com/ramiisaac](https://github.com/ramiisaac)
 
 ## License
