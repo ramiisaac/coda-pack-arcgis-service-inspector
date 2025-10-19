@@ -13,6 +13,7 @@
     "test": "pnpm build && mocha --timeout 10000 --exit dist/pack/test/index.js",
     "upload": "coda upload ./src/pack.ts --version $(node -p \"require('./package.json').version\")",
     "upload:beta": "coda upload ./src/pack.ts --version $(node -p \"require('./package.json').version\")-beta.$(date +%s)",
+    "format": "prettier --write 'src/**/*.{ts,tsx,js,jsx,json,md}'",
     "lint": "eslint ./src",
     "lint:fix": "eslint ./src --fix",
     "build:watch": "pnpm clean && coda build --watch ./src/pack.ts"
