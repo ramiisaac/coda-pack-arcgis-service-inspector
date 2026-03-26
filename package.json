@@ -17,7 +17,11 @@
     "lint": "eslint ./src",
     "lint:fix": "eslint ./src --fix",
     "typecheck": "tsc --noEmit",
-    "build:watch": "pnpm clean && coda build --watch ./src/pack.ts"
+    "build:watch": "pnpm clean && coda build --watch ./src/pack.ts",
+    "coda:build": "coda build ./src/pack.ts",
+    "coda:upload": "coda upload ./src/pack.ts",
+    "coda:release": "coda release ./src/pack.ts",
+    "coda:validate": "coda validate ./src/pack.ts"
   },
   "dependencies": {
     "@codahq/packs-sdk": "^1.13.2",

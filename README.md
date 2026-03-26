@@ -116,11 +116,11 @@ pnpm run upload
 
 ## Repository
 
-- Source: https://github.com/ramiisaac/coda_arcgis-inspector
-- Issue tracking: https://github.com/ramiisaac/coda_arcgis-inspector/issues
+- Source: <https://github.com/ramiisaac/coda_arcgis-inspector>
+- Issue tracking: <https://github.com/ramiisaac/coda_arcgis-inspector/issues>
 
 ## Author
 
-Rami Isaac <https://github.com/ramiisaac>
+Author: Rami Isaac <https://github.com/ramiisaac>
 
 Last Edited: 2026-03-26
