@@ -5,19 +5,6 @@ import {
   validateArcGISUrl,
 } from '../helpers';
 
-// Helper function to format currency values
-function formatCurrency(value: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(value);
-}
-
-// Helper function to format dates
-function formatDate(date: string | number): string {
-  return new Date(date).toISOString();
-}
-
 // Helper function to get available providers
 async function getProviders(
   context: coda.ExecutionContext,
@@ -30,7 +17,6 @@ async function getProviders(
       cacheTtlSecs: 300,
     });
 
-    const orgId = response.body.id;
     const providers = response.body.services
       .filter((service: { type: string }) => service.type === 'FeatureServer')
       .map((service: { name: string; url: string }) => ({

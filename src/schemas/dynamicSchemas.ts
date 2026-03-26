@@ -146,8 +146,8 @@ const SpatialReferenceSchema = makeObjectSchema({
 
 // Get service schema with enhanced error handling
 export function getServiceSchema(
-  context: coda.ExecutionContext,
-  url: string
+  _context: coda.ExecutionContext,
+  _url: string
 ): coda.Schema {
   const properties: coda.ObjectSchemaProperties = {
     name: makeStringSchema({

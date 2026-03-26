@@ -25,7 +25,7 @@ export const ParcelTaxHistoryCard = coda.makeFormula({
   ] as const,
   resultType: coda.ValueType.Object,
   schema: ParcelTaxHistorySchema,
-  execute: async function ([parcelId, provider, years = 5], context) {
+  execute: async function ([parcelId, _provider, _years = 5], context) {
     return {
       parcelId: parcelId,
       taxYears: [],

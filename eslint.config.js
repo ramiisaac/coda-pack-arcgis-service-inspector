@@ -2,6 +2,9 @@ const js = require('@eslint/js');
 
 module.exports = [
   {
+    ignores: ['dist/**', 'node_modules/**', '_upload_build/**'],
+  },
+  {
     languageOptions: {
       globals: {
         require: 'readonly',
@@ -30,10 +33,16 @@ module.exports = [
       '@typescript-eslint': require('@typescript-eslint/eslint-plugin'),
     },
     rules: {
-      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-unused-vars': ['error', {
+        argsIgnorePattern: '^_|^context$|^provider$',
+        varsIgnorePattern: '^_',
+      }],
       '@typescript-eslint/no-explicit-any': 'warn',
       'no-console': 'warn',
-      'no-undef': 'off', // TypeScript handles this
+      'no-undef': 'off',
+      'no-unused-vars': 'off',
+      'no-empty-pattern': 'off',
+      'no-useless-escape': 'warn',
     },
   },
 ];

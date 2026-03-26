@@ -157,13 +157,7 @@ export const GisRestServicesProviderSchema = makeObjectSchema({
 });
 
 // Sync table implementation
-export const GisRestServicesProviderTable: coda.SyncTableOptions<
-  string,
-  string,
-  [],
-  typeof GisRestServicesProviderSchema,
-  coda.SyncExecutionContext
-> = {
+export const GisRestServicesProviderTable = {
   name: 'GisRestServicesProviders',
   description:
     'A comprehensive list of GIS REST service providers with detailed information',

@@ -327,7 +327,7 @@ export const LookupParcel = {
               coordinates: geometry.coordinates || [],
             }
           : null,
-      } as any; // TODO: Replace with proper type once schema is defined
+      } as coda.SchemaType<typeof LookupParcelSchema>;
     } catch (error) {
       return handleArcGISError(error);
     }

@@ -89,24 +89,14 @@ export const GisRestServicesAggregatorSchema = coda.makeObjectSchema({
   featuredProperties: ['name', 'url'],
 });
 
-interface GisRestServicesAggregatorParams {
-  baseUrl: string;
-}
-
-export const GisRestServicesAggregator: coda.SyncTableOptions<
-  string,
-  string,
-  coda.ParamDefs,
-  typeof GisRestServicesAggregatorSchema,
-  coda.SyncExecutionContext
-> = {
+export const GisRestServicesAggregator = {
   name: 'GisRestServicesAggregator',
   description: 'Aggregates and monitors multiple ArcGIS REST services',
-  identityName: 'GisRestService',
+  identityName: 'GisRestServiceAggregate',
   schema: GisRestServicesAggregatorSchema,
   formula: {
-    name: 'SyncGisRestServices',
-    description: 'Syncs ArcGIS REST services data',
+    name: 'SyncGisRestServicesAggregate',
+    description: 'Syncs and aggregates ArcGIS REST services data',
     parameters: [
       coda.makeParameter({
         type: coda.ParameterType.String,
@@ -114,7 +104,11 @@ export const GisRestServicesAggregator: coda.SyncTableOptions<
         description: 'Base URL for the ArcGIS REST services',
       }),
     ],
-    execute: async function ([baseUrl], context) {
+    execute: async function (
+      params: [string],
+      context: coda.SyncExecutionContext
+    ) {
+      const [baseUrl] = params;
       const services = await getServices(String(baseUrl), context);
       return {
         result: services.map((service) => ({

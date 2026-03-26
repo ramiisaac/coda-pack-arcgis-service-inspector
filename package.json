@@ -1,25 +1,26 @@
 {
-  "name": "coda-asd-ii",
+  "name": "coda-arcgis-inspector",
   "version": "1.0.0",
   "description": "A Coda Pack for advanced ArcGIS Services Directory integration with enhanced parcel data analysis and tax history features",
-  "author": "Rami Isaac <https://github.com/ramiisaac>",
-  "license": "ISC",
+  "author": "Rami Isaac <raisaac@icloud.com>",
+  "license": "MIT",
   "main": "src/pack.ts",
   "type": "commonjs",
   "scripts": {
     "clean": "rm -rf dist",
     "build": "pnpm clean && coda build ./src/pack.ts",
     "validate": "pnpm build && coda validate ./src/pack.ts",
-    "test": "pnpm build && mocha --timeout 10000 --exit dist/pack/test/index.js",
+    "test": "mocha",
     "upload": "coda upload ./src/pack.ts --version $(node -p \"require('./package.json').version\")",
     "upload:beta": "coda upload ./src/pack.ts --version $(node -p \"require('./package.json').version\")-beta.$(date +%s)",
     "format": "prettier --write 'src/**/*.{ts,tsx,js,jsx,json,md}'",
     "lint": "eslint ./src",
     "lint:fix": "eslint ./src --fix",
+    "typecheck": "tsc --noEmit",
     "build:watch": "pnpm clean && coda build --watch ./src/pack.ts"
   },
   "dependencies": {
-    "@codahq/packs-sdk": "1.8.6",
+    "@codahq/packs-sdk": "^1.13.2",
     "@esri/arcgis-rest-demographics": "4.0.3",
     "@esri/arcgis-rest-feature-service": "4.0.6",
     "@esri/arcgis-rest-geocoding": "4.0.3",
@@ -41,15 +42,36 @@
     "chai": "^4.4.1",
     "chai-as-promised": "^7.1.1",
     "eslint": "^9.0.0",
+    "eslint-config-prettier": "^10.0.0",
     "eslint-plugin-ban": "^1.6.0",
     "eslint-plugin-filenames": "^1.3.2",
     "eslint-plugin-local": "^1.0.0",
     "eslint-plugin-prefer-let": "^3.0.1",
     "globals": "^15.12.0",
     "mocha": "^10.3.0",
+    "prettier": "^3.2.5",
     "sinon": "^17.0.0",
     "ts-node": "^10.9.1",
-    "typescript": "^5.2.2"
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
   },
-  "packageManager": "pnpm@9.12.3"
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "packageManager": "pnpm@9.12.3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ramiisaac/coda_arcgis-inspector"
+  },
+  "homepage": "https://github.com/ramiisaac/coda_arcgis-inspector#readme",
+  "bugs": {
+    "url": "https://github.com/ramiisaac/coda_arcgis-inspector/issues"
+  },
+  "keywords": [
+    "coda",
+    "arcgis",
+    "gis",
+    "inspector",
+    "parcel"
+  ]
 }

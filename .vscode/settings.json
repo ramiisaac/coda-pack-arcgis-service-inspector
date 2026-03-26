@@ -1,74 +1,34 @@
 {
   "editor.tabCompletion": "on",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit"
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
   "files.exclude": {
     "**/.git": true,
-    "**/.svn": true,
-    "**/.hg": true,
-    "**/CVS": true,
     "**/.DS_Store": true,
     "**/Thumbs.db": true,
-    "**/.retool_types/**": true,
-    "**/*tsconfig.json": true,
-    ".cache": true,
-    "retool.config.json": true,
-    "renovate.json": true,
-    "dist/": true,
-    "node_modules/": true,
-    "coda_sdk_docs/": true
+    "node_modules": true,
+    "dist": true,
+    "build": true,
+    "coverage": true
   },
-  "files.autoSave": "afterDelay",
-  "files.autoSaveDelay": 1000,
-  "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "always",
-    "source.organizeImports": "always"
-  },
-  "editor.formatOnSave": true,
-  "breadcrumbs.enabled": true,
-  "editor.quickSuggestions": {
-    "other": true,
-    "comments": true,
-    "strings": true
-  },
-  "editor.defaultFormatter": "dbaeumer.vscode-eslint",
-  "editor.formatOnPaste": true,
-  "editor.formatOnType": true,
-  "editor.formatOnSaveMode": "file",
-  "files.associations": {
-    "*.ts": "typescript",
-    "*.json": "jsonc"
-  },
-  "typescript.tsdk": "../node_modules/typescript/lib",
-  "typescript.enablePromptUseWorkspaceTsdk": true,
-  "typescript.preferences.importModuleSpecifier": "relative",
-  "eslint.validate": ["javascript", "typescript", "json"],
-  "typescript.suggest.autoImports": true,
-  "typescript.suggest.paths": true,
   "search.exclude": {
+    "**/.git": true,
     "**/node_modules": true,
     "**/dist": true,
-    "**/coda_sdk_docs": true,
-    "**/.git": true
+    "**/build": true,
+    "**/coverage": true
   },
   "[typescript]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint",
-    "editor.codeActionsOnSave": {
-      "source.fixAll.eslint": "always",
-      "source.organizeImports": "always"
-    }
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[json]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[markdown]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-  },
-  "eslint.workingDirectories": [
-    {
-      "mode": "auto"
-    }
-  ],
-  "eslint.options": {
-    "configFile": "../eslint.config.js"
-  },
-  "hide-files.files": []
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
 }

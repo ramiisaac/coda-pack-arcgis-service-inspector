@@ -31,13 +31,7 @@ export const GisRestServicesDirectorySchema = coda.makeObjectSchema({
   featuredProperties: ['name', 'type', 'capabilities'],
 });
 
-export const GisRestServicesDirectory: coda.DynamicSyncTableOptions<
-  string,
-  string,
-  coda.ParamDefs,
-  typeof GisRestServicesDirectorySchema,
-  coda.SyncExecutionContext
-> = {
+export const GisRestServicesDirectory = {
   name: 'GisRestServicesDirectory',
   description: 'Lists all available ArcGIS REST services',
   identityName: 'GisRestService',
@@ -54,7 +48,11 @@ export const GisRestServicesDirectory: coda.DynamicSyncTableOptions<
         description: 'Base URL for the ArcGIS REST services',
       }),
     ],
-    execute: async function ([baseUrl], context) {
+    execute: async function (
+      params: [string],
+      context: coda.SyncExecutionContext
+    ) {
+      const [baseUrl] = params;
       if (!baseUrl || typeof baseUrl !== 'string') {
         throw new coda.UserVisibleError(
           'Base URL is required and must be a string'

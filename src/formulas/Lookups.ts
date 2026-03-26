@@ -22,10 +22,10 @@ const LookupParcelByAddressSchema = coda.makeObjectSchema({
 
 const LookupParcelByOwnerSchema = coda.makeObjectSchema({
   properties: {
-    ParcelID: { type: coda.ValueType.String },
-    APN: { type: coda.ValueType.String },
-    Address: { type: coda.ValueType.String },
-    Owner: { type: coda.ValueType.String },
+    ParcelID: { type: coda.ValueType.String, required: true },
+    APN: { type: coda.ValueType.String, required: true },
+    Address: { type: coda.ValueType.String, required: true },
+    Owner: { type: coda.ValueType.String, required: true },
     LandValue: { type: coda.ValueType.Number },
     ImprovementValue: { type: coda.ValueType.Number },
     TotalValue: { type: coda.ValueType.Number },
@@ -33,14 +33,9 @@ const LookupParcelByOwnerSchema = coda.makeObjectSchema({
     Zoning: { type: coda.ValueType.String },
     Acres: { type: coda.ValueType.Number },
   },
-  required: ['ParcelID', 'APN', 'Address', 'Owner'],
 });
 
 // Helper functions
-
-type ParamValues<T extends readonly coda.ParamDef<any>[]> = {
-  [K in keyof T]: T[K] extends coda.ParamDef<infer V> ? V : never;
-};
 
 // Helper function to look up a parcel by a specific field with enhanced error handling and caching
 async function lookupParcelByField(
@@ -323,10 +318,8 @@ export const LookupParcelByOwner = coda.makeFormula({
   ] as const,
   resultType: coda.ValueType.Array,
   items: LookupParcelByOwnerSchema,
-  execute: async function (
-    [owner, provider, fields]: [string, string, string[] | undefined],
-    context: coda.ExecutionContext
-  ): Promise<Record<string, any>[]> {
+  execute: async function (params, context: coda.ExecutionContext) {
+    const [owner, provider, fields] = params;
     try {
       const validatedUrl = validateArcGISUrl(provider);
       const defaultFields = ['ParcelID', 'APN', 'Address', 'Owner'];
