@@ -1,5 +1,6 @@
 import * as coda from '@codahq/packs-sdk';
 import { handleArcGISError } from '../helpers';
+import type { ArcGisField, ArcGisServiceInfo } from '../types';
 
 // Schema for field domain information
 const DomainSchema = coda.makeObjectSchema({
@@ -68,9 +69,9 @@ export const GisFeatureLayerFields = {
     name: 'SyncGisFeatureLayerFields',
     description: 'Syncs ArcGIS feature layer fields',
     parameters: [] as coda.ParamDefs,
-    execute: async function ([], context: coda.SyncExecutionContext) {
+    execute: async function (_params: coda.ParamValues<coda.ParamDefs>, context: coda.SyncExecutionContext) {
       try {
-        const response = await context.fetcher.fetch({
+        const response = await context.fetcher.fetch<ArcGisServiceInfo>({
           method: 'GET',
           url: coda.withQueryParams('https://services.arcgis.com/v1/services', {
             f: 'json',
@@ -79,40 +80,47 @@ export const GisFeatureLayerFields = {
         });
 
         const layerInfo = response.body;
-        if (!layerInfo.fields) {
+        if (!layerInfo?.fields) {
           throw new coda.UserVisibleError('No fields found in this layer.');
         }
 
         return {
-          result: layerInfo.fields.map((field: any) => ({
-            name: field.name,
-            alias: field.alias || field.name,
-            type: field.type,
-            length: field.length,
-            nullable: field.nullable,
-            editable: field.editable,
-            required: !field.nullable,
-            defaultValue: field.defaultValue?.toString() || '',
-            domain: field.domain
-              ? {
-                  type: field.domain.type,
-                  name: field.domain.name || '',
-                  description: field.domain.description || '',
-                  codedValues: field.domain.codedValues || [],
-                  range: field.domain.range || { min: 0, max: 0 },
-                }
-              : undefined,
-            description: field.description || '',
-            precision: field.precision,
-            scale: field.scale,
-            metadata: {
-              isSystemField:
-                field.name.startsWith('OBJECTID') || field.name === 'SHAPE',
-              isSearchable: field.type === 'esriFieldTypeString',
-              isIndexed: field.name === 'OBJECTID' || field.name === 'SHAPE',
-              lastUpdate: new Date().toISOString(),
-            },
-          })),
+          result: layerInfo.fields.map((field: ArcGisField) => {
+            const range = field.domain?.range;
+            const normalizedRange = Array.isArray(range)
+              ? { min: range[0], max: range[1] }
+              : (range ?? { min: 0, max: 0 });
+            return {
+              name: field.name,
+              alias: field.alias || field.name,
+              type: field.type,
+              length: field.length,
+              nullable: field.nullable,
+              editable: field.editable,
+              required: !field.nullable,
+              defaultValue:
+                field.defaultValue != null ? String(field.defaultValue) : '',
+              domain: field.domain
+                ? {
+                    type: field.domain.type,
+                    name: field.domain.name || '',
+                    description: field.domain.description || '',
+                    codedValues: field.domain.codedValues || [],
+                    range: normalizedRange,
+                  }
+                : undefined,
+              description: field.description || '',
+              precision: field.precision,
+              scale: field.scale,
+              metadata: {
+                isSystemField:
+                  field.name.startsWith('OBJECTID') || field.name === 'SHAPE',
+                isSearchable: field.type === 'esriFieldTypeString',
+                isIndexed: field.name === 'OBJECTID' || field.name === 'SHAPE',
+                lastUpdate: new Date().toISOString(),
+              },
+            };
+          }),
         };
       } catch (error) {
         return handleArcGISError(error);

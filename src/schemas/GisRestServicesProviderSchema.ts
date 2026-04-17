@@ -6,6 +6,8 @@ import {
   makeObjectSchema,
   makeStringSchema,
 } from '../helpers';
+import type { ArcGisServiceInfo } from '../types';
+import { errorMessage } from '../types';
 
 // Schema for contact information
 const ContactSchema = makeObjectSchema({
@@ -169,7 +171,7 @@ export const GisRestServicesProviderTable = {
       'Syncs the list of GIS service providers with their latest information',
     parameters: [],
     execute: async function (
-      [],
+      _params: coda.ParamValues<coda.ParamDefs>,
       context: coda.SyncExecutionContext
     ): Promise<coda.GenericSyncFormulaResult> {
       const providers = [
@@ -199,13 +201,21 @@ export const GisRestServicesProviderTable = {
         providers.map(async (provider) => {
           try {
             // Get service information
-            const response = await context.fetcher.fetch({
+            const response = await context.fetcher.fetch<
+              ArcGisServiceInfo & {
+                supportsQuery?: boolean;
+                supportsGeocoding?: boolean;
+                supportsEditing?: boolean;
+                supportedFormats?: string[];
+                services?: unknown[];
+              }
+            >({
               method: 'GET',
               url: coda.withQueryParams(provider.url, { f: 'json' }),
               cacheTtlSecs: 3600,
             });
 
-            const serviceInfo: any = response.body;
+            const serviceInfo = response.body ?? {};
 
             return {
               ...provider,
@@ -222,27 +232,13 @@ export const GisRestServicesProviderTable = {
               totalLayers: serviceInfo.layers?.length || 0,
             };
           } catch (error: unknown) {
-            console.error(
-              `Error fetching service info for ${provider.name}:`,
-              error
-            );
-            if (error instanceof Error) {
-              return {
-                ...provider,
-                lastSync: new Date().toISOString(),
-                uptime: 0,
-                totalServices: 0,
-                totalLayers: 0,
-                error: `Failed to fetch service info: ${error.message}`,
-              };
-            }
             return {
               ...provider,
               lastSync: new Date().toISOString(),
               uptime: 0,
               totalServices: 0,
               totalLayers: 0,
-              error: 'Failed to fetch service info',
+              error: `Failed to fetch service info: ${errorMessage(error)}`,
             };
           }
         })

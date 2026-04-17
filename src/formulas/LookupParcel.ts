@@ -6,6 +6,64 @@ import {
   handleArcGISError,
   validateArcGISUrl,
 } from '../helpers';
+import type {
+  ArcGisPortalSearchResponse,
+  ArcGisPortalSelfResponse,
+  ArcGisQueryGeometry,
+  ArcGisQueryResponse,
+} from '../types';
+
+interface ParcelAttributes {
+  ParcelID?: string | number;
+  APN?: string;
+  Address?: string;
+  Owner?: string;
+  LandValue?: number;
+  ImprovementValue?: number;
+  TotalValue?: number;
+  LandUse?: string;
+  Zoning?: string;
+  Acres?: number;
+  SaleDate?: string | number;
+  SalePrice?: number;
+  TaxYear?: number;
+  TaxAmount?: number;
+  YearBuilt?: number;
+  SquareFeet?: number;
+  Bedrooms?: number;
+  Bathrooms?: number;
+  Stories?: number;
+  Condition?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Narrow an ArcGIS geometry `coordinates` value (which may be any of several
+ * shapes depending on geometry type) to the polygon ring-of-rings shape
+ * expected by the LookupParcel schema. Invalid shapes collapse to [].
+ */
+function toPolygonCoordinates(value: unknown): number[][][] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  const rings: number[][][] = [];
+  for (const ring of value) {
+    if (!Array.isArray(ring)) {
+      continue;
+    }
+    const ringPoints: number[][] = [];
+    for (const point of ring) {
+      if (
+        Array.isArray(point) &&
+        point.every((coord) => typeof coord === 'number')
+      ) {
+        ringPoints.push(point as number[]);
+      }
+    }
+    rings.push(ringPoints);
+  }
+  return rings;
+}
 
 // Helper function to get available providers
 async function getProviders(
@@ -13,40 +71,41 @@ async function getProviders(
   search?: string
 ): Promise<Array<{ name: string; url: string }>> {
   try {
-    const response: any = await context.fetcher.fetch({
+    const response = await context.fetcher.fetch<ArcGisPortalSelfResponse>({
       method: 'GET',
       url: 'https://www.arcgis.com/sharing/rest/portals/self',
       cacheTtlSecs: 300,
     });
 
-    const orgId = response.body.id;
+    const orgId = response.body?.id ?? '';
 
-    const providersResponse: any = await context.fetcher.fetch({
-      method: 'GET',
-      url: coda.withQueryParams(`https://www.arcgis.com/sharing/rest/search`, {
-        q: `orgid:${orgId} AND (type:(\"Feature Service\" OR \"Map Service\"))`,
-        f: 'json',
-        num: 100,
-      }),
-      cacheTtlSecs: 300,
-    });
+    const providersResponse =
+      await context.fetcher.fetch<ArcGisPortalSearchResponse>({
+        method: 'GET',
+        url: coda.withQueryParams(
+          `https://www.arcgis.com/sharing/rest/search`,
+          {
+            q: `orgid:${orgId} AND (type:("Feature Service" OR "Map Service"))`,
+            f: 'json',
+            num: 100,
+          }
+        ),
+        cacheTtlSecs: 300,
+      });
 
-    const providers = (providersResponse.body.results || []).map(
-      (item: any) => ({
-        name: item.title,
-        url: item.url,
-      })
-    );
+    const providers = (providersResponse.body?.results ?? []).map((item) => ({
+      name: item.title,
+      url: item.url,
+    }));
 
     if (search) {
-      return providers.filter((provider: { name: string }) =>
+      return providers.filter((provider) =>
         provider.name.toLowerCase().includes(search.toLowerCase())
       );
     }
 
     return providers;
-  } catch (error) {
-    console.error('Error fetching providers:', error);
+  } catch {
     return [];
   }
 }
@@ -278,56 +337,60 @@ export const LookupParcel = {
         f: 'json',
       });
 
-      const response = await context.fetcher.fetch({
+      const response = await context.fetcher.fetch<
+        ArcGisQueryResponse<ParcelAttributes>
+      >({
         method: 'GET',
         url: coda.withQueryParams(`${validatedUrl}/query`, queryParams),
       });
 
-      if (!response.body.features || response.body.features.length === 0) {
+      const features = response.body?.features ?? [];
+      if (features.length === 0) {
         throw new coda.UserVisibleError(
           `No parcel found for ${searchType}: ${query}`
         );
       }
 
-      const parcel: any = response.body.features[0].attributes;
-      const geometry: any = includeGeometry
-        ? response.body.features[0].geometry
-        : null;
+      const parcel: ParcelAttributes = features[0].attributes;
+      const geometry: ArcGisQueryGeometry | undefined = includeGeometry
+        ? features[0].geometry
+        : undefined;
 
       // Format the response according to ParcelSchema
-      return {
-        parcelId: parcel.ParcelID || '',
-        apn: parcel.APN || '',
-        address: parcel.Address || '',
-        owner: parcel.Owner || '',
-        landValue: parcel.LandValue || 0,
-        improvementValue: parcel.ImprovementValue || 0,
-        totalValue: parcel.TotalValue || 0,
-        landUse: parcel.LandUse || '',
-        zoning: parcel.Zoning || '',
-        acres: parcel.Acres || 0,
-        lastSaleDate: parcel.SaleDate || '',
-        lastSalePrice: parcel.SalePrice || 0,
+      const result: coda.SchemaType<typeof LookupParcelSchema> = {
+        parcelId: String(parcel.ParcelID ?? ''),
+        apn: parcel.APN ?? '',
+        address: parcel.Address ?? '',
+        owner: parcel.Owner ?? '',
+        landValue: parcel.LandValue ?? 0,
+        improvementValue: parcel.ImprovementValue ?? 0,
+        totalValue: parcel.TotalValue ?? 0,
+        landUse: parcel.LandUse ?? '',
+        zoning: parcel.Zoning ?? '',
+        acres: parcel.Acres ?? 0,
+        lastSaleDate: parcel.SaleDate ? String(parcel.SaleDate) : '',
+        lastSalePrice: parcel.SalePrice ?? 0,
         taxInfo: {
-          year: parcel.TaxYear || 0,
-          amount: parcel.TaxAmount || 0,
+          year: parcel.TaxYear ?? 0,
+          amount: parcel.TaxAmount ?? 0,
         },
         buildingInfo: {
-          yearBuilt: parcel.YearBuilt || 0,
-          squareFeet: parcel.SquareFeet || 0,
-          bedrooms: parcel.Bedrooms || 0,
-          bathrooms: parcel.Bathrooms || 0,
-          stories: parcel.Stories || 0,
-          condition: parcel.Condition || '',
+          yearBuilt: parcel.YearBuilt ?? 0,
+          squareFeet: parcel.SquareFeet ?? 0,
+          bedrooms: parcel.Bedrooms ?? 0,
+          bathrooms: parcel.Bathrooms ?? 0,
+          stories: parcel.Stories ?? 0,
+          condition: parcel.Condition ?? '',
           improvements: [],
         },
         geometry: geometry
           ? {
-              type: geometry.type || 'Polygon',
-              coordinates: geometry.coordinates || [],
+              type: geometry.type ?? 'Polygon',
+              coordinates: toPolygonCoordinates(geometry.coordinates),
             }
-          : null,
-      } as coda.SchemaType<typeof LookupParcelSchema>;
+          : undefined,
+      };
+      return result;
     } catch (error) {
       return handleArcGISError(error);
     }

@@ -1,50 +1,51 @@
 import * as coda from '@codahq/packs-sdk';
+import { GetToken, RefreshToken, ValidateToken } from './auth/authentication';
+import { LookupParcel } from './formulas/LookupParcel';
+import {
+  LookupParcelByAPN,
+  LookupParcelByAddress,
+  LookupParcelByOwner,
+} from './formulas/Lookups';
+import {
+  GetServiceMetadata,
+  InspectService,
+  ListLayers,
+  QueryFeatures,
+  ServiceInfo,
+  ValidateServiceUrl,
+} from './formulas/Utilities';
 import { GisFeatureLayerFeatures } from './syncTables/GisFeatureLayerFeatures';
 import { GisFeatureLayerFields } from './syncTables/GisFeatureLayerFields';
 import { GisFeatureLayers } from './syncTables/GisFeatureLayers';
+import { GisRestServicesAggregator } from './syncTables/GisRestServicesAggregator';
+import { GisRestServicesDirectory } from './syncTables/GisRestServicesDirectory';
 
-// Initialize the pack
 export const pack = coda.newPack();
 
-// // Add authentication
-// pack.setUserAuthentication({
-//   type: coda.AuthenticationType.Custom,
-//   instructionsUrl: 'https://your-instructions-url.com',
-//   getConnectionName: async function (
-//     connection: any,
-//     context: coda.ExecutionContext
-//   ) {
-//     return 'Your Connection Name';
-//   },
-//   login: async function (connection, loginRequest, context) {
-//     // Implement your login logic here
-//   },
-// });
+pack.addNetworkDomain('arcgis.com');
+pack.addNetworkDomain('www.arcgis.com');
+pack.addNetworkDomain('services.arcgis.com');
 
-// // Add formulas
-// pack.addFormula(LookupParcelByAPN);
-// pack.addFormula(LookupParcelByAddress);
-// pack.addFormula(LookupParcelByOwner);
-// pack.addFormula(GetToken);
+pack.addFormula(GetToken as any);
+pack.addFormula(RefreshToken as any);
+pack.addFormula(ValidateToken as any);
 
-// // Add sync tables
-// Temporarily omit generic-incompatible directory/aggregator sync tables
-// while upgrading to newer SDK typings.
-pack.addSyncTable(GisFeatureLayers);
-pack.addSyncTable(GisFeatureLayerFields);
-pack.addSyncTable(GisFeatureLayerFeatures);
+pack.addFormula(LookupParcel as any);
+pack.addFormula(LookupParcelByAPN as any);
+pack.addFormula(LookupParcelByAddress as any);
+pack.addFormula(LookupParcelByOwner as any);
 
-// // Add custom cards
-// pack.addCard(ParcelCard);
-// pack.addCard(ParcelTaxHistoryCard);
-// pack.addCard(SalesHistoryCard);
+pack.addFormula(ServiceInfo as any);
+pack.addFormula(ListLayers as any);
+pack.addFormula(QueryFeatures as any);
+pack.addFormula(InspectService as any);
+pack.addFormula(ValidateServiceUrl as any);
+pack.addFormula(GetServiceMetadata as any);
 
-// // Add custom column formats
-// pack.addColumnFormat(
-//   'SalesHistory',
-//   'SalesHistory',
-//   'https://gis\\..*\\.gov/arcgis/rest/services/.*Sales.*'
-// );
+pack.addDynamicSyncTable(GisRestServicesDirectory as any);
+pack.addSyncTable(GisRestServicesAggregator as any);
+pack.addSyncTable(GisFeatureLayers as any);
+pack.addSyncTable(GisFeatureLayerFields as any);
+pack.addSyncTable(GisFeatureLayerFeatures as any);
 
-// Export the pack
 export default pack;

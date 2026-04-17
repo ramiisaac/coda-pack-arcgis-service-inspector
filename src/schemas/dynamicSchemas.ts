@@ -5,6 +5,8 @@ import {
   makeObjectSchema,
   makeStringSchema,
 } from '../helpers';
+import type { ArcGisField, ArcGisServiceInfo } from '../types';
+import { errorMessage } from '../types';
 
 // Cache for schema definitions to avoid redundant fetches
 const schemaCache = new Map<
@@ -32,7 +34,7 @@ async function getCachedSchema(
 }
 
 // Enhanced field type mapping with domain support
-function getFieldSchema(field: any): coda.Schema {
+function getFieldSchema(field: ArcGisField): coda.Schema {
   const baseSchema = {
     description: field.alias || field.name,
   };
@@ -194,13 +196,13 @@ export async function getFeatureLayerSchema(
 ): Promise<coda.Schema> {
   return getCachedSchema(context, url, async () => {
     try {
-      const response: any = await context.fetcher.fetch({
+      const response = await context.fetcher.fetch<ArcGisServiceInfo>({
         method: 'GET',
         url: coda.withQueryParams(url, { f: 'json' }),
         cacheTtlSecs: 3600,
       });
 
-      const data: any = response.body;
+      const data: ArcGisServiceInfo = response.body ?? {};
       const properties: coda.ObjectSchemaProperties = {
         objectId: makeNumberSchema({
           description: 'Object ID',
@@ -211,7 +213,7 @@ export async function getFeatureLayerSchema(
       };
 
       if (data.fields) {
-        data.fields.forEach((field: any) => {
+        data.fields.forEach((field: ArcGisField) => {
           if (!field.name.match(/^(OBJECTID|SHAPE)$/i)) {
             properties[field.name] = getFieldSchema(field);
           }
@@ -256,20 +258,16 @@ export async function getFeatureLayerSchema(
           data.displayField || 'name',
           'type',
           ...(data.fields
-            ?.filter((f: any) => !f.name.match(/^(OBJECTID|SHAPE)$/i))
+            ?.filter((f: ArcGisField) => !f.name.match(/^(OBJECTID|SHAPE)$/i))
             .slice(0, 5)
-            .map((f: any) => f.name) || []),
+            .map((f: ArcGisField) => f.name) || []),
         ],
         description: 'ArcGIS feature layer information',
       });
     } catch (error: unknown) {
-      console.error('Error fetching feature layer schema:', error);
-      if (error instanceof Error) {
-        throw new coda.UserVisibleError(
-          `Failed to fetch feature layer schema: ${error.message}`
-        );
-      }
-      throw new coda.UserVisibleError('Failed to fetch feature layer schema');
+      throw new coda.UserVisibleError(
+        `Failed to fetch feature layer schema: ${errorMessage(error)}`
+      );
     }
   });
 }

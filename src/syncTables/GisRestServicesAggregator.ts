@@ -1,5 +1,10 @@
 import * as coda from '@codahq/packs-sdk';
-import { ServiceInfo } from '../types';
+import type {
+  ArcGisServicesDirectoryEntry,
+  ArcGisServicesDirectoryResponse,
+  ServiceInfo,
+} from '../types';
+import { errorMessage } from '../types';
 
 export const GisRestServicesAggregatorSchema = coda.makeObjectSchema({
   properties: {
@@ -141,19 +146,22 @@ async function getServices(
   context: coda.SyncExecutionContext
 ): Promise<ServiceInfo[]> {
   try {
-    const response: any = await context.fetcher.fetch({
-      method: 'GET',
-      url: coda.withQueryParams(`${baseUrl}/rest/services`, { f: 'json' }),
-    });
+    const response =
+      await context.fetcher.fetch<ArcGisServicesDirectoryResponse>({
+        method: 'GET',
+        url: coda.withQueryParams(`${baseUrl}/rest/services`, { f: 'json' }),
+      });
 
-    return response.body.services || [];
+    const entries: ArcGisServicesDirectoryEntry[] =
+      response.body?.services ?? [];
+    return entries.map((entry) => ({
+      name: entry.name,
+      type: entry.type,
+      url: entry.url ?? `${baseUrl}/rest/services/${entry.name}/${entry.type}`,
+    }));
   } catch (error: unknown) {
-    console.error('Error fetching services:', error);
-    if (error instanceof Error) {
-      throw new coda.UserVisibleError(
-        `Failed to fetch services: ${error.message}`
-      );
-    }
-    throw new coda.UserVisibleError('Failed to fetch services');
+    throw new coda.UserVisibleError(
+      `Failed to fetch services: ${errorMessage(error)}`
+    );
   }
 }

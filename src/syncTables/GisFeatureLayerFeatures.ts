@@ -1,5 +1,19 @@
 import * as coda from '@codahq/packs-sdk';
 import { buildQueryParams, handleArcGISError } from '../helpers';
+import type {
+  ArcGisFeature,
+  ArcGisQueryResponse,
+  ArcGisServiceInfo,
+} from '../types';
+
+interface FeatureAttributes {
+  OBJECTID?: number;
+  GlobalID?: string;
+  Editor?: string;
+  EditDate?: number | string;
+  CreationDate?: number | string;
+  [key: string]: unknown;
+}
 
 // Schema for feature geometry
 const GeometrySchema = coda.makeObjectSchema({
@@ -83,9 +97,9 @@ export const GisFeatureLayerFeatures = {
     name: 'SyncGisFeatureLayerFeatures',
     description: 'Syncs ArcGIS feature layer features',
     parameters: [] as coda.ParamDefs,
-    execute: async function ([], context: coda.SyncExecutionContext) {
+    execute: async function (_params: coda.ParamValues<coda.ParamDefs>, context: coda.SyncExecutionContext) {
       try {
-        const response = await context.fetcher.fetch({
+        const response = await context.fetcher.fetch<ArcGisServiceInfo>({
           method: 'GET',
           url: coda.withQueryParams('https://services.arcgis.com/v1/services', {
             f: 'json',
@@ -94,7 +108,7 @@ export const GisFeatureLayerFeatures = {
         });
 
         const layerInfo = response.body;
-        if (!layerInfo.fields) {
+        if (!layerInfo?.fields) {
           throw new coda.UserVisibleError('Invalid layer: no fields defined.');
         }
 
@@ -107,32 +121,41 @@ export const GisFeatureLayerFeatures = {
           f: 'json',
         });
 
-        const featuresResponse = await context.fetcher.fetch({
+        const featuresResponse = await context.fetcher.fetch<
+          ArcGisQueryResponse<FeatureAttributes>
+        >({
           method: 'GET',
-          url: coda.withQueryParams(`${layerInfo.url}/query`, queryParams),
+          url: coda.withQueryParams(
+            `${layerInfo.url ?? ''}/query`,
+            queryParams
+          ),
         });
 
-        const features = featuresResponse.body.features || [];
+        const features: ArcGisFeature<FeatureAttributes>[] =
+          featuresResponse.body?.features ?? [];
 
         // Return features without attachments
         return {
-          result: features.map((feature: any) => ({
-            objectId: feature.attributes.OBJECTID,
-            globalId: feature.attributes.GlobalID,
-            attributes: feature.attributes,
-            geometry: feature.geometry,
-            attachments: [],
-            metadata: {
-              lastUpdate: new Date().toISOString(),
-              editor: feature.attributes.Editor || '',
-              editDate: feature.attributes.EditDate
-                ? new Date(feature.attributes.EditDate).toISOString()
-                : '',
-              creationDate: feature.attributes.CreationDate
-                ? new Date(feature.attributes.CreationDate).toISOString()
-                : '',
-            },
-          })),
+          result: features.map((feature) => {
+            const attrs = feature.attributes;
+            return {
+              objectId: attrs.OBJECTID ?? 0,
+              globalId: attrs.GlobalID ?? '',
+              attributes: attrs,
+              geometry: feature.geometry,
+              attachments: [],
+              metadata: {
+                lastUpdate: new Date().toISOString(),
+                editor: typeof attrs.Editor === 'string' ? attrs.Editor : '',
+                editDate: attrs.EditDate
+                  ? new Date(attrs.EditDate).toISOString()
+                  : '',
+                creationDate: attrs.CreationDate
+                  ? new Date(attrs.CreationDate).toISOString()
+                  : '',
+              },
+            };
+          }),
         };
       } catch (error) {
         return handleArcGISError(error);

@@ -1,5 +1,6 @@
 import * as coda from '@codahq/packs-sdk';
 import { handleArcGISError } from '../helpers';
+import type { ArcGisLayerSummary, ArcGisServiceInfo } from '../types';
 
 // Schema for the GIS Feature Layers sync table
 const GisFeatureLayersSchema = coda.makeObjectSchema({
@@ -56,9 +57,9 @@ export const GisFeatureLayers = {
     name: 'SyncGisFeatureLayers',
     description: 'Syncs ArcGIS feature layers',
     parameters: [] as coda.ParamDefs,
-    execute: async function ([], context: coda.SyncExecutionContext) {
+    execute: async function (_params: coda.ParamValues<coda.ParamDefs>, context: coda.SyncExecutionContext) {
       try {
-        const response = await context.fetcher.fetch({
+        const response = await context.fetcher.fetch<ArcGisServiceInfo>({
           method: 'GET',
           url: coda.withQueryParams('https://services.arcgis.com/v1/services', {
             f: 'json',
@@ -67,48 +68,51 @@ export const GisFeatureLayers = {
         });
 
         const serviceInfo = response.body;
-        if (!serviceInfo.layers) {
+        if (!serviceInfo?.layers) {
           throw new coda.UserVisibleError('No layers found in this service.');
         }
 
         // Fetch detailed information for each layer
-        const layerPromises = serviceInfo.layers.map(async (layer: any) => {
-          const layerUrl = `${layer.url}`;
-          const layerResponse = await context.fetcher.fetch({
-            method: 'GET',
-            url: coda.withQueryParams(layerUrl, { f: 'json' }),
-            cacheTtlSecs: 300,
-          });
+        const layerPromises = serviceInfo.layers.map(
+          async (layer: ArcGisLayerSummary) => {
+            const layerUrl = `${serviceInfo.url ?? ''}/${layer.id}`;
+            const layerResponse =
+              await context.fetcher.fetch<ArcGisServiceInfo>({
+                method: 'GET',
+                url: coda.withQueryParams(layerUrl, { f: 'json' }),
+                cacheTtlSecs: 300,
+              });
 
-          const layerInfo = layerResponse.body;
-          return {
-            id: layer.id,
-            name: layer.name,
-            type: layer.type,
-            url: layerUrl,
-            geometryType: layerInfo.geometryType || 'Unknown',
-            description: layerInfo.description || '',
-            displayField: layerInfo.displayField || '',
-            typeIdField: layerInfo.typeIdField || '',
-            capabilities: layerInfo.capabilities || '',
-            maxRecordCount: layerInfo.maxRecordCount || 1000,
-            supportedQueryFormats: layerInfo.supportedQueryFormats || '',
-            hasAttachments: layerInfo.hasAttachments || false,
-            hasZ: layerInfo.hasZ || false,
-            hasM: layerInfo.hasM || false,
-            extent: layerInfo.extent || {
-              xmin: 0,
-              ymin: 0,
-              xmax: 0,
-              ymax: 0,
-            },
-            metadata: {
-              lastUpdate: new Date().toISOString(),
-              totalFeatures: layerInfo.totalFeatures || 0,
-              status: layerInfo.status || 0,
-            },
-          };
-        });
+            const layerInfo: ArcGisServiceInfo = layerResponse.body ?? {};
+            return {
+              id: layer.id,
+              name: layer.name,
+              type: layer.type ?? '',
+              url: layerUrl,
+              geometryType: layerInfo.geometryType || 'Unknown',
+              description: layerInfo.description || '',
+              displayField: layerInfo.displayField || '',
+              typeIdField: layerInfo.typeIdField || '',
+              capabilities: layerInfo.capabilities || '',
+              maxRecordCount: layerInfo.maxRecordCount || 1000,
+              supportedQueryFormats: layerInfo.supportedQueryFormats || '',
+              hasAttachments: layerInfo.hasAttachments || false,
+              hasZ: layerInfo.hasZ || false,
+              hasM: layerInfo.hasM || false,
+              extent: layerInfo.extent || {
+                xmin: 0,
+                ymin: 0,
+                xmax: 0,
+                ymax: 0,
+              },
+              metadata: {
+                lastUpdate: new Date().toISOString(),
+                totalFeatures: layerInfo.totalFeatures || 0,
+                status: layerInfo.status || 0,
+              },
+            };
+          }
+        );
 
         const layers = await Promise.all(layerPromises);
         return {

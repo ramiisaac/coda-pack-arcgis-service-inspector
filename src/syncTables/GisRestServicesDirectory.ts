@@ -1,7 +1,13 @@
 // {root}/src/syncTables/GisRestServicesDirectory.ts
 
 import * as coda from '@codahq/packs-sdk';
-import { ServiceInfo } from '../types';
+import type {
+  ArcGisPortalSelfResponse,
+  ArcGisServicesDirectoryEntry,
+  ArcGisServicesDirectoryResponse,
+  ServiceInfo,
+} from '../types';
+import { errorMessage } from '../types';
 
 export const GisRestServicesDirectorySchema = coda.makeObjectSchema({
   properties: {
@@ -65,16 +71,23 @@ export const GisRestServicesDirectory = {
     },
   },
   listDynamicUrls: async function (context: coda.ExecutionContext) {
-    const response = await context.fetcher.fetch({
+    const response = await context.fetcher.fetch<ArcGisPortalSelfResponse>({
       method: 'GET',
       url: 'https://www.arcgis.com/sharing/rest/portals/self',
       cacheTtlSecs: 300,
     });
 
-    return response.body.services.map((service: ServiceInfo) => ({
-      name: service.name,
-      value: service.url,
-    }));
+    const services: ArcGisServicesDirectoryEntry[] =
+      response.body?.services ?? [];
+    return services
+      .filter(
+        (service): service is ArcGisServicesDirectoryEntry & { url: string } =>
+          typeof service.url === 'string' && service.url.length > 0
+      )
+      .map((service) => ({
+        name: service.name,
+        value: service.url,
+      }));
   },
   getName: coda.makeMetadataFormula(async function () {
     return 'ArcGIS Services';
@@ -94,19 +107,22 @@ async function getServices(
   context: coda.SyncExecutionContext
 ): Promise<ServiceInfo[]> {
   try {
-    const response: any = await context.fetcher.fetch({
-      method: 'GET',
-      url: coda.withQueryParams(`${baseUrl}/rest/services`, { f: 'json' }),
-    });
+    const response =
+      await context.fetcher.fetch<ArcGisServicesDirectoryResponse>({
+        method: 'GET',
+        url: coda.withQueryParams(`${baseUrl}/rest/services`, { f: 'json' }),
+      });
 
-    return response.body.services || [];
+    const entries: ArcGisServicesDirectoryEntry[] =
+      response.body?.services ?? [];
+    return entries.map((entry) => ({
+      name: entry.name,
+      type: entry.type,
+      url: entry.url ?? `${baseUrl}/rest/services/${entry.name}/${entry.type}`,
+    }));
   } catch (error: unknown) {
-    console.error('Error fetching services:', error);
-    if (error instanceof Error) {
-      throw new coda.UserVisibleError(
-        `Failed to fetch services: ${error.message}`
-      );
-    }
-    throw new coda.UserVisibleError('Failed to fetch services');
+    throw new coda.UserVisibleError(
+      `Failed to fetch services: ${errorMessage(error)}`
+    );
   }
 }

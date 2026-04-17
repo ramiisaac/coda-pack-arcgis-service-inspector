@@ -103,7 +103,7 @@ export const ValidateToken = {
         ),
       });
       return !response.body.error;
-    } catch (error) {
+    } catch (_error) {
       return false;
     }
   },

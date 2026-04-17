@@ -1,8 +1,15 @@
 import * as coda from '@codahq/packs-sdk';
-import { pack } from '../pack';
+import type {
+  ArcGisField,
+  ArcGisFeature,
+  ArcGisLayerSummary,
+  ArcGisQueryGeometry,
+  ArcGisQueryResponse,
+  ArcGisServiceInfo,
+} from '../types';
+import { errorMessage } from '../types';
 
-// Utility formula to get detailed information about a service
-pack.addFormula({
+export const ServiceInfo = {
   name: 'ServiceInfo',
   description: 'Gets comprehensive information about an ArcGIS REST service',
   parameters: [
@@ -41,12 +48,12 @@ pack.addFormula({
   },
   execute: async function ([url]: [string], context: coda.ExecutionContext) {
     try {
-      const response: any = await context.fetcher.fetch({
+      const response = await context.fetcher.fetch<ArcGisServiceInfo>({
         method: 'GET',
         url: coda.withQueryParams(url, { f: 'json' }),
       });
 
-      const serviceInfo = response.body;
+      const serviceInfo: ArcGisServiceInfo = response.body ?? {};
 
       return {
         name: serviceInfo.name || 'Unnamed Service',
@@ -71,19 +78,14 @@ pack.addFormula({
         lastModified: serviceInfo.lastModified || new Date().toISOString(),
       };
     } catch (error: unknown) {
-      console.error(error);
-      if (error instanceof Error) {
-        throw new coda.UserVisibleError(
-          `Error fetching service info: ${error.message}`
-        );
-      }
-      throw new coda.UserVisibleError('Error fetching service info');
+      throw new coda.UserVisibleError(
+        `Error fetching service info: ${errorMessage(error)}`
+      );
     }
   },
-});
+};
 
-// Utility formula to list layers in a service with detailed information
-pack.addFormula({
+export const ListLayers = {
   name: 'ListLayers',
   description:
     'Lists layers in an ArcGIS REST service with comprehensive details',
@@ -121,12 +123,12 @@ pack.addFormula({
   },
   execute: async function ([url]: [string], context: coda.ExecutionContext) {
     try {
-      const response: any = await context.fetcher.fetch({
+      const response = await context.fetcher.fetch<ArcGisServiceInfo>({
         method: 'GET',
         url: coda.withQueryParams(url, { f: 'json' }),
       });
 
-      const serviceInfo = response.body;
+      const serviceInfo: ArcGisServiceInfo = response.body ?? {};
 
       if (!serviceInfo.layers) {
         throw new coda.UserVisibleError(
@@ -134,62 +136,36 @@ pack.addFormula({
         );
       }
 
-      return serviceInfo.layers.map(
-        (layer: {
-          id: number;
-          name: string;
-          type: string;
-          geometryType: string;
-          description?: string;
-          copyrightText?: string;
-          defaultVisibility?: boolean;
-          minScale?: number;
-          maxScale?: number;
-          canModifyLayer?: boolean;
-          canScaleSymbols?: boolean;
-          hasAttachments?: boolean;
-          hasLabels?: boolean;
-          capabilities?: string;
-          maxRecordCount?: number;
-        }) => ({
-          id: layer.id,
-          name: layer.name,
-          url: `${url}/${layer.id}`,
-          type: layer.type || 'Feature Layer',
-          geometryType: layer.geometryType || 'Unknown',
-          description: layer.description || 'No description available',
-          copyrightText: layer.copyrightText || '',
-          defaultVisibility: layer.defaultVisibility !== false,
-          minScale: layer.minScale || 0,
-          maxScale: layer.maxScale || 0,
-          canModifyLayer: layer.canModifyLayer || false,
-          canScaleSymbols: layer.canScaleSymbols || false,
-          hasAttachments: layer.hasAttachments || false,
-          hasLabels: layer.hasLabels || false,
-          capabilities: layer.capabilities || 'Query',
-          maxRecordCount: layer.maxRecordCount || 1000,
-        })
-      );
+      return serviceInfo.layers.map((layer: ArcGisLayerSummary) => ({
+        id: layer.id,
+        name: layer.name,
+        url: `${url}/${layer.id}`,
+        type: layer.type || 'Feature Layer',
+        geometryType: layer.geometryType || 'Unknown',
+        description: layer.description || 'No description available',
+        copyrightText: layer.copyrightText || '',
+        defaultVisibility: layer.defaultVisibility !== false,
+        minScale: layer.minScale || 0,
+        maxScale: layer.maxScale || 0,
+        canModifyLayer: layer.canModifyLayer || false,
+        canScaleSymbols: layer.canScaleSymbols || false,
+        hasAttachments: layer.hasAttachments || false,
+        hasLabels: layer.hasLabels || false,
+        capabilities: layer.capabilities || 'Query',
+        maxRecordCount: layer.maxRecordCount || 1000,
+      }));
     } catch (error: unknown) {
-      console.error(error);
-      if (error instanceof Error) {
-        throw new coda.UserVisibleError(
-          `Error listing layers: ${error.message}`
-        );
-      }
-      throw new coda.UserVisibleError('Error listing layers');
+      throw new coda.UserVisibleError(
+        `Error listing layers: ${errorMessage(error)}`
+      );
     }
   },
-});
+};
 
-// Utility formula to query features from a layer with advanced options
-pack.addFormula({
+export const QueryFeatures = {
   name: 'QueryFeatures',
   description:
-    'Queries features from an ArcGIS REST feature layer with advanced options. ' +
-    'The returned features will be an array of objects, where each object represents a feature. ' +
-    'The properties of each feature object will depend on the schema of the feature layer. ' +
-    'Use the InspectService formula to get the schema of a specific layer.',
+    'Queries features from an ArcGIS REST feature layer with advanced options. The returned features depend on the layer schema.',
   parameters: [
     coda.makeParameter({
       type: coda.ParameterType.String,
@@ -239,7 +215,7 @@ pack.addFormula({
   resultType: coda.ValueType.Array,
   items: {
     type: coda.ValueType.Object,
-    properties: {}, // Generic object schema, actual properties determined by the layer
+    properties: {},
   },
   execute: async function (
     [
@@ -264,49 +240,37 @@ pack.addFormula({
         resultRecordCount: resultRecordCount || 1000,
         returnZ: false,
         returnM: false,
-        outSR: 4326, // WGS84
+        outSR: 4326,
       });
 
-      const response: any = await context.fetcher.fetch({
+      const response = await context.fetcher.fetch<ArcGisQueryResponse>({
         method: 'GET',
         url: queryUrl,
       });
 
-      const features = response.body.features;
+      const features = response.body?.features;
 
       if (!features) {
         throw new coda.UserVisibleError('No features found for this query.');
       }
 
-      return features.map(
-        (feature: {
-          attributes: Record<string, any>;
-          geometry?: {
-            type: string;
-            coordinates: number[][];
-          };
-        }) => {
-          const result = { ...feature.attributes };
-          if (returnGeometry && feature.geometry) {
-            result.geometry = feature.geometry;
-          }
-          return result;
+      return features.map((feature: ArcGisFeature) => {
+        const result: Record<string, unknown> = { ...feature.attributes };
+        if (returnGeometry && feature.geometry) {
+          const geometry: ArcGisQueryGeometry = feature.geometry;
+          result.geometry = geometry;
         }
-      );
+        return result;
+      });
     } catch (error: unknown) {
-      console.error(error);
-      if (error instanceof Error) {
-        throw new coda.UserVisibleError(
-          `Error querying features: ${error.message}`
-        );
-      }
-      throw new coda.UserVisibleError('Error querying features');
+      throw new coda.UserVisibleError(
+        `Error querying features: ${errorMessage(error)}`
+      );
     }
   },
-});
+};
 
-// Utility formula to inspect a service and get its schema
-pack.addFormula({
+export const InspectService = {
   name: 'InspectService',
   description:
     'Inspects an ArcGIS REST service or layer and returns detailed schema information',
@@ -342,39 +306,28 @@ pack.addFormula({
   }),
   execute: async function ([url]: [string], context: coda.ExecutionContext) {
     try {
-      const response: any = await context.fetcher.fetch({
+      const response = await context.fetcher.fetch<ArcGisServiceInfo>({
         method: 'GET',
         url: coda.withQueryParams(url, { f: 'json' }),
       });
 
-      const serviceInfo = response.body;
+      const serviceInfo: ArcGisServiceInfo = response.body ?? {};
 
-      // Check if this is a feature layer
       if (serviceInfo.type === 'Feature Layer') {
         return {
           type: 'Feature Layer',
           name: serviceInfo.name,
           description: serviceInfo.description || '',
           geometryType: serviceInfo.geometryType,
-          fields: serviceInfo.fields.map(
-            (field: {
-              name: string;
-              type: string;
-              alias: string;
-              length?: number;
-              nullable?: boolean;
-              editable?: boolean;
-              domain?: any;
-            }) => ({
-              name: field.name,
-              type: field.type,
-              alias: field.alias,
-              length: field.length,
-              nullable: field.nullable,
-              editable: field.editable,
-              domain: field.domain,
-            })
-          ),
+          fields: (serviceInfo.fields ?? []).map((field: ArcGisField) => ({
+            name: field.name,
+            type: field.type,
+            alias: field.alias,
+            length: field.length,
+            nullable: field.nullable,
+            editable: field.editable,
+            domain: field.domain,
+          })),
           capabilities: serviceInfo.capabilities,
           maxRecordCount: serviceInfo.maxRecordCount,
           relationships: serviceInfo.relationships || [],
@@ -382,42 +335,29 @@ pack.addFormula({
         };
       }
 
-      // For other service types
       return {
         type: serviceInfo.type || 'Unknown',
         name: serviceInfo.name,
         description:
           serviceInfo.description || serviceInfo.serviceDescription || '',
-        layers: (serviceInfo.layers || []).map(
-          (layer: {
-            id: number;
-            name: string;
-            type: string;
-            geometryType: string;
-          }) => ({
-            id: layer.id,
-            name: layer.name,
-            type: layer.type,
-            geometryType: layer.geometryType,
-          })
-        ),
+        layers: (serviceInfo.layers || []).map((layer: ArcGisLayerSummary) => ({
+          id: layer.id,
+          name: layer.name,
+          type: layer.type,
+          geometryType: layer.geometryType,
+        })),
         capabilities: serviceInfo.capabilities || '',
         maxRecordCount: serviceInfo.maxRecordCount || 1000,
       };
     } catch (error: unknown) {
-      console.error(error);
-      if (error instanceof Error) {
-        throw new coda.UserVisibleError(
-          `Error inspecting service: ${error.message}`
-        );
-      }
-      throw new coda.UserVisibleError('Error inspecting service');
+      throw new coda.UserVisibleError(
+        `Error inspecting service: ${errorMessage(error)}`
+      );
     }
   },
-});
+};
 
-// Utility formula to validate a service URL
-pack.addFormula({
+export const ValidateServiceUrl = {
   name: 'ValidateServiceUrl',
   description:
     'Validates an ArcGIS REST service URL and returns service information if valid',
@@ -440,12 +380,12 @@ pack.addFormula({
   },
   execute: async function ([url]: [string], context: coda.ExecutionContext) {
     try {
-      const response: any = await context.fetcher.fetch({
+      const response = await context.fetcher.fetch<ArcGisServiceInfo>({
         method: 'GET',
         url: coda.withQueryParams(url, { f: 'json' }),
       });
 
-      const serviceInfo: any = response.body;
+      const serviceInfo: ArcGisServiceInfo = response.body ?? {};
 
       if (serviceInfo.error) {
         return {
@@ -463,26 +403,17 @@ pack.addFormula({
         version: serviceInfo.currentVersion || 0,
       };
     } catch (error: unknown) {
-      if (error instanceof Error) {
-        return {
-          isValid: false,
-          message: `Error validating URL: ${error.message}`,
-          serviceType: 'Unknown',
-          version: 0,
-        };
-      }
       return {
         isValid: false,
-        message: 'Error validating URL',
+        message: `Error validating URL: ${errorMessage(error)}`,
         serviceType: 'Unknown',
         version: 0,
       };
     }
   },
-});
+};
 
-// Utility formula to get metadata about a service
-pack.addFormula({
+export const GetServiceMetadata = {
   name: 'GetServiceMetadata',
   description: 'Retrieves detailed metadata about an ArcGIS REST service',
   parameters: [
@@ -534,12 +465,13 @@ pack.addFormula({
   },
   execute: async function ([url]: [string], context: coda.ExecutionContext) {
     try {
-      const response: any = await context.fetcher.fetch({
+      const response = await context.fetcher.fetch<ArcGisServiceInfo>({
         method: 'GET',
         url: coda.withQueryParams(url, { f: 'json' }),
       });
 
-      const serviceInfo: any = response.body;
+      const serviceInfo: ArcGisServiceInfo = response.body ?? {};
+      const docInfo = serviceInfo.documentInfo ?? {};
 
       return {
         name: serviceInfo.name || 'Unnamed Service',
@@ -560,23 +492,19 @@ pack.addFormula({
           xmax: 180,
           ymax: 90,
         },
-        documentInfo: serviceInfo.documentInfo || {
-          title: '',
-          author: '',
-          comments: '',
-          subject: '',
-          category: '',
-          keywords: '',
+        documentInfo: {
+          title: docInfo.Title ?? docInfo.title ?? '',
+          author: docInfo.Author ?? docInfo.author ?? '',
+          comments: docInfo.Comments ?? docInfo.comments ?? '',
+          subject: docInfo.Subject ?? docInfo.subject ?? '',
+          category: docInfo.Category ?? docInfo.category ?? '',
+          keywords: docInfo.Keywords ?? docInfo.keywords ?? '',
         },
       };
     } catch (error: unknown) {
-      console.error(error);
-      if (error instanceof Error) {
-        throw new coda.UserVisibleError(
-          `Error fetching service metadata: ${error.message}`
-        );
-      }
-      throw new coda.UserVisibleError('Error fetching service metadata');
+      throw new coda.UserVisibleError(
+        `Error fetching service metadata: ${errorMessage(error)}`
+      );
     }
   },
-});
+};

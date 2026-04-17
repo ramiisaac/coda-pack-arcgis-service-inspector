@@ -1,4 +1,5 @@
 import * as coda from '@codahq/packs-sdk';
+import { errorMessage } from './types';
 
 export function makeArraySchema(
   items: coda.Schema,
@@ -40,14 +41,14 @@ export function makeBooleanSchema(
 }
 
 export function makeObjectSchema(
-  options: Partial<coda.ObjectSchema<any, any>> & {
-    properties: coda.ObjectSchemaProperties<any>;
+  options: Partial<coda.ObjectSchemaDefinition<string, string>> & {
+    properties: coda.ObjectSchemaProperties;
   }
-): coda.ObjectSchema<any, any> {
+): coda.GenericObjectSchema {
   return {
     type: coda.ValueType.Object,
     ...options,
-  };
+  } as coda.GenericObjectSchema;
 }
 
 // Helper function to format dates consistently
@@ -56,20 +57,45 @@ export function formatDate(date: Date | string | number): string {
   return d.toISOString();
 }
 
+/**
+ * Structure of the error body returned by ArcGIS REST endpoints when they
+ * propagate a server-side error through the fetcher as a thrown object.
+ */
+interface ArcGisFetcherError {
+  response?: {
+    body?: {
+      error?: {
+        code: number;
+        message: string;
+        details?: string[];
+      };
+    };
+  };
+  message?: string;
+}
+
+function asFetcherError(error: unknown): ArcGisFetcherError | null {
+  if (typeof error !== 'object' || error === null) {
+    return null;
+  }
+  return error as ArcGisFetcherError;
+}
+
 // Helper function to handle ArcGIS errors
-export function handleArcGISError(error: any): never {
-  if (error.response?.body?.error) {
-    const arcgisError = error.response.body.error;
+export function handleArcGISError(error: unknown): never {
+  const fetcherError = asFetcherError(error);
+  const arcgisError = fetcherError?.response?.body?.error;
+  if (arcgisError) {
     throw new coda.UserVisibleError(
       `ArcGIS Error ${arcgisError.code}: ${arcgisError.message}`
     );
   }
-  throw new coda.UserVisibleError(`Error: ${error.message}`);
+  throw new coda.UserVisibleError(`Error: ${errorMessage(error)}`);
 }
 
 // Helper function to build ArcGIS query parameters
 export function buildQueryParams(
-  params: Record<string, any>
+  params: Record<string, unknown>
 ): Record<string, string> {
   const queryParams: Record<string, string> = {
     f: 'json',
@@ -98,19 +124,19 @@ export function validateArcGISUrl(url: string): string {
       throw new coda.UserVisibleError('URL must be from arcgis.com domain');
     }
     return url;
-  } catch (error) {
+  } catch {
     throw new coda.UserVisibleError('Invalid URL format');
   }
 }
 
 // Helper function to handle pagination
-export async function fetchAllPages(
+export async function fetchAllPages<T = unknown>(
   context: coda.ExecutionContext,
   url: string,
-  params: Record<string, any> = {},
+  params: Record<string, unknown> = {},
   maxResults: number = 1000
-): Promise<any[]> {
-  const results: any[] = [];
+): Promise<T[]> {
+  const results: T[] = [];
   let resultOffset = 0;
   const resultRecordCount = Math.min(100, maxResults);
 
@@ -126,7 +152,7 @@ export async function fetchAllPages(
       url: coda.withQueryParams(url, queryParams),
     });
 
-    const features = response.body.features || [];
+    const features: T[] = (response.body?.features as T[]) || [];
     results.push(...features);
 
     if (features.length < resultRecordCount || results.length >= maxResults) {

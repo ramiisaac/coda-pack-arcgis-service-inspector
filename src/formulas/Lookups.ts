@@ -1,5 +1,25 @@
 import * as coda from '@codahq/packs-sdk';
 import { buildQueryParams, getFieldNames, validateArcGISUrl } from '../helpers';
+import type {
+  ArcGisPortalSearchResponse,
+  ArcGisPortalSelfResponse,
+  ArcGisQueryResponse,
+} from '../types';
+import { errorMessage } from '../types';
+
+interface ParcelLookupAttributes {
+  ParcelID?: string | number;
+  APN?: string;
+  Address?: string;
+  Owner?: string;
+  LandValue?: number;
+  ImprovementValue?: number;
+  TotalValue?: number;
+  LandUse?: string;
+  Zoning?: string;
+  Acres?: number;
+  [key: string]: unknown;
+}
 
 // Define schemas
 const LookupParcelByAPNSchema: coda.Schema = coda.makeObjectSchema({
@@ -37,19 +57,20 @@ const LookupParcelByOwnerSchema = coda.makeObjectSchema({
 
 // Helper functions
 
-// Helper function to look up a parcel by a specific field with enhanced error handling and caching
+/**
+ * Look up a parcel by a specific attribute field. Throws UserVisibleError when
+ * no match is found or the fetch fails.
+ */
 async function lookupParcelByField(
   context: coda.ExecutionContext,
   provider: string,
   fieldName: string,
   fieldValue: string,
   outFields: string[] = ['ParcelID']
-): Promise<Record<string, any>> {
+): Promise<ParcelLookupAttributes> {
   try {
-    // Validate the provider URL
     const validatedUrl = validateArcGISUrl(provider);
 
-    // Build the query parameters
     const queryParams = buildQueryParams({
       where: `${fieldName} = '${fieldValue}'`,
       outFields: outFields.join(','),
@@ -57,32 +78,29 @@ async function lookupParcelByField(
       resultRecordCount: 1,
     });
 
-    // Fetch the data with caching enabled
-    const response: any = await context.fetcher.fetch({
+    const response = await context.fetcher.fetch<
+      ArcGisQueryResponse<ParcelLookupAttributes>
+    >({
       method: 'GET',
       url: coda.withQueryParams(`${validatedUrl}/query`, queryParams),
-      cacheTtlSecs: 300, // Cache for 5 minutes
+      cacheTtlSecs: 300,
     });
 
-    // Check if any features were found
-    if (!response.body.features || response.body.features.length === 0) {
+    const features = response.body?.features ?? [];
+    if (features.length === 0) {
       throw new coda.UserVisibleError(
         `No parcel found with ${fieldName} = '${fieldValue}'`
       );
     }
 
-    // Return all requested fields
-    return response.body.features[0].attributes;
+    return features[0].attributes;
   } catch (error: unknown) {
     if (error instanceof coda.UserVisibleError) {
       throw error;
     }
-    if (error instanceof Error) {
-      throw new coda.UserVisibleError(
-        `Error looking up parcel: ${error.message}`
-      );
-    }
-    throw new coda.UserVisibleError('Error looking up parcel');
+    throw new coda.UserVisibleError(
+      `Error looking up parcel: ${errorMessage(error)}`
+    );
   }
 }
 
@@ -92,40 +110,41 @@ async function getProviders(
   search?: string
 ): Promise<Array<{ name: string; url: string }>> {
   try {
-    const response: any = await context.fetcher.fetch({
+    const response = await context.fetcher.fetch<ArcGisPortalSelfResponse>({
       method: 'GET',
       url: 'https://www.arcgis.com/sharing/rest/portals/self',
       cacheTtlSecs: 300,
     });
 
-    const orgId = response.body.id;
+    const orgId = response.body?.id ?? '';
 
-    const providersResponse: any = await context.fetcher.fetch({
-      method: 'GET',
-      url: coda.withQueryParams(`https://www.arcgis.com/sharing/rest/search`, {
-        q: `orgid:${orgId} AND (type:(\"Feature Service\" OR \"Map Service\"))`,
-        f: 'json',
-        num: 100,
-      }),
-      cacheTtlSecs: 300,
-    });
+    const providersResponse =
+      await context.fetcher.fetch<ArcGisPortalSearchResponse>({
+        method: 'GET',
+        url: coda.withQueryParams(
+          `https://www.arcgis.com/sharing/rest/search`,
+          {
+            q: `orgid:${orgId} AND (type:("Feature Service" OR "Map Service"))`,
+            f: 'json',
+            num: 100,
+          }
+        ),
+        cacheTtlSecs: 300,
+      });
 
-    const providers = (providersResponse.body.results || []).map(
-      (item: { title: string; url: string }) => ({
-        name: item.title,
-        url: item.url,
-      })
-    );
+    const providers = (providersResponse.body?.results ?? []).map((item) => ({
+      name: item.title,
+      url: item.url,
+    }));
 
     if (search) {
-      return providers.filter((provider: { name: string }) =>
+      return providers.filter((provider) =>
         provider.name.toLowerCase().includes(search.toLowerCase())
       );
     }
 
     return providers;
-  } catch (error: unknown) {
-    console.error('Error fetching providers:', error);
+  } catch {
     return [];
   }
 }
@@ -140,7 +159,7 @@ async function providerAutocomplete(
 }
 
 async function fieldsAutocompleteAPN(
-  context: coda.ExecutionContext,
+  _context: coda.ExecutionContext,
   search: string
 ) {
   return getFieldNames(LookupParcelByAPNSchema)
@@ -153,7 +172,7 @@ async function fieldsAutocompleteAPN(
 }
 
 async function fieldsAutocompleteAddress(
-  context: coda.ExecutionContext,
+  _context: coda.ExecutionContext,
   search: string
 ) {
   return getFieldNames(LookupParcelByAddressSchema)
@@ -166,7 +185,7 @@ async function fieldsAutocompleteAddress(
 }
 
 async function fieldsAutocompleteOwner(
-  context: coda.ExecutionContext,
+  _context: coda.ExecutionContext,
   search: string
 ) {
   return getFieldNames(LookupParcelByOwnerSchema)
@@ -180,7 +199,7 @@ async function fieldsAutocompleteOwner(
 
 // Formula Definitions
 
-export const LookupParcelByAPN = coda.makeFormula({
+export const LookupParcelByAPN = {
   name: 'LookupParcelByAPN',
   description: 'Looks up a parcel by its APN',
   parameters: [
@@ -208,7 +227,7 @@ export const LookupParcelByAPN = coda.makeFormula({
   execute: async function (
     [apn, provider, fields]: [string, string, string[] | undefined],
     context: coda.ExecutionContext
-  ): Promise<Record<string, any>> {
+  ): Promise<ParcelLookupAttributes> {
     try {
       const validatedUrl = validateArcGISUrl(provider);
       const defaultFields = ['ParcelID', 'APN', 'Address', 'Owner'];
@@ -224,32 +243,32 @@ export const LookupParcelByAPN = coda.makeFormula({
         resultRecordCount: 1,
       });
 
-      const response: any = await context.fetcher.fetch({
+      const response = await context.fetcher.fetch<
+        ArcGisQueryResponse<ParcelLookupAttributes>
+      >({
         method: 'GET',
         url: coda.withQueryParams(`${validatedUrl}/query`, queryParams),
         cacheTtlSecs: 300,
       });
 
-      if (!response.body.features || response.body.features.length === 0) {
+      const features = response.body?.features ?? [];
+      if (features.length === 0) {
         throw new coda.UserVisibleError(`No parcel found with APN: ${apn}`);
       }
 
-      return response.body.features[0].attributes as Record<string, any>;
+      return features[0].attributes;
     } catch (error: unknown) {
       if (error instanceof coda.UserVisibleError) {
         throw error;
       }
-      if (error instanceof Error) {
-        throw new coda.UserVisibleError(
-          `Error looking up parcel: ${error.message}`
-        );
-      }
-      throw new coda.UserVisibleError('Error looking up parcel');
+      throw new coda.UserVisibleError(
+        `Error looking up parcel: ${errorMessage(error)}`
+      );
     }
   },
-});
+};
 
-export const LookupParcelByAddress = coda.makeFormula({
+export const LookupParcelByAddress = {
   name: 'LookupParcelByAddress',
   description: 'Looks up a parcel by its address',
   parameters: [
@@ -277,23 +296,23 @@ export const LookupParcelByAddress = coda.makeFormula({
   execute: async function (
     [address, provider, fields]: [string, string, string[] | undefined],
     context: coda.ExecutionContext
-  ): Promise<Record<string, any>> {
+  ): Promise<ParcelLookupAttributes> {
     const defaultFields = ['ParcelID', 'APN', 'Address', 'Owner'];
     const allFields =
       fields && fields.length > 0
         ? [...new Set([...defaultFields, ...fields])]
         : defaultFields;
-    return (await lookupParcelByField(
+    return lookupParcelByField(
       context,
       provider,
       'Address',
       address,
       allFields
-    )) as Record<string, any>;
+    );
   },
-});
+};
 
-export const LookupParcelByOwner = coda.makeFormula({
+export const LookupParcelByOwner = {
   name: 'LookupParcelByOwner',
   description: 'Looks up parcels by owner name',
   parameters: [
@@ -318,8 +337,10 @@ export const LookupParcelByOwner = coda.makeFormula({
   ] as const,
   resultType: coda.ValueType.Array,
   items: LookupParcelByOwnerSchema,
-  execute: async function (params, context: coda.ExecutionContext) {
-    const [owner, provider, fields] = params;
+  execute: async function (
+    [owner, provider, fields]: [string, string, string[] | undefined],
+    context: coda.ExecutionContext
+  ): Promise<ParcelLookupAttributes[]> {
     try {
       const validatedUrl = validateArcGISUrl(provider);
       const defaultFields = ['ParcelID', 'APN', 'Address', 'Owner'];
@@ -335,28 +356,26 @@ export const LookupParcelByOwner = coda.makeFormula({
         resultRecordCount: 100,
       });
 
-      const response: any = await context.fetcher.fetch({
+      const response = await context.fetcher.fetch<
+        ArcGisQueryResponse<ParcelLookupAttributes>
+      >({
         method: 'GET',
         url: coda.withQueryParams(`${validatedUrl}/query`, queryParams),
       });
 
-      if (!response.body.features || response.body.features.length === 0) {
+      const features = response.body?.features ?? [];
+      if (features.length === 0) {
         throw new coda.UserVisibleError(`No parcels found for owner: ${owner}`);
       }
 
-      return response.body.features.map(
-        (feature: any) => feature.attributes
-      ) as Record<string, any>[];
+      return features.map((feature) => feature.attributes);
     } catch (error: unknown) {
       if (error instanceof coda.UserVisibleError) {
         throw error;
       }
-      if (error instanceof Error) {
-        throw new coda.UserVisibleError(
-          `Error looking up parcels: ${error.message}`
-        );
-      }
-      throw new coda.UserVisibleError('Error looking up parcels');
+      throw new coda.UserVisibleError(
+        `Error looking up parcels: ${errorMessage(error)}`
+      );
     }
   },
-});
+};
