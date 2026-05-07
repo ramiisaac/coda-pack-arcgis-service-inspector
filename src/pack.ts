@@ -26,7 +26,7 @@ pack.addNetworkDomain('arcgis.com');
 pack.addNetworkDomain('www.arcgis.com');
 pack.addNetworkDomain('services.arcgis.com');
 
-pack.addFormula(GetToken as any);
+pack.addFormula(GetToken);
 pack.addFormula(RefreshToken as any);
 pack.addFormula(ValidateToken as any);
 
@@ -42,8 +42,8 @@ pack.addFormula(InspectService as any);
 pack.addFormula(ValidateServiceUrl as any);
 pack.addFormula(GetServiceMetadata as any);
 
-pack.addDynamicSyncTable(GisRestServicesDirectory as any);
-pack.addSyncTable(GisRestServicesAggregator as any);
+pack.addDynamicSyncTable(GisRestServicesDirectory);
+pack.addSyncTable(GisRestServicesAggregator);
 pack.addSyncTable(GisFeatureLayers as any);
 pack.addSyncTable(GisFeatureLayerFields as any);
 pack.addSyncTable(GisFeatureLayerFeatures as any);
