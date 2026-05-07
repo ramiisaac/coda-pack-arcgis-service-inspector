@@ -1,130 +1,119 @@
 # ArcGIS Inspector
 
-A Coda Pack for advanced ArcGIS Services Directory integration with enhanced parcel data analysis and tax history features
+ArcGIS Inspector is a Coda pack for advanced introspection of ArcGIS REST Services Directories. It exposes service inspection, layer/field listing, parcel lookups (by APN, address, or owner), token utilities, and several sync tables for browsing services, layers, fields, and features.
 
-## Status
+## Overview
 
-This repository should be treated as an implementation under active maintenance.
-
-Validate the current formulas, outputs, and integrations before relying on the pack for operational or production-facing workflows.
+- Purpose: Inspect ArcGIS REST services and pull parcel/feature data into Coda for analysis.
+- Inputs: ArcGIS REST URLs, layer URLs, parcel queries (APN, address, owner), and optional ArcGIS OAuth client credentials for token formulas.
+- Outputs: Service metadata objects, layer and field lists, parcel records (with optional geometry), and feature rows for sync tables.
+- Audience: Coda makers and analysts working with public or organizational ArcGIS services who need a richer surface than basic feature queries.
 
 ## Requirements
 
-- A Coda account with permission to install and use packs
-- Any credentials required by the specific formulas or integrations you use
-- Review of formula behavior before using outputs in production or customer-facing workflows
+- A Coda account with permission to install Packs.
+- Reachable ArcGIS REST Services Directory URLs (`https://services.arcgis.com/...`, `https://www.arcgis.com/...`, or another `arcgis.com` host). The pack declares `arcgis.com`, `www.arcgis.com`, and `services.arcgis.com` as network domains.
+- For the token formulas: an ArcGIS Online or Enterprise OAuth application with a client ID and client secret.
+- Familiarity with parcel data conventions in your target service (APN format, address normalization, owner-name spelling).
 
-## What this pack does
+## Installation
 
-This pack is intended to support tasks such as:
+1. Install **ArcGIS Inspector** in your Coda doc from the Pack Gallery or by uploading this repository's build.
+2. No connected account is required for the directory/parcel/utility formulas; they call public ArcGIS endpoints directly.
+3. To use `GetToken` / `RefreshToken` / `ValidateToken`, supply the OAuth client ID, client secret, refresh token, or access token as formula parameters at call time.
+4. Add any of the sync tables (`GisRestServicesDirectory`, `GisRestServicesAggregator`, `GisFeatureLayers`, `GisFeatureLayerFields`, `GisFeatureLayerFeatures`) and provide the relevant base URL or layer URL.
 
-- domain-specific calculations and transformations
-- structured workflows inside Coda
-- automation or integration tasks related to the pack's data sources
-- analysis and operational support relevant to the pack's scope
+## Authentication
 
-## What this pack does not do
+No pack-level authentication is configured. ArcGIS OAuth flows are exposed as explicit formulas (`GetToken`, `RefreshToken`, `ValidateToken`) that take credentials as parameters; the resulting access token is returned as a string the maker can pass into other formulas or store in a Coda value. There are no Coda-managed credentials to enter in a connection prompt.
 
-This pack does not:
+## Formulas
 
-- replace a full production system for the broader domain
-- provide legal, tax, compliance, or policy advice
-- guarantee correctness for every external rule set or edge case
-- eliminate the need to independently validate important outputs
-- guarantee production readiness without testing the current code and formulas
+| Name | Type | Description | Inputs | Returns |
+| --- | --- | --- | --- | --- |
+| `GetToken` | Formula | Exchanges ArcGIS OAuth client credentials for an access token. | `clientId`, `clientSecret` | Access token string |
+| `RefreshToken` | Formula | Refreshes an ArcGIS access token using a refresh token. | `refreshToken` | New access token string |
+| `ValidateToken` | Formula | Validates that an ArcGIS access token is still active. | `token` | Boolean |
+| `LookupParcel` | Formula | Looks up a parcel by free-form query (APN / address / owner) and returns a structured record. | `query`, `provider`, `searchType`, `includeGeometry` | Parcel object (assessed values, building info, optional geometry) |
+| `LookupParcelByAPN` | Formula | Looks up a parcel by its Assessor Parcel Number on a given provider. | `apn`, `provider`, optional `fields` | Parcel object |
+| `LookupParcelByAddress` | Formula | Looks up a parcel by street address on a given provider. | `address`, `provider`, optional `fields` | Parcel object |
+| `LookupParcelByOwner` | Formula | Looks up parcels matching an owner name on a given provider. | `owner`, `provider`, optional `fields` | Array of parcel objects |
+| `ServiceInfo` | Formula | Returns comprehensive information about an ArcGIS REST service. | `url` | Service info object (name, description, layers, capabilities) |
+| `ListLayers` | Formula | Lists all layers exposed by an ArcGIS REST service. | `url` | Array of layer descriptor objects |
+| `QueryFeatures` | Formula | Queries features from a feature layer with `WHERE`, field selection, geometry, ordering, and paging. | `url`, optional `where`, `outFields`, `returnGeometry`, `orderByFields`, `resultOffset`, `resultRecordCount` | Array of feature objects |
+| `InspectService` | Formula | Inspects a service or layer and returns a unified diagnostic object. | `url` | Inspection result object |
+| `ValidateServiceUrl` | Formula | Validates that a URL points at a reachable ArcGIS REST service. | `url` | Validation result object |
+| `GetServiceMetadata` | Formula | Retrieves detailed metadata about an ArcGIS REST service. | `url` | Metadata object |
 
-## Architecture
+## Tables
 
-The repository should keep pack-facing code and supporting domain logic separated when the pack is large enough to justify it.
+### `GisRestServicesDirectory` (dynamic sync table)
 
-### Library layer
+Dynamic sync table that lists every service available under a given ArcGIS REST Services Directory `baseUrl`. Schema is resolved at sync time based on the directory contents; sync model is full re-fetch per run.
 
-The library layer contains shared domain logic, utilities, calculations, or adapters.
+### `GisRestServicesAggregator`
 
-### Pack layer
+Aggregates and monitors multiple ArcGIS REST services from a single base URL, emitting one row per service with summary fields (layers, capabilities, status). Full re-fetch per run.
 
-The pack layer contains the Coda-facing implementation, including pack registration, schemas, formulas, sync tables, actions, and helper code used by the pack surface.
+### `GisFeatureLayers`
 
-## Typical use cases
+Lists all feature layers under an ArcGIS REST service URL. One row per layer; full re-fetch per run.
 
-Examples of intended use include:
+### `GisFeatureLayerFields`
 
-- internal operational workflows in Coda
-- domain-specific calculations or analysis
-- document automation and data enrichment
-- structured use of external APIs or datasets inside Coda
+Lists every field defined on a single feature layer (name, type, alias). Full re-fetch per run.
+
+### `GisFeatureLayerFeatures`
+
+Pulls all features from a single feature layer with attribute fields and (optionally) geometry. Full re-fetch per run, bounded by the service's `maxRecordCount`.
+
+## Example usage
+
+### Inspect a service and pull a parcel
+
+1. Add the **GisRestServicesDirectory** dynamic sync table and point its `baseUrl` at your county's ArcGIS directory to enumerate services.
+2. Pick a parcel feature service URL from the sync results and call `ServiceInfo("https://.../FeatureServer/0")` to inspect its capabilities and field list.
+3. Look up a specific parcel with `LookupParcelByAPN("123-456-789", "https://.../FeatureServer/0")` or by address with `LookupParcelByAddress("123 Main St", "https://.../FeatureServer/0")`.
+4. To export every parcel matching an owner into a table, add the **GisFeatureLayerFeatures** sync table pointed at the same layer URL with a `WHERE` clause like `OWNER LIKE '%Smith%'`.
 
 ## Limitations
 
-- Outputs depend on the correctness and completeness of the inputs
-- External APIs, schemas, or source systems may change over time
-- Some scenarios may require assumptions that are not enforced by the pack
-- Results should be reviewed before they are used in high-stakes workflows
+- OAuth helpers expose token strings directly; storing them in doc values is the maker's responsibility.
+- Parcel lookups assume the target ArcGIS service exposes recognizable parcel fields (APN, address, owner, assessed value). Field naming varies by jurisdiction; results may be sparse on services with non-standard schemas.
+- `GisFeatureLayerFeatures` is bounded by the service's `maxRecordCount`; large layers may need a `WHERE` clause to fit.
+- Geometry is only included when explicitly requested via `returnGeometry` / `includeGeometry`.
+- The pack performs no caching or rate limiting beyond what the ArcGIS REST library and Coda's fetcher provide.
 
-## Development
+## Troubleshooting
 
-Install dependencies:
-
-```bash
-pnpm install
-```
-
-Build the project:
-
-```bash
-pnpm run build
-```
-
-Run tests:
-
-```bash
-pnpm run test
-```
-
-Run linting:
-
-```bash
-pnpm run lint
-```
-
-Run type checking:
-
-```bash
-pnpm run typecheck
-```
-
-Format files:
-
-```bash
-pnpm run format
-```
-
-Upload the pack:
-
-```bash
-pnpm run upload
-```
+| Problem | Likely cause | Resolution |
+| --- | --- | --- |
+| `GetToken` returns an error | Invalid `clientId` / `clientSecret`, or app is not authorized for token exchange | Verify the OAuth app credentials in your ArcGIS Online/Enterprise admin console |
+| `ValidateToken` returns `false` | Token expired or was revoked | Mint a fresh token with `GetToken` or `RefreshToken` |
+| `LookupParcelBy*` returns nothing | Provider service does not expose APN/address/owner under expected field names, or the value didn't match | Use `ServiceInfo` to inspect the layer's actual field names and pass them via the optional `fields` parameter |
+| `QueryFeatures` returns fewer rows than expected | Result hit the service's `maxRecordCount` cap | Page using `resultOffset` and `resultRecordCount`, or add a stricter `WHERE` clause |
+| `ValidateServiceUrl` reports invalid | URL is not an ArcGIS REST endpoint or is unreachable from Coda | Open `<url>?f=pjson` in a browser and confirm it returns service JSON |
+| Sync table fails with a 4xx | Layer is private and the pack has no token | Use a public layer, or fetch features manually with a token-bearing URL |
 
 ## Development notes
 
-- Entry point: `src/pack.ts`
-- Build: `pnpm run build`
-- Lint: `pnpm run lint`
-- Typecheck: `pnpm run typecheck`
-- Test: `pnpm run test` (mocha)
-- Upload: `pnpm run upload`
+- Entry point: `src/pack.ts`.
+- Validate: `pnpm coda:validate`.
+- Build: `pnpm coda:build` (or `pnpm build`, which cleans `dist/` first).
+- Watch: `pnpm build:watch`.
+- Upload: `pnpm coda:upload`; release with `pnpm coda:release`; beta uploads via `pnpm upload:beta`.
+- Tests: `pnpm test` (Mocha).
+- Lint / typecheck / format: `pnpm lint`, `pnpm typecheck`, `pnpm format`.
 
 ## Repository
 
-- Source: <https://github.com/ramiisaac/coda_arcgis-inspector>
-- Issue tracking: <https://github.com/ramiisaac/coda_arcgis-inspector/issues>
+- Source: https://github.com/ramiisaac/coda_arcgis-inspector
+- Issue tracking: https://github.com/ramiisaac/coda_arcgis-inspector/issues
 
 ## License
 
-[MIT](LICENSE). Copyright (c) 2026 Rami Isaac.
+MIT — see [LICENSE](LICENSE).
 
 ## Author
 
-Author: Rami Isaac <https://github.com/ramiisaac>
-
-Last Edited: 2026-03-26
+Rami Isaac <raisaac@icloud.com> — https://github.com/ramiisaac
