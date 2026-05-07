@@ -22,30 +22,36 @@ import { GisRestServicesDirectory } from './syncTables/GisRestServicesDirectory'
 
 export const pack = coda.newPack();
 
+type FormulaInput = Parameters<typeof pack.addFormula>[0];
+type SyncTableInput = Parameters<typeof pack.addSyncTable>[0];
+type DynamicSyncTableInput = Parameters<typeof pack.addDynamicSyncTable>[0];
+
 pack.addNetworkDomain('arcgis.com');
 pack.addNetworkDomain('www.arcgis.com');
 pack.addNetworkDomain('services.arcgis.com');
 
-pack.addFormula(GetToken);
-pack.addFormula(RefreshToken as any);
-pack.addFormula(ValidateToken as any);
+pack.addFormula(GetToken as unknown as FormulaInput);
+pack.addFormula(RefreshToken as unknown as FormulaInput);
+pack.addFormula(ValidateToken as unknown as FormulaInput);
 
-pack.addFormula(LookupParcel as any);
-pack.addFormula(LookupParcelByAPN as any);
-pack.addFormula(LookupParcelByAddress as any);
-pack.addFormula(LookupParcelByOwner as any);
+pack.addFormula(LookupParcel as unknown as FormulaInput);
+pack.addFormula(LookupParcelByAPN as unknown as FormulaInput);
+pack.addFormula(LookupParcelByAddress as unknown as FormulaInput);
+pack.addFormula(LookupParcelByOwner as unknown as FormulaInput);
 
-pack.addFormula(ServiceInfo as any);
-pack.addFormula(ListLayers as any);
-pack.addFormula(QueryFeatures as any);
-pack.addFormula(InspectService as any);
-pack.addFormula(ValidateServiceUrl as any);
-pack.addFormula(GetServiceMetadata as any);
+pack.addFormula(ServiceInfo as unknown as FormulaInput);
+pack.addFormula(ListLayers as unknown as FormulaInput);
+pack.addFormula(QueryFeatures as unknown as FormulaInput);
+pack.addFormula(InspectService as unknown as FormulaInput);
+pack.addFormula(ValidateServiceUrl as unknown as FormulaInput);
+pack.addFormula(GetServiceMetadata as unknown as FormulaInput);
 
-pack.addDynamicSyncTable(GisRestServicesDirectory);
-pack.addSyncTable(GisRestServicesAggregator);
-pack.addSyncTable(GisFeatureLayers as any);
-pack.addSyncTable(GisFeatureLayerFields as any);
-pack.addSyncTable(GisFeatureLayerFeatures as any);
+pack.addDynamicSyncTable(
+  GisRestServicesDirectory as unknown as DynamicSyncTableInput
+);
+pack.addSyncTable(GisRestServicesAggregator as unknown as SyncTableInput);
+pack.addSyncTable(GisFeatureLayers as unknown as SyncTableInput);
+pack.addSyncTable(GisFeatureLayerFields as unknown as SyncTableInput);
+pack.addSyncTable(GisFeatureLayerFeatures as unknown as SyncTableInput);
 
 export default pack;
