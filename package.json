@@ -20,7 +20,8 @@
     "coda:release": "coda release src/pack.ts",
     "build:watch": "pnpm clean && coda build --watch ./src/pack.ts",
     "clean": "rm -rf dist",
-    "upload:beta": "coda upload ./src/pack.ts --version $(node -p \"require('./package.json').version\")-beta.$(date +%s)"
+    "upload:beta": "coda upload ./src/pack.ts --version $(node -p \"require('./package.json').version\")-beta.$(date +%s)",
+    "prepare": "husky"
   },
   "dependencies": {
     "@codahq/packs-sdk": "^1.13.3",
@@ -57,7 +58,9 @@
     "sinon": "^21.1.2",
     "ts-node": "^10.9.1",
     "tsx": "^4.21.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.2.10"
   },
   "engines": {
     "node": ">=22.0.0"
@@ -78,5 +81,8 @@
     "gis",
     "inspector",
     "parcel"
-  ]
+  ],
+  "lint-staged": {
+    "*.{md,json,yml,yaml,ts,tsx,js,mjs,cjs}": "prettier --write --ignore-unknown"
+  }
 }
