@@ -1,7 +1,7 @@
 {
   "name": "coda-arcgis-service-inspector",
   "version": "14.0.0",
-  "description": "A Coda Pack for advanced ArcGIS Services Directory integration with enhanced parcel data analysis and tax history features",
+  "description": "ArcGIS Service Inspector pack for Coda - advanced ArcGIS Services Directory integration with enhanced parcel data analysis and tax history features",
   "author": "Rami Isaac <raisaac@icloud.com>",
   "license": "MIT",
   "main": "src/pack.ts",

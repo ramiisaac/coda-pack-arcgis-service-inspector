@@ -1,6 +1,6 @@
-# ArcGIS Inspector
+# ArcGIS Service Inspector
 
-ArcGIS Inspector is a Coda pack for advanced introspection of ArcGIS REST Services Directories. It exposes service inspection, layer/field listing, parcel lookups (by APN, address, or owner), token utilities, and several sync tables for browsing services, layers, fields, and features.
+ArcGIS Service Inspector is a Coda pack for advanced introspection of ArcGIS REST Services Directories. It exposes service inspection, layer/field listing, parcel lookups (by APN, address, or owner), token utilities, and several sync tables for browsing services, layers, fields, and features.
 
 ## Overview
 
@@ -18,7 +18,7 @@ ArcGIS Inspector is a Coda pack for advanced introspection of ArcGIS REST Servic
 
 ## Installation
 
-1. Install **ArcGIS Inspector** in your Coda doc from the Pack Gallery or by uploading this repository's build.
+1. Install **ArcGIS Service Inspector** in your Coda doc from the Pack Gallery or by uploading this repository's build.
 2. No connected account is required for the directory/parcel/utility formulas; they call public ArcGIS endpoints directly.
 3. To use `GetToken` / `RefreshToken` / `ValidateToken`, supply the OAuth client ID, client secret, refresh token, or access token as formula parameters at call time.
 4. Add any of the sync tables (`GisRestServicesDirectory`, `GisRestServicesAggregator`, `GisFeatureLayers`, `GisFeatureLayerFields`, `GisFeatureLayerFeatures`) and provide the relevant base URL or layer URL.
