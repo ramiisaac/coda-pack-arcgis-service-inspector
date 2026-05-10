@@ -112,8 +112,8 @@ Pulls all features from a single feature layer with attribute fields and (option
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT -- see [LICENSE](LICENSE).
 
 ## Author
 
-Rami Isaac <raisaac@icloud.com> — https://github.com/ramiisaac
+Rami Isaac <raisaac@icloud.com> -- https://github.com/ramiisaac
