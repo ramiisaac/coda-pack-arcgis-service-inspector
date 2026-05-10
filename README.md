@@ -107,8 +107,8 @@ Pulls all features from a single feature layer with attribute fields and (option
 
 ## Repository
 
-- Source: https://github.com/ramiisaac/coda_arcgis-service-inspector
-- Issue tracking: https://github.com/ramiisaac/coda_arcgis-service-inspector/issues
+- Source: https://github.com/ramiisaac/coda-pack-arcgis-service-inspector
+- Issue tracking: https://github.com/ramiisaac/coda-pack-arcgis-service-inspector/issues
 
 ## License
 

@@ -1,5 +1,5 @@
 {
-  "name": "coda-arcgis-service-inspector",
+  "name": "coda-pack-arcgis-service-inspector",
   "version": "14.0.0",
   "description": "ArcGIS Service Inspector pack for Coda - advanced ArcGIS Services Directory integration with enhanced parcel data analysis and tax history features",
   "author": "Rami Isaac <raisaac@icloud.com>",
@@ -68,11 +68,11 @@
   "packageManager": "pnpm@9.12.3",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ramiisaac/coda_arcgis-service-inspector.git"
+    "url": "https://github.com/ramiisaac/coda-pack-arcgis-service-inspector.git"
   },
-  "homepage": "https://github.com/ramiisaac/coda_arcgis-service-inspector#readme",
+  "homepage": "https://github.com/ramiisaac/coda-pack-arcgis-service-inspector#readme",
   "bugs": {
-    "url": "https://github.com/ramiisaac/coda_arcgis-service-inspector/issues"
+    "url": "https://github.com/ramiisaac/coda-pack-arcgis-service-inspector/issues"
   },
   "keywords": [
     "coda",
