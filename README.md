@@ -29,21 +29,21 @@ No pack-level authentication is configured. ArcGIS OAuth flows are exposed as ex
 
 ## Formulas
 
-| Name | Type | Description | Inputs | Returns |
-| --- | --- | --- | --- | --- |
-| `GetToken` | Formula | Exchanges ArcGIS OAuth client credentials for an access token. | `clientId`, `clientSecret` | Access token string |
-| `RefreshToken` | Formula | Refreshes an ArcGIS access token using a refresh token. | `refreshToken` | New access token string |
-| `ValidateToken` | Formula | Validates that an ArcGIS access token is still active. | `token` | Boolean |
-| `LookupParcel` | Formula | Looks up a parcel by free-form query (APN / address / owner) and returns a structured record. | `query`, `provider`, `searchType`, `includeGeometry` | Parcel object (assessed values, building info, optional geometry) |
-| `LookupParcelByAPN` | Formula | Looks up a parcel by its Assessor Parcel Number on a given provider. | `apn`, `provider`, optional `fields` | Parcel object |
-| `LookupParcelByAddress` | Formula | Looks up a parcel by street address on a given provider. | `address`, `provider`, optional `fields` | Parcel object |
-| `LookupParcelByOwner` | Formula | Looks up parcels matching an owner name on a given provider. | `owner`, `provider`, optional `fields` | Array of parcel objects |
-| `ServiceInfo` | Formula | Returns comprehensive information about an ArcGIS REST service. | `url` | Service info object (name, description, layers, capabilities) |
-| `ListLayers` | Formula | Lists all layers exposed by an ArcGIS REST service. | `url` | Array of layer descriptor objects |
-| `QueryFeatures` | Formula | Queries features from a feature layer with `WHERE`, field selection, geometry, ordering, and paging. | `url`, optional `where`, `outFields`, `returnGeometry`, `orderByFields`, `resultOffset`, `resultRecordCount` | Array of feature objects |
-| `InspectService` | Formula | Inspects a service or layer and returns a unified diagnostic object. | `url` | Inspection result object |
-| `ValidateServiceUrl` | Formula | Validates that a URL points at a reachable ArcGIS REST service. | `url` | Validation result object |
-| `GetServiceMetadata` | Formula | Retrieves detailed metadata about an ArcGIS REST service. | `url` | Metadata object |
+| Name                    | Type    | Description                                                                                          | Inputs                                                                                                       | Returns                                                           |
+| ----------------------- | ------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| `GetToken`              | Formula | Exchanges ArcGIS OAuth client credentials for an access token.                                       | `clientId`, `clientSecret`                                                                                   | Access token string                                               |
+| `RefreshToken`          | Formula | Refreshes an ArcGIS access token using a refresh token.                                              | `refreshToken`                                                                                               | New access token string                                           |
+| `ValidateToken`         | Formula | Validates that an ArcGIS access token is still active.                                               | `token`                                                                                                      | Boolean                                                           |
+| `LookupParcel`          | Formula | Looks up a parcel by free-form query (APN / address / owner) and returns a structured record.        | `query`, `provider`, `searchType`, `includeGeometry`                                                         | Parcel object (assessed values, building info, optional geometry) |
+| `LookupParcelByAPN`     | Formula | Looks up a parcel by its Assessor Parcel Number on a given provider.                                 | `apn`, `provider`, optional `fields`                                                                         | Parcel object                                                     |
+| `LookupParcelByAddress` | Formula | Looks up a parcel by street address on a given provider.                                             | `address`, `provider`, optional `fields`                                                                     | Parcel object                                                     |
+| `LookupParcelByOwner`   | Formula | Looks up parcels matching an owner name on a given provider.                                         | `owner`, `provider`, optional `fields`                                                                       | Array of parcel objects                                           |
+| `ServiceInfo`           | Formula | Returns comprehensive information about an ArcGIS REST service.                                      | `url`                                                                                                        | Service info object (name, description, layers, capabilities)     |
+| `ListLayers`            | Formula | Lists all layers exposed by an ArcGIS REST service.                                                  | `url`                                                                                                        | Array of layer descriptor objects                                 |
+| `QueryFeatures`         | Formula | Queries features from a feature layer with `WHERE`, field selection, geometry, ordering, and paging. | `url`, optional `where`, `outFields`, `returnGeometry`, `orderByFields`, `resultOffset`, `resultRecordCount` | Array of feature objects                                          |
+| `InspectService`        | Formula | Inspects a service or layer and returns a unified diagnostic object.                                 | `url`                                                                                                        | Inspection result object                                          |
+| `ValidateServiceUrl`    | Formula | Validates that a URL points at a reachable ArcGIS REST service.                                      | `url`                                                                                                        | Validation result object                                          |
+| `GetServiceMetadata`    | Formula | Retrieves detailed metadata about an ArcGIS REST service.                                            | `url`                                                                                                        | Metadata object                                                   |
 
 ## Tables
 
@@ -86,14 +86,14 @@ Pulls all features from a single feature layer with attribute fields and (option
 
 ## Troubleshooting
 
-| Problem | Likely cause | Resolution |
-| --- | --- | --- |
-| `GetToken` returns an error | Invalid `clientId` / `clientSecret`, or app is not authorized for token exchange | Verify the OAuth app credentials in your ArcGIS Online/Enterprise admin console |
-| `ValidateToken` returns `false` | Token expired or was revoked | Mint a fresh token with `GetToken` or `RefreshToken` |
-| `LookupParcelBy*` returns nothing | Provider service does not expose APN/address/owner under expected field names, or the value didn't match | Use `ServiceInfo` to inspect the layer's actual field names and pass them via the optional `fields` parameter |
-| `QueryFeatures` returns fewer rows than expected | Result hit the service's `maxRecordCount` cap | Page using `resultOffset` and `resultRecordCount`, or add a stricter `WHERE` clause |
-| `ValidateServiceUrl` reports invalid | URL is not an ArcGIS REST endpoint or is unreachable from Coda | Open `<url>?f=pjson` in a browser and confirm it returns service JSON |
-| Sync table fails with a 4xx | Layer is private and the pack has no token | Use a public layer, or fetch features manually with a token-bearing URL |
+| Problem                                          | Likely cause                                                                                             | Resolution                                                                                                    |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `GetToken` returns an error                      | Invalid `clientId` / `clientSecret`, or app is not authorized for token exchange                         | Verify the OAuth app credentials in your ArcGIS Online/Enterprise admin console                               |
+| `ValidateToken` returns `false`                  | Token expired or was revoked                                                                             | Mint a fresh token with `GetToken` or `RefreshToken`                                                          |
+| `LookupParcelBy*` returns nothing                | Provider service does not expose APN/address/owner under expected field names, or the value didn't match | Use `ServiceInfo` to inspect the layer's actual field names and pass them via the optional `fields` parameter |
+| `QueryFeatures` returns fewer rows than expected | Result hit the service's `maxRecordCount` cap                                                            | Page using `resultOffset` and `resultRecordCount`, or add a stricter `WHERE` clause                           |
+| `ValidateServiceUrl` reports invalid             | URL is not an ArcGIS REST endpoint or is unreachable from Coda                                           | Open `<url>?f=pjson` in a browser and confirm it returns service JSON                                         |
+| Sync table fails with a 4xx                      | Layer is private and the pack has no token                                                               | Use a public layer, or fetch features manually with a token-bearing URL                                       |
 
 ## Development notes
 
@@ -107,8 +107,8 @@ Pulls all features from a single feature layer with attribute fields and (option
 
 ## Repository
 
-- Source: https://github.com/ramiisaac/coda_arcgis-inspector
-- Issue tracking: https://github.com/ramiisaac/coda_arcgis-inspector/issues
+- Source: https://github.com/ramiisaac/coda_arcgis-service-inspector
+- Issue tracking: https://github.com/ramiisaac/coda_arcgis-service-inspector/issues
 
 ## License
 
